@@ -997,6 +997,26 @@ div.dkpi{cursor:default} div.dkpi:hover{background:none}
 @media (max-width:620px){.dsh-kpis.k3{grid-template-columns:minmax(0,1fr)}}
 .sct tr.fwhy td{text-align:left;white-space:normal;font-size:13px;color:var(--muted);border-top:0;padding-top:0;max-width:0}
 .sct tr.fwhy td b{color:var(--ink);font-weight:600}
+/* Nov 30, 2026 readability pass: pills wrap instead of overlapping; gauges say what they measure against; summary cards stack on phones */
+.dpill{white-space:normal;max-width:100%}
+.dgauge .dgcap{font:500 11px/1.2 var(--f-body);color:var(--muted);margin-top:2px;text-align:center}
+.dsh-kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dsh-kpis.k4f{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.dsh-kpis.k4f{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.dsh-kpis,.dsh-kpis.k2,.dsh-kpis.k3,.dsh-kpis.k4,.dsh-kpis.k4f,.dsh-kpis.k5{grid-template-columns:minmax(0,1fr)} .dk-v{font-size:22px;overflow-wrap:anywhere}}
+.dsh-kh+.dsh-kpis+.dsh-kh{margin-top:18px}
+.fyr{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px}
+.fyr button{all:unset;cursor:pointer;font:600 13px var(--f-body);padding:6px 12px;border-radius:999px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink)}
+.fyr button[aria-pressed=true]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 14%,var(--surface))}
+.fyr button:focus-visible{outline:2px solid var(--brass-2);outline-offset:2px}
+.fyr .fyrl{align-self:center;font:500 12px var(--f-body);color:var(--muted);margin-right:4px}
+.fsort{all:unset;cursor:pointer;display:inline-grid;text-align:inherit}
+.fsort:focus-visible{outline:2px solid var(--brass-2);outline-offset:2px}
+.fsort::after{content:"↕";font-size:10px;color:var(--muted);margin-left:3px}
+.fsort[data-dir=asc]::after{content:"↑";color:var(--ink)} .fsort[data-dir=desc]::after{content:"↓";color:var(--ink)}
+.fgloss{display:grid;grid-template-columns:minmax(140px,max-content) 1fr;gap:6px 14px;margin:6px 0 0;font-size:14px}
+.fgloss dt{font-weight:700} .fgloss dd{margin:0}
+@media (max-width:620px){.fgloss{grid-template-columns:1fr} .fgloss dd{margin-bottom:6px}}
 </style>
 
 <div class="wrap">

@@ -14,10 +14,11 @@ function fedSwitch(cur){
 /* every federal amount is shown in millions so amounts compare directly ($4,685.2M next to $537.5M) */
 let F_M=true;
 const fB=n=>n==null?"—":F_M?"$"+(n/1e6).toLocaleString("en-CA",{minimumFractionDigits:1,maximumFractionDigits:1})+"M":Math.abs(n)>=1e9?"$"+(n/1e9).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2})+"B":"$"+(n/1e6).toLocaleString("en-CA",{minimumFractionDigits:1,maximumFractionDigits:1})+"M";
+const fBk=n=>n!=null&&Math.abs(n)>=1e10?(n<0?"−":"")+"$"+Math.round(Math.abs(n)/1e6).toLocaleString("en-CA")+"M":fB(n);
 const fN=n=>n==null?"—":Math.round(n).toLocaleString("en-CA");
 const fPf=x=>{const t=x.toFixed(1);return t.endsWith(".0")?t.slice(0,-2):t;};
 const fPill=(c,t)=>`<span class="dpill ${c}">${t}</span>`;
-const fGauge=(pct,cls,lab)=>{const r=34,L=Math.PI*r,f=Math.max(0,Math.min(pct,100))/100;return `<span class="dgauge ${cls}" role="img" aria-label="${lab}: ${fPf(pct)}%"><svg viewBox="0 0 84 46"><path d="M8 42a34 34 0 0 1 68 0" class="gt"/><path d="M8 42a34 34 0 0 1 68 0" class="gf" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}"/>${pct>100?`<path d="M8 42a34 34 0 0 1 68 0" class="go" stroke-dasharray="0 ${(L*0.985).toFixed(1)} ${(L*0.015).toFixed(1)}"/>`:""}</svg><b>${fPf(pct)}%</b></span>`;};
+const fGauge=(pct,cls,lab,cap)=>{const r=34,L=Math.PI*r,f=Math.max(0,Math.min(pct,100))/100;return `<span class="dgauge ${cls}" role="img" aria-label="${lab}: ${fPf(pct)}%"><svg viewBox="0 0 84 46"><path d="M8 42a34 34 0 0 1 68 0" class="gt"/><path d="M8 42a34 34 0 0 1 68 0" class="gf" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}"/>${pct>100?`<path d="M8 42a34 34 0 0 1 68 0" class="go" stroke-dasharray="0 ${(L*0.985).toFixed(1)} ${(L*0.015).toFixed(1)}"/>`:""}</svg><b>${fPf(pct)}%</b>${cap?`<small class="dgcap">${cap}</small>`:""}</span>`;};
 const fCard=k=>`<div class="dkpi"><span class="dk-l">${k[0]}</span><b class="dk-v">${k[1]}</b><span class="dk-p">${k[2]}</span><span class="dk-s">${k[3]}</span>${k[4]||""}</div>`;
 const fA=s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`;
 const fEsc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -79,8 +80,23 @@ const FED_HOW=`<details class="flowdd fedhow"><summary><span><h2>How to read thi
    <li><b>Goals.</b> After the year ends, the department compares its results with its goals, showing what was done and what was not. Each department sets and rates its own goals, so results are not comparable between departments.</li>
    <li><b>Timing.</b> Results for a year come out the following fall. The FY 2025–26 Public Accounts and Departmental Results Reports were tabled on Nov 6, 2026, so FY 2025–26 is the latest audited year. Budget 2026 (Nov 5, 2026) is not in the FY 2026–27 figures; each department's Budget 2026 section lists the measures that name it.</li>
   </ol>
+  <div class="fhowkey"><b>Words used on this page</b>
+   <dl class="fgloss">
+    <dt>Starting budget</dt><dd>The amount in the Main Estimates, which Parliament is asked to approve before the fiscal year starts on April 1.</dd>
+    <dt>Additional funding</dt><dd>Funding Parliament approves during the year through the Supplementary Estimates (A), (B) and (C), usually in spring, fall and winter.</dd>
+    <dt>Total approved</dt><dd>Everything a department was allowed to spend in the year: its starting budget, additional funding, transfers and carry-overs. The Public Accounts call these authorities.</dd>
+    <dt>Unspent (lapsed)</dt><dd>Funding approved but not spent by March 31. Some of it can be carried into the next year.</dd>
+    <dt>Transfer</dt><dd>Funding moved between departments during the year, for example when a program changes departments.</dd>
+    <dt>Vote</dt><dd>A spending category Parliament approves separately, such as operating, capital, or grants and contributions.</dd>
+    <dt>Statutory</dt><dd>Spending already required by another law, such as Old Age Security or transfers to provinces. Parliament does not vote on it each year.</dd>
+    <dt>Main area of work</dt><dd>What the Government of Canada calls a core responsibility: one of the few broad areas a department's programs are grouped under.</dd>
+    <dt>Full-time staff</dt><dd>Staff counted as full-time equivalents: two half-time employees count as one.</dd>
+    <dt>Departmental Plan</dt><dd>Published before the year starts: the department's planned spending, staff and goals.</dd>
+    <dt>Departmental Results Report</dt><dd>Published the fall after the year ends: what the department spent and whether it met its goals.</dd>
+    <dt>Public Accounts of Canada</dt><dd>The government's audited financial statements, tabled each fall for the fiscal year just ended.</dd>
+   </dl></div>
   <div class="fhowkey"><b>Colours</b>
-   <div class="dkey"><span><i class="blk"></i>Budget and totals</span><span><i class="watch"></i>Funding added; 50–74% of goals met</span><span><i class="off"></i>Over budget; under 50% of goals met</span><span><i class="ok"></i>Within budget or unspent; 75%+ of goals met</span><span class="muted">Gauge: spent as a % of budget</span></div></div>
+   <div class="dkey"><span><i class="blk"></i>Budget and totals</span><span><i class="watch"></i>Funding added; 50–74% of goals met</span><span><i class="off"></i>Over budget; under 50% of goals met</span><span><i class="ok"></i>Within budget or unspent; 75%+ of goals met</span><span class="muted">Gauge: the line under each gauge says what the % is measured against</span></div></div>
 </details>`;
 /* Public Accounts (audited): spending vs Parliament's total approval */
 const paCell=a=>a?`<td class="vcell ${a.used<=a.auth?"dn":"up"}">${fPf(a.used/a.auth*100)}% <small>${fB(a.lapsed)} unspent</small></td>`:`<td><span class="muted">—</span></td>`;
@@ -107,8 +123,8 @@ const PA24_DETAIL={
    ["Support Indigenous Advisory and Monitoring Committees (Budget 2024)",{"1":387575}],
    ["Engage Inuit organizations on traditional and country food options (Budget 2024)",{"1":318747}],
    ["Contributions to employee benefit plans",{"S":6381831}]],
-  adj:[["Capital Budget Carry Forward (Treasury Board Vote 35): unspent capital money carried in from FY 2023–24",{"5":178490340}],
-   ["Operating Budget Carry Forward (Treasury Board Vote 25): unspent operating money carried in from FY 2023–24",{"1":50021773}],
+  adj:[["Capital Budget Carry Forward (Treasury Board Vote 35): unspent capital funding carried in from FY 2023–24",{"5":178490340}],
+   ["Operating Budget Carry Forward (Treasury Board Vote 25): unspent operating funding carried in from FY 2023–24",{"1":50021773}],
    ["Compensation Adjustments (Treasury Board Vote 15): pay changes from collective bargaining",{"1":34674151,"5":114835}],
    ["Contributions to employee benefit plans: adjustment",{"S":25095961}],
    ["Paylist Requirements (Treasury Board Vote 30): for example parental benefits and severance pay",{"1":12760577}],
@@ -249,60 +265,108 @@ function fedYearPanel(D){
     ["Unspent funding",`${bn(lap)} approved for these departments went unspent, including ${top.map(x=>bn(x[1].lapsed)+" at "+fEsc(x[0].name)).join(" and ")}.`,""],
     ["Goals not met",G.length?`${gn.toLocaleString("en-CA")} goals were rated not met by the departments themselves.`:"",""]].filter(r=>r[1])]
   ],[fA(PA25_SRC),fA(FED_AFR26)].concat(typeof DRR25_SRC!=="undefined"?[fA(DRR25_SRC)]:[]).join(" · "));
-  return `<h4 class="fgrp">What happened in the year</h4><div class="fstack">${fRoll("i","bs","What happened in FY 2025–26","Highlights: key events and results against plan",over.length+" of "+T.length+" over budget","up",body)}</div>`;
+  return `<div class="fstack">${fRoll("i","bs","What happened in FY 2025–26","Highlights: key events and results against plan",over.length+" of "+T.length+" over starting budget","up",body)}</div>`;
 }
 function fedOverview(){
   const el=document.getElementById("fedscore"), D=FSC.depts;
   const have=D.filter(d=>fLast(d)), P=have.reduce((s,d)=>s+fLast(d)[1],0), A=have.reduce((s,d)=>s+fLast(d)[2],0);
-  const over=have.filter(d=>fLast(d)[2]>fLast(d)[1]*1.0005).length;
   const PA=D.every(d=>d.pa24)?D.reduce((t,d)=>({auth:t.auth+d.pa24.auth,used:t.used+d.pa24.used,lapsed:t.lapsed+d.pa24.lapsed}),{auth:0,used:0,lapsed:0}):null;
-  const overPA=have.filter(d=>fLast(d)[2]>fLast(d)[1]*1.0005&&d.pa24&&d.pa24.used>d.pa24.auth).length;
   const C=D.reduce((c,d)=>{c.m+=d.c24["met"];c.n+=d.c24["not met"];c.u+=d.c24["not available"]+d.c24["to be achieved"]+d.c24[""];return c;},{m:0,n:0,u:0});
   const TX=D.reduce((t,d)=>{t.x+=d.tr.bigx;t.b+=d.tr.big;return t;},{x:0,b:0});
-  const PA25_GOV31=D.reduce((t,d)=>{const x=(typeof PA25_TOT!=="undefined"&&PA25_TOT[d.id])||{};return {auth:t.auth+(x.auth||0),used:t.used+(x.used||0),lapsed:t.lapsed+(x.lapsed||0)};},{auth:0,used:0,lapsed:0}), p26=D.reduce((s,d)=>s+(d.plan.y26||0),0), p25=D.reduce((s,d)=>s+(d.plan.y25||0),0), tp=C.m/(C.m+C.n)*100, sp=fSpend(P,A);
-  const kp=`<div class="dsh-kpis k5" aria-label="Federal summary">${[
-    ["Budgeted spending · FY 2026–27",fB(p26),fPill("neu",(p26>=p25?"+":"−")+Math.abs((p26-p25)/p25*100).toFixed(1)+"% vs FY 2025–26"),(D.every(d=>d.plan.s26)?"All "+D.length+" departments, from their 2026–27 Departmental Plans":D.some(d=>d.plan.s26)?(D.length-D.filter(d=>d.plan.s26).length)+" departments from 2025–26 plan forecasts, "+D.filter(d=>d.plan.s26).length+" from 2026–27 plans":"31 departments · forecast in the 2025–26 Departmental Plans")+"; does not include Budget 2026 (Nov 5, 2026) proposals",""],
-    (()=>{const P5=PA25_GOV31;return ["Spent · FY 2025–26",fB(P5.used),fPill("neu",fPf(P5.used/P5.auth*100)+"% of total approved"),fB(P5.auth)+" approved by Parliament, "+fB(P5.lapsed)+" not spent · all "+D.length+" departments, audited Public Accounts (Nov 6, 2026)",fGauge(P5.used/P5.auth*100,"ok","Spent vs approved")];})(),
-    ["Actual spending · FY 2024–25",fB(A),sp.pill,"Budget "+fB(P)+" · "+have.length+" departments",fGauge(A/P*100,sp.cls==="up"?"off":"ok","Actual vs budget")],
-    ["Departments over budget · FY 2024–25",over+" of "+have.length,fPill(over>have.length/2?"off":"watch",Math.round(over/have.length*100)+"%"),"Spent more than budgeted at the start of the year"+(PA?" · "+(overPA?(over-overPA)+" of these "+over:"all "+over)+" stayed within Parliament's total approval (Public Accounts)":""),""],
-    (()=>{if(typeof DRR25==="undefined")return ["Targets met · FY 2024–25",fN(C.m)+" of "+fN(C.m+C.n),fPill(tp>=75?"ok":tp>=50?"watch":"off",fN(C.n)+" not met"),fN(C.u)+" more not yet measurable",fGauge(tp,tp>=75?"ok":tp>=50?"watch":"off","Targets met")];
-      const K=D.reduce((c,d)=>{((DRR25[d.id]||{}).goals||[]).forEach(g=>{if(g.s==="met")c.m++;else if(g.s==="not met")c.n++;else c.u++;});return c;},{m:0,n:0,u:0}),q=K.m/(K.m+K.n)*100,cl=q>=75?"ok":q>=50?"watch":"off";
-      return ["Targets met · FY 2025–26",fN(K.m)+" of "+fN(K.m+K.n),fPill(cl,fN(K.n)+" not met"),fN(K.u)+" more not yet measurable · 2025–26 Departmental Results Reports (Nov 6, 2026)",fGauge(q,cl,"Targets met")];})()
-  ].map(fCard).join("")}</div>`;
-  const rows=D.map(d=>{const h=fLast(d),s=h?fSpend(h[1],h[2]):null,t=fTgt(d.c24);
-    return `<tr><th scope="row"><button class="linkbtn fdgo" data-id="${d.id}">${d.name}</button></th>
-      <td>${h?fB(h[1]):"—"}</td><td>${h?fB(h[2]):"—"}</td>
-      <td class="vcell ${s?s.cls:""}">${h&&s.pc!=null?vsSgn(h[2]-h[1],fB)+` <small>${vsP(s.pc)}</small>`:'<span class="muted">Not in open data</span>'}</td>
-      <td class="vcell ${t.n?(t.cls==="ok"?"dn":t.cls==="off"?"up":"cau"):""}">${t.n?fPf(t.pct)+"%"+` <small>${d.c24["met"]} of ${t.n}</small>`:'<span class="muted">—</span>'}</td>
-      <td class="vcell ${fRatio(d.tr.bigx,d.tr.big).cls}">${d.tr.big?fRatio(d.tr.bigx,d.tr.big).txt:'<span class="muted">—</span>'}</td>${paCell(d.pa24)}
-      ${paCell(typeof PA25_TOT!=="undefined"?PA25_TOT[d.id]:null)}<td>${fB(d.plan.y26)}${d.plan.s26?`<small class="fcr">${fEsc(d.plan.s26)}</small>`:""}</td></tr>`;}).join("");
-  el.innerHTML=fedHead()+`<div class="dsh-kh">FY 2026–27 · current fiscal year (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> FY 2025–26 is the latest audited year (Public Accounts tabled Nov 6, 2026). Results by program and goals are shown for FY 2024–25 until the FY 2025–26 open data is added.</span></div>${kp}
+  const T25=id=>(typeof PA25_TOT!=="undefined"&&PA25_TOT[id])||null;
+  const G25=id=>{const K={m:0,n:0,u:0};((typeof DRR25!=="undefined"&&DRR25[id])||{goals:[]}).goals.forEach(g=>{if(g.s==="met")K.m++;else if(g.s==="not met")K.n++;else K.u++;});return K;};
+  const S5=D.reduce((t,d)=>{const x=T25(d.id)||{};return {main:t.main+(x.main||0),auth:t.auth+(x.auth||0),used:t.used+(x.used||0),lapsed:t.lapsed+(x.lapsed||0)};},{main:0,auth:0,used:0,lapsed:0});
+  const over5=D.filter(d=>T25(d.id)&&T25(d.id).used>T25(d.id).main).length, overAuth5=D.filter(d=>T25(d.id)&&T25(d.id).used>T25(d.id).auth).length;
+  const K5=D.reduce((t,d)=>{const k=G25(d.id);return {m:t.m+k.m,n:t.n+k.n,u:t.u+k.u};},{m:0,n:0,u:0}), q5=K5.m/(K5.m+K5.n)*100, cl5=q5>=75?"ok":q5>=50?"watch":"off";
+  const p26=D.reduce((s,d)=>s+(d.plan.y26||0),0), p25=D.reduce((s,d)=>s+(d.plan.y25||0),0), f26=D.reduce((s,d)=>s+(d.plan.f26||0),0), tp=C.m/(C.m+C.n)*100, sp=fSpend(P,A), sp5=fSpend(S5.main,S5.used);
+  /* summary: one fiscal year per row, latest results first */
+  const kp=`<div class="dsh-kh">FY 2025–26 · latest results (April 1, 2025 – March 31, 2026)<span>Audited Public Accounts and 2025–26 Departmental Results Reports, both tabled Nov 6, 2026.</span></div>
+   <div class="dsh-kpis k4f" aria-label="FY 2025–26 summary">${[
+    ["Spent · FY 2025–26",fBk(S5.used),fPill(S5.used>S5.main?"off":"ok",(S5.used>S5.main?"Over starting budget +":"Under starting budget −")+fB(Math.abs(S5.used-S5.main))),"Starting budget "+fB(S5.main)+" (Main Estimates) · all "+D.length+" departments",fGauge(S5.used/S5.main*100,S5.used>S5.main?"off":"ok","Spent vs starting budget","of starting budget")],
+    ["Departments over starting budget · FY 2025–26",over5+" of "+D.length,fPill(over5>D.length/2?"off":"watch",overAuth5?overAuth5+" over total approved":"None over total approved"),"Spent more than the budget set at the start of the year. Parliament can approve more funding during the year.",""],
+    ["Approved but not spent · FY 2025–26",fBk(S5.lapsed),fPill("neu",fPf(S5.used/S5.auth*100)+"% of total approved was spent"),"Parliament approved "+fB(S5.auth)+" in total, including funding added during the year",fGauge(S5.used/S5.auth*100,"ok","Spent vs total approved","of total approved")],
+    ["Goals met · FY 2025–26",fN(K5.m)+" of "+fN(K5.m+K5.n),fPill(cl5,fN(K5.n)+" not met"),fN(K5.u)+" more not yet measurable or not rated",fGauge(q5,cl5,"Goals met","of goals rated")]
+   ].map(fCard).join("")}</div>
+   <div class="dsh-kh">FY 2026–27 · this year (April 1, 2026 – March 31, 2027)<span>Plans only: results for this year come out in fall 2027.</span></div>
+   <div class="dsh-kpis k2" aria-label="FY 2026–27 summary">${[
+    ["Budgeted spending · FY 2026–27",fBk(p26),fPill("neu",(p26>=p25?"+":"−")+Math.abs((p26-p25)/p25*100).toFixed(1)+"% vs FY 2025–26 plans"),(D.every(d=>d.plan.s26)?"All "+D.length+" departments, from their 2026–27 Departmental Plans":D.filter(d=>d.plan.s26).length+" of "+D.length+" departments from 2026–27 Departmental Plans")+". Does not include Budget 2026 (Nov 5, 2026) proposals.",""],
+    ["Staff planned · FY 2026–27",fN(f26),fPill("neu","Full-time staff"),"All "+D.length+" departments, from their 2026–27 Departmental Plans",""]
+   ].map(fCard).join("")}</div>`;
+  /* the table: one fiscal year at a time; every column is sortable */
+  const td=(v,html,cls)=>`<td data-v="${v==null?"":v}"${cls?` class="${cls}"`:""}>${html}</td>`;
+  const nm=d=>`<th scope="row" data-v="${fEsc(d.name)}"><button class="linkbtn fdgo" data-id="${d.id}">${d.name}</button></th>`;
+  const paC=a=>a?td(a.used/a.auth*100,`${fPf(a.used/a.auth*100)}% <small>${fB(a.lapsed)} unspent</small>`,"vcell dn"):td(null,'<span class="muted">—</span>');
+  const gC=(m,n)=>{const k=m+n,q=k?m/k*100:null;return k?td(q,`${fPf(q)}% <small>${m} of ${k}</small>`,"vcell "+(q>=75?"dn":q<50?"up":"cau")):td(null,'<span class="muted">—</span>');};
+  const dC=(p,a)=>{if(!p) return td(null,'<span class="muted">Not in open data</span>');const s=fSpend(p,a);return td(a-p,vsSgn(a-p,fB)+` <small>${vsP(s.pc)}</small>`,"vcell "+s.cls);};
+  const V={
+   y25:{lab:"FY 2025–26",sub:"latest results",
+    cols:[["Starting budget","Main Estimates"],["Spent","audited"],["Difference","from starting budget"],["Share of total approved spent","audited"],["Goals met","as rated by the department"]],
+    row:d=>{const x=T25(d.id),k=G25(d.id);return x?td(x.main,fB(x.main))+td(x.used,fB(x.used))+dC(x.main,x.used)+paC(x)+gC(k.m,k.n):td(null,"—")+td(null,"—")+td(null,"—")+td(null,"—")+gC(k.m,k.n);},
+    tot:`<td>${fB(S5.main)}</td><td>${fB(S5.used)}</td><td class="vcell ${sp5.cls}">${vsSgn(S5.used-S5.main,fB)} <small>${vsP(sp5.pc)}</small></td><td class="vcell dn">${fPf(S5.used/S5.auth*100)}% <small>${fB(S5.lapsed)} unspent</small></td><td>${fPf(q5)}% <small>${fN(K5.m)} of ${fN(K5.m+K5.n)}</small></td>`,
+    totLab:`all ${D.length} departments`,
+    notes:`<li><b>Starting budget</b> is the Main Estimates amount in the Public Accounts. <b>Difference</b> compares spending with it, so a department shows as over its starting budget even when Parliament approved extra funding during the year.</li>
+      <li><b>Share of total approved spent:</b> spending against all funding Parliament approved during the year, including Supplementary Estimates and transfers. Government-wide: ${fB(PA25_GOV.auth)} approved, ${fB(PA25_GOV.used)} spent, ${fB(PA25_GOV.lapsed)} not spent (${fA(PA25_SRC)}).</li>
+      <li><b>Transfers between departments</b> can make a department look over or under its starting budget. The Canadian Coast Guard moved from Fisheries and Oceans Canada to National Defence on Sept 2, 2025. Each department's FY 2025–26 section lists its transfers.</li>
+      <li><b>Goals met:</b> goals rated “met” out of those rated “met” or “not met”, from the 2025–26 Departmental Results Reports. Goals due later or not reported are left out.</li>`},
+   y24:{lab:"FY 2024–25",sub:"final results",
+    cols:[["Budget","start of year"],["Spent","actual"],["Difference","from budget"],["Share of total approved spent","audited"],["Goals met","as rated by the department"],["Reasons published","for big program differences"]],
+    row:d=>{const h=fLast(d),t=fTgt(d.c24);return (h?td(h[1],fB(h[1]))+td(h[2],fB(h[2])):td(null,"—")+td(null,"—"))+dC(h&&h[1],h&&h[2])+paC(d.pa24)+gC(d.c24["met"],d.c24["not met"])+(d.tr.big?td(d.tr.bigx/d.tr.big*100,fRatio(d.tr.bigx,d.tr.big).txt):td(null,'<span class="muted">—</span>'));},
+    tot:`<td>${fB(P)}</td><td>${fB(A)}</td><td class="vcell ${sp.cls}">${vsSgn(A-P,fB)} <small>${vsP(sp.pc)}</small></td>${PA?`<td class="vcell dn">${fPf(PA.used/PA.auth*100)}% <small>${fB(PA.lapsed)} unspent</small></td>`:"<td></td>"}<td>${fPf(tp)}% <small>${fN(C.m)} of ${fN(C.m+C.n)}</small></td><td>${TX.x} of ${TX.b}</td>`,
+    totLab:`${have.length} departments with results in the open data${D.length>have.length?" (excludes "+D.filter(d=>!fLast(d)).map(d=>d.name).join(", ")+"; the share-of-approved column includes it)":""}`,
+    notes:`<li><b>Budget, Spent and Difference</b> come from the Treasury Board's open data for FY 2024–25.</li>
+      ${PA?`<li><b>Share of total approved spent:</b> from the audited Public Accounts. Government-wide: ${fB(FSC.pa24.tot.auth)} approved, ${fB(FSC.pa24.tot.used)} spent, ${fB(FSC.pa24.tot.lapsed)} not spent (${fA(FSC.pa24.src)}).</li>`:""}
+      <li><b>Reasons published:</b> programs that were off budget by at least 10% and $1M, and how many of them include the department's reason in the open data. A department may still explain them in its Departmental Results Report.</li>`},
+   y26:{lab:"FY 2026–27",sub:"this year: plans",
+    cols:[["Budget","2026–27 Departmental Plan"],["Change","from FY 2025–26 plan"],["Staff planned","full-time staff"],["Goals set","for FY 2026–27"]],
+    row:d=>{const ch=d.plan.y25&&!d.plan.cmp26?(d.plan.y26-d.plan.y25)/d.plan.y25*100:null;return td(d.plan.y26,fB(d.plan.y26))+(ch!=null?td(ch,vsP(ch)):td(null,`<span class="muted">${d.plan.cmp26?"Not comparable":"—"}</span>`))+td(d.plan.f26,fN(d.plan.f26))+td(d.n26,String(d.n26));},
+    tot:`<td>${fB(p26)}</td><td>${vsP((p26-p25)/p25*100)}</td><td>${fN(f26)}</td><td>${fN(D.reduce((s,d)=>s+(+d.n26||0),0))}</td>`,
+    totLab:`all ${D.length} departments`,
+    notes:`<li><b>Budget</b> is planned spending in each department's 2026–27 Departmental Plan. It does not include Budget 2026 (Nov 5, 2026) proposals or funding added during the year; each department's FY 2026–27 section shows the Supplementary Estimates approved so far.</li>
+      <li><b>Not comparable:</b> the department's plan says its FY 2026–27 amounts cannot be compared directly with FY 2025–26, for example because of the Coast Guard's move to National Defence.</li>`}
+  };
+  const tbl=k=>{const v=V[k];return `<div class="sctwrap"><table class="sct fedtbl"><caption>${D.length} departments · ${v.lab} · select a name for its dashboard, or a heading to sort</caption><thead><tr><th scope="col"><button class="fsort" data-c="0">Department</button></th>${v.cols.map((c,i)=>`<th scope="col"><button class="fsort" data-c="${i+1}">${c[0]}<small class="fth">${c[1]}</small></button></th>`).join("")}</tr></thead><tbody>${D.map(d=>`<tr>${nm(d)}${v.row(d)}</tr>`).join("")}</tbody>
+     <tfoot><tr class="tot"><th scope="row">Total<small class="fcr">${v.totLab}</small></th>${v.tot}</tr></tfoot></table></div>
+     <div class="note"><ul class="fnotes">${v.notes}<li><b>Large statutory payments:</b> transfers to provinces (Finance Canada) and Old Age Security (Employment and Social Development Canada) make up most of those departments' totals.</li></ul></div>`;};
+  const yrs=[["y25","FY 2025–26","latest results"],["y24","FY 2024–25","final results"],["y26","FY 2026–27","this year: plans"]];
+  el.innerHTML=fedHead()+`<div class="dsh-kh"><span><b class="fmil">All amounts in millions of dollars ($M).</b> $1,000M is $1 billion. Large totals are rounded to the nearest million.</span></div>${kp}
     ${fedYearPanel(D)}
-    <div class="sctwrap"><table class="sct fedtbl"><caption>31 departments · select one for its dashboard</caption><thead><tr><th scope="col">Department</th><th scope="col">Budget<small class="fth">FY 2024–25</small></th><th scope="col">Spent<small class="fth">FY 2024–25</small></th><th scope="col">Difference<small class="fth">FY 2024–25</small></th><th scope="col">Goals met<small class="fth">FY 2024–25</small></th><th scope="col">Reasons given<small class="fth">big differences</small></th><th scope="col">Spent vs. total approved<small class="fth">audited, FY 2024–25</small></th><th scope="col">Spent vs. total approved<small class="fth">audited, FY 2025–26</small></th><th scope="col">Budget<small class="fth">FY 2026–27</small></th></tr></thead><tbody>${rows}
-      <tr class="tot"><th scope="row">Total<small class="fcr">FY 2024–25 columns: ${have.length} departments with results in the open data${D.length>have.length?" (excludes "+D.filter(d=>!fLast(d)).map(d=>d.name).join(", ")+")":""} · FY 2025–26 and FY 2026–27 columns: all ${D.length}${D.some(d=>d.plan.s26)?" · FY 2026–27 column: see note below":""}</small></th><td>${fB(P)}</td><td>${fB(A)}</td><td class="vcell ${sp.cls}">${vsSgn(A-P,fB)} <small>${vsP(sp.pc)}</small></td><td>${fPf(tp)}% <small>${fN(C.m)} of ${fN(C.m+C.n)}</small></td><td>${TX.x} of ${TX.b}</td>${paCell(PA)}${paCell(PA25_GOV31)}<td>${fB(p26)}</td></tr></tbody></table></div>
-    <div class="note"><ul class="fnotes">
-      ${D.every(d=>d.plan.s26)?`<li><b>FY 2026–27 column:</b> planned spending from each department's 2026–27 Departmental Plan.</li>`:D.some(d=>d.plan.s26)?`<li><b>FY 2026–27 column:</b> Forecasts from the 2025–26 Departmental Plans, except ${D.filter(d=>d.plan.s26).map(d=>d.name).join(", ")} (2026–27 Departmental Plan).${D.find(d=>d.id===20&&d.plan.s26)&&D.find(d=>d.id===12&&d.plan.s26)?" Both Fisheries and Oceans Canada and National Defence reflect the Canadian Coast Guard's move between them on Sept 2, 2025, so the Coast Guard is counted once, under National Defence. Departments not yet updated may also have changed since their 2025–26 plans.":" The Canadian Coast Guard moved from Fisheries and Oceans Canada to National Defence on Sept 2, 2025; until both departments are updated from their 2026–27 plans, this total may leave it out or count it twice."}</li>`:""}
-      ${PA?`<li><b>Spent vs. total approved:</b> FY 2024–25 spending against all funding Parliament approved during the year, from the audited Public Accounts; the amount shown was approved but not spent. The total row includes the Privy Council Office, which is not in the other FY 2024–25 columns. Government-wide: ${fB(FSC.pa24.tot.auth)} approved, ${fB(FSC.pa24.tot.used)} spent, ${fB(FSC.pa24.tot.lapsed)} lapsed (${fA(FSC.pa24.src)}).</li>`:""}
-      ${typeof PA25_GOV!=="undefined"?`<li><b>Spent vs. total approved, FY 2025–26:</b> each department's budgetary authorities and spending from the Public Accounts of Canada 2026, tabled Nov 6, 2026. Government-wide: ${fB(PA25_GOV.auth)} approved, ${fB(PA25_GOV.used)} spent, ${fB(PA25_GOV.lapsed)} lapsed (${fA(PA25_SRC)}).</li>`:""}
-      <li><b>Goals met:</b> goals rated “met” out of those rated “met” or “not met”. Goals not yet measurable or due later are left out.</li>
-      <li><b>Reasons given:</b> programs off budget by at least 10% and $1M, and how many include the department's reason in the open data. A department may still explain them in its report.</li>
-      <li><b>Large statutory payments:</b> transfers to provinces (Finance Canada) and Old Age Security (Employment and Social Development Canada) make up most of those departments' totals.</li>
-    </ul></div>
-    <div class="src">Source: ${fA(FSC_SRC.rbpo)} · ${fA(FSC_SRC.pipo)} · open data updated Oct 4, 2026</div>
+    <div class="fyr" role="group" aria-label="Fiscal year shown in the table"><span class="fyrl">Show the table for</span>${yrs.map((y,i)=>`<button type="button" data-y="${y[0]}" aria-pressed="${i?"false":"true"}">${y[1]} <small>· ${y[2]}</small></button>`).join("")}</div>
+    <div id="fedtblbox">${tbl("y25")}</div>
+    <div class="src">Sources: ${fA(PA25_SRC)} · ${typeof DRR25_SRC!=="undefined"?fA(DRR25_SRC)+" · ":""}${fA(FSC_SRC.rbpo)} · ${fA(FSC_SRC.pipo)}</div>
     ${fedCycle()}`;
-  el.querySelectorAll(".fdgo").forEach(b=>b.onclick=()=>{fedDept(+b.dataset.id); window.scrollTo(0,el.offsetTop-10);});
+  const box=el.querySelector("#fedtblbox");
+  const wire=()=>{
+    box.querySelectorAll(".fdgo").forEach(b=>b.onclick=()=>{fedDept(+b.dataset.id); window.scrollTo(0,el.offsetTop-10);});
+    box.querySelectorAll(".fsort").forEach(b=>b.onclick=()=>{
+      const c=+b.dataset.c, dir=b.dataset.dir==="desc"?"asc":b.dataset.dir==="asc"?"desc":(c?"desc":"asc"), tb=box.querySelector("tbody");
+      box.querySelectorAll(".fsort").forEach(x=>{delete x.dataset.dir; x.closest("th").removeAttribute("aria-sort");});
+      b.dataset.dir=dir; b.closest("th").setAttribute("aria-sort",dir==="asc"?"ascending":"descending");
+      const val=r=>r.children[c].dataset.v, rows=[...tb.rows];
+      rows.sort((x,y)=>{const a=val(x),z=val(y); if(a===""&&z!=="") return 1; if(z===""&&a!=="") return -1; const r=c?(+a)-(+z):a.localeCompare(z,"en-CA"); return dir==="asc"?r:-r;});
+      rows.forEach(r=>tb.appendChild(r));});
+  };
+  wire();
+  el.querySelectorAll(".fyr button").forEach(b=>b.onclick=()=>{el.querySelectorAll(".fyr button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); box.innerHTML=tbl(b.dataset.y); wire();});
 }
 function fedDept(id,tab0){
   const el=document.getElementById("fedscore"), d=FSC.depts.find(x=>x.id===id), h=fLast(d), t=fTgt(d.c24);
   const sp=h?fSpend(h[1],h[2]):null;
   const ftep=h&&h[3]?h[4]/h[3]*100:null;
-  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year on the left to see more.</span></div>
-   <div class="dsh-kpis k5">${[
-    ["Budget · FY 2026–27",fB(d.plan.y26),fPill("neu",d.plan.f26?fN(d.plan.f26)+" staff planned":"Budget"),(d.plan.s26?"From the department's 2026–27 plan":"Estimate in the department's 2025–26 plan")+". Budget 2026 changes (Nov 5, 2026) not included.",""],
-    (()=>{const T5=typeof PA25_TOT!=="undefined"&&PA25_TOT[d.id];if(!T5)return ["Budget · FY 2025–26",fB(d.plan.y25),fPill("neu","Plan"),"",""];const o5=T5.used-T5.main;return ["Spent · FY 2025–26",fB(T5.used),fPill(o5>0?"off":"ok",(o5>0?"Over budget +":"Under budget −")+fB(Math.abs(o5))),"Budget was "+fB(T5.main)+" · audited Public Accounts",fGauge(T5.used/T5.main*100,o5>0?"off":"ok","Spent vs budget")];})(),
-    ["Spent · FY 2024–25",h?fB(h[2]):"Not reported",h?sp.pill:fPill("neu","Not in open data"),h?"Budget was "+fB(h[1]):"FY 2024–25 results are not in the open data",h?fGauge(h[2]/h[1]*100,sp.cls==="up"?"off":"ok","Spent vs budget"):""],
-    ["Staff · FY 2024–25",h?fN(h[4]):"—",h?fPill(h[4]>h[3]?"watch":"ok",(h[4]>h[3]?"Above plan +":"Within plan −")+fN(Math.abs(h[4]-h[3]))+" staff"):"",h?"Planned "+fN(h[3])+" full-time staff":"",h&&ftep?fGauge(ftep,h[4]>h[3]?"watch":"ok","Staff vs plan"):""],
-    ["Goals met · FY 2024–25",t.n?d.c24["met"]+" of "+t.n:"—",t.n?fPill(t.cls,d.c24["not met"]+" not met"):fPill("neu","Not in open data"),(d.c24["not available"]+d.c24["to be achieved"]+d.c24[""])+" more can't be checked yet",t.n?fGauge(t.pct,t.cls,"Goals met"):""]
+  const R5=typeof DRR25!=="undefined"&&DRR25[d.id], H5=R5&&R5.h, K5=(R5?R5.goals:[]).reduce((c,g)=>{if(g.s==="met")c.m++;else if(g.s==="not met")c.n++;else c.u++;return c;},{m:0,n:0,u:0}), q5=K5.m+K5.n?K5.m/(K5.m+K5.n)*100:null, c5=q5==null?"neu":q5>=75?"ok":q5>=50?"watch":"off";
+  const cards=`<div class="dsh-kh"><span><b class="fmil">All amounts in millions of dollars ($M).</b> $1,000M is $1 billion. Pick a year on the left to see more.</span></div>
+   <div class="dsh-kh">FY 2025–26 · latest results (April 1, 2025 – March 31, 2026)<span>Audited Public Accounts and the 2025–26 Departmental Results Report, tabled Nov 6, 2026.</span></div>
+   <div class="dsh-kpis k3">${[
+    (()=>{const T5=typeof PA25_TOT!=="undefined"&&PA25_TOT[d.id];if(!T5)return ["Budget · FY 2025–26",fB(d.plan.y25),fPill("neu","Plan"),"",""];const o5=T5.used-T5.main;const X5=(typeof PA25_DATA!=="undefined"&&PA25_DATA[d.id]&&PA25_DATA[d.id].adj)||[], amt=r=>Object.values(r[1]).reduce((t,v)=>t+v,0);
+      const tOut=X5.filter(r=>/^To /.test(r[0])).sort((a,b)=>amt(a)-amt(b))[0], tIn=X5.filter(r=>/^From /.test(r[0])).sort((a,b)=>amt(b)-amt(a))[0];
+      const tr=tOut&&-amt(tOut)>=T5.main*0.05?" "+fB(-amt(tOut))+" of it was transferred "+fEsc(tOut[0].replace(/^To (The )?/,"to the "))+" during the year.":tIn&&amt(tIn)>=T5.main*0.05?" "+fB(amt(tIn))+" was transferred in "+fEsc(tIn[0].replace(/^From (The )?/,"from the "))+" during the year.":"";
+      return ["Spent · FY 2025–26",fB(T5.used),fPill(o5>0?"off":"ok",(o5>0?"Over starting budget +":"Under starting budget −")+fB(Math.abs(o5))),"Starting budget was "+fB(T5.main)+"."+tr+" Audited Public Accounts.",fGauge(T5.used/T5.main*100,o5>0?"off":"ok","Spent vs starting budget","of starting budget")];})(),
+    ["Staff · FY 2025–26",H5&&H5[3]?fN(H5[3]):"—",H5&&H5[2]?fPill(H5[3]>H5[2]?"watch":"ok",(H5[3]>H5[2]?"Above plan +":"Below plan −")+fN(Math.abs(H5[3]-H5[2]))+" staff"):fPill("neu","Not in open data"),H5&&H5[2]?"Planned "+fN(H5[2])+" full-time staff":"",H5&&H5[2]?fGauge(H5[3]/H5[2]*100,H5[3]>H5[2]?"watch":"ok","Staff vs plan","of planned staff"):""],
+    ["Goals met · FY 2025–26",q5!=null?K5.m+" of "+(K5.m+K5.n):"—",q5!=null?fPill(c5,K5.n+" not met"):fPill("neu","Not in open data"),K5.u+" more not yet measurable or not rated",q5!=null?fGauge(q5,c5,"Goals met","of goals rated"):""]
+   ].map(fCard).join("")}</div>
+   <div class="dsh-kh">FY 2026–27 · this year (April 1, 2026 – March 31, 2027)<span>Plans only: results come out in fall 2027.</span></div>
+   <div class="dsh-kpis k2">${[
+    ["Budget · FY 2026–27",fB(d.plan.y26),fPill("neu",d.plan.cmp26||"Planned spending"),(d.plan.s26?"From the department's 2026–27 Departmental Plan":"Estimate in the department's 2025–26 plan")+". Budget 2026 changes (Nov 5, 2026) not included.",""],
+    ["Staff planned · FY 2026–27",fN(d.plan.f26),fPill("neu","Full-time staff"),d.plan.s26?"From the department's 2026–27 Departmental Plan":"",""]
    ].map(fCard).join("")}</div>`;
   /* programs */
   const pr=d.progs.filter(p=>p.p||p.a).map(p=>({...p,v:p.a-p.p,pc:p.p?(p.a-p.p)/p.p*100:null}));
@@ -338,7 +402,7 @@ function fedDept(id,tab0){
   const hist=`<div class="sctwrap"><table class="sct"><caption>Budget vs. spent, and staff planned vs. actual, as published</caption><thead><tr><th scope="col">Fiscal year<small class="fth">April 1 to March 31</small></th><th scope="col">Budget</th><th scope="col">Spent</th><th scope="col">Difference</th><th scope="col">Staff planned</th><th scope="col">Staff actual</th></tr></thead><tbody>${d.hist.map(x=>{const pc=x[1]?(x[2]-x[1])/x[1]*100:null;return `<tr><th scope="row">FY ${fEsc(x[0])}</th><td>${fB(x[1])}</td><td>${fB(x[2])}</td><td class="vcell ${pc!=null?vplan("exp",pc):""}">${vsSgn(x[2]-x[1],fB)}${pc!=null?` <small>${vsP(pc)}</small>`:""}</td><td>${fN(x[3])}</td><td>${fN(x[4])}</td></tr>${x[5]&&x[5].v?`<tr class="fwhy"><td colspan="6"><b>Largest change: ${fEsc(x[5].n)} (${vsSgn(x[5].v,fB)}).</b> ${x[5].x?fEsc(x[5].x):'<span class="muted">No explanation in the open data.</span>'}</td></tr>`:""}`;}).join("")}
     <tr><th scope="row">FY 2025–26 <small>budget from the plan</small></th><td>${fB(d.plan.y25)}</td><td class="muted">${typeof PA25_TOT!=="undefined"&&PA25_TOT[d.id]?"See FY 2025–26":"—"}</td><td></td><td>${fN(d.plan.f25)}</td><td></td></tr>
     <tr><th scope="row">FY 2026–27 <small>budget</small></th><td>${fB(d.plan.y26)}</td><td></td><td></td><td>${fN(d.plan.f26)}</td><td></td></tr></tbody></table></div>
-    <div class="note">Each row's budget is the one published with that year's results. Big differences can come from money added during the year (Supplementary Estimates), programs moved between departments, or one-time payments set by law. The department's own reasons for FY 2024–25 are in the FY 2024–25 section.</div>`;
+    <div class="note">Each row's budget is the one published with that year's results. Big differences can come from funding added during the year (Supplementary Estimates), programs moved between departments, or one-time payments set by law. The department's own reasons for FY 2024–25 are in the FY 2024–25 section.</div>`;
   const srcTbl=`<div class="sctwrap"><table class="sct fsrc"><thead><tr><th scope="col">Report</th><th scope="col">Fiscal year</th><th scope="col">Used for</th></tr></thead><tbody>${[...new Map(d.src.map(s=>[s.u+s.y,s])).values()].map(s=>`<tr><th scope="row">${s.u?`<a href="${s.u}" target="_blank" rel="noopener">${fEsc(s.txt)}</a>`:fEsc(s.txt)}</th><td>${s.y}</td><td>${d.src.filter(z=>z.u===s.u&&z.y===s.y).map(z=>z.cat).join(", ")}</td></tr>`).join("")}</tbody></table></div>`;
   const tabs=[["b26","Budget 2026","Nov 5, 2026 · what's new for this department"],["y26","FY 2026–27","Apr 1, 2026 – Mar 31, 2027 · this year"],["y25","FY 2025–26","Apr 1, 2025 – Mar 31, 2026 · audited spending"],["y24","FY 2024–25","Apr 1, 2024 – Mar 31, 2025 · final results"],["hist","Spending history","FY 2020–21 to FY 2024–25"],["src","Sources","Where the numbers come from"]];
   const unexpl=(()=>{const e=fRatio(d.tr.bigx,d.tr.big);const un=pr.filter(p=>Math.abs(p.v)>=1e6&&(p.p===0||Math.abs(p.v)/Math.max(p.p,1)>=.1)&&!p.x).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
@@ -354,7 +418,7 @@ function fedDept(id,tab0){
        ["Staff planned",fN(d.plan.f26),fPill("neu",d.plan.cmp26?"Not comparable with FY 2025–26":d.plan.f25?vsP((d.plan.f26-d.plan.f25)/d.plan.f25*100)+" vs FY 2025–26":"Budget"),"Counted as full-time staff",""],
        ["Goals set",String(d.n26),fPill("neu","FY 2025–26: "+d.n25),"Goals the department set for FY 2026–27"+(d.dri26?` · the ${fEsc(d.plan.s26||"2026–27 Departmental Plan")} also lists ${d.dri26} department-wide goals (departmental result indicators)`:""),""]].map(fCard).join("")}</div>
      ${crpTbl([["FY 2026–27 budget",c=>fB(c[2])],["Change from FY 2025–26",c=>d.crpNote&&d.crpNote[c[0]]?`<span class="fcrn">${fEsc(d.crpNote[c[0]])}</span>`:c[1]?vsP((c[2]-c[1])/c[1]*100):"—"]],"FY 2026–27 · budget by main area of work",d.crp26)}${d.crp26note?`<p class="note">${fEsc(d.crp26note)}</p>`:""}${(()=>{const X=typeof EST26!=="undefined"&&EST26[d.id];if(!X||!d.plan.s26)return "";const me=X.A.reduce((t,r)=>t+r[2],0);return Math.abs(me-d.plan.y26)/me>0.005?`<p class="note">The ${fEsc(d.plan.s26)} counts ${fB(d.plan.y26)} as planned spending for FY 2026–27. The Main Estimates (section A above) show ${fB(me)}. The two documents count some items differently.</p>`:"";})()}
-     ${d.plan.y27&&d.plan.s26?`<div class="sctwrap"><table class="sct"><caption>Money and staff planned for the next three years, from the ${d.plan.s26}</caption><thead><tr><th scope="col">Fiscal year</th><th scope="col">Money planned</th><th scope="col">Staff planned</th></tr></thead><tbody>${[["FY 2026–27",d.plan.y26,d.plan.f26],["FY 2027–28",d.plan.y27,d.plan.f27],["FY 2028–29",d.plan.y28,d.plan.f28]].map(r=>`<tr><th scope="row">${r[0]}</th><td>${fB(r[1])}</td><td>${fN(r[2])}</td></tr>`).join("")}</tbody></table></div>`:""}
+     ${d.plan.y27&&d.plan.s26?`<div class="sctwrap"><table class="sct"><caption>Funding and staff planned for the next three years, from the ${d.plan.s26}</caption><thead><tr><th scope="col">Fiscal year</th><th scope="col">Funding planned</th><th scope="col">Staff planned</th></tr></thead><tbody>${[["FY 2026–27",d.plan.y26,d.plan.f26],["FY 2027–28",d.plan.y27,d.plan.f27],["FY 2028–29",d.plan.y28,d.plan.f28]].map(r=>`<tr><th scope="row">${r[0]}</th><td>${fB(r[1])}</td><td>${fN(r[2])}</td></tr>`).join("")}</tbody></table></div>`:""}
      <p class="fynote">This year's results come out in fall 2027, in the 2026–27 Departmental Results Report. ${d.plan.s26?`The amounts above are from the ${d.plan.s26}. ${d.chg?fEsc(d.chg):""}`:"The amounts above are the estimate in the 2025–26 Departmental Plan. The 2026–27 plan's spending tables are not in the open data yet."} They do not include the changes in Budget 2026 (Nov 5, 2026). See the Budget 2026 section.</p>
      <div class="src">Source: ${fA(FSC_SRC.rbpo)} · ${rep("2026","Goals","2026–27 Departmental Plan")}</div>`;})(),
    y25:(()=>{const e=est25Block(d), T=typeof PA25_TOT!=="undefined"&&PA25_TOT[d.id];

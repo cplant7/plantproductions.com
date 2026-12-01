@@ -49,6 +49,8 @@ const COMING=[
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-11-30","fedscore","Federal Departments Scorecard: easier to read. The summary now shows one fiscal year per row (FY 2025–26 results first, then FY 2026–27 plans); each gauge says what it is measured against; the departments table shows one fiscal year at a time and sorts by any column; a glossary is added under How to read this page; department pages note large transfers between departments, such as the Coast Guard's move to National Defence."],
+ ["2026-11-30","fedbudget","Federal Budget 2026: each section's main figure is shown before you open it; the date notes and a glossary are under How to read this page; the FY 2025–26 audited deficit ($39.3 billion, Annual Financial Report, Nov 6, 2026) is added to Projections compared with results."],
  ["2026-11-14","vicscore","Victoria: Council pages and scorecard now use the City's Declaration of Official Election Results (certified Oct 21, 2026) instead of the preliminary counts."],
  ["2026-11-14","fedscore","Federal Departments Scorecard: \"What happened in FY 2025–26\" panel added, from the Public Accounts, the Annual Financial Report and the 2025–26 Departmental Results Reports."],
  ["2026-11-14","fedscore","Federal Departments Scorecard: Supplementary Estimates (B), 2026–27 (tabled Nov 6, 2026) added to the FY 2026–27 Financials for all 31 departments."],
