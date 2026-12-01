@@ -2,7 +2,7 @@
 const BC_S = {
   cab:["The Canadian Press: List of the new B.C. Conservative cabinet (Nov 20 2026, via InfoNews)","https://infonews.ca/news/7990273/a-list-of-who-is-in-the-new-british-columbia-conservative-cabinet/"],
   mrn:["Maple Ridge News: B.C. Conservatives form government as new cabinet ministers are sworn in (Nov 20 2026)","https://mapleridgenews.com/2026/11/20/b-c-conservatives-form-government-as-new-cabinet-ministers-are-sworn-in/"],
-  dm:["BC Deputy Ministers' Council page (updated Oct 26 2026, before the change of government)","https://www2.gov.bc.ca/gov/content/governments/organizational-structure/cabinet/deputy-ministers"],
+  dm:["Government of B.C.: Deputy Ministers' Council of British Columbia (updated Nov 25 2026)","http://www2.gov.bc.ca/gov/topic.page?id=19C77917F9C04812B152A3DA8D31C402"],
   psa:["Public Service Act, s. 12","https://free.bcpublications.ca/civix/document/id/consol3/consol3/96385_01"]
 };
 const BC_SECTORS=[
@@ -36,30 +36,28 @@ const BC_MIN=[
  {id:"elliott",name:"Caroline Elliott",title:"Attorney General",links:["ag"]}
 ];
 const dm=(name,role,extra)=>({name,role,status:"A",src:"dm",...(extra||{})});
-/* Deputy ministers: the new government had not announced its deputy ministers on Nov 20, 2026.
-   Where a ministry kept its name, the deputy listed on Oct 26, 2026 is shown and labelled as such. */
-const DM_OLD=" (listed Oct 26, 2026; not yet confirmed by the new government)";
-const dmo=(name,role)=>dm(name,role+DM_OLD,{status:"C"});
+/* Deputy ministers: from the Deputy Ministers' Council page, updated Nov 25, 2026 (the new government's ministries). */
+const dmo=(name,role)=>dm(name,role);
 const BC_OUT=[
- {id:"premier",abbr:"Premier",name:"Office of the Premier",heads:[dmo("Shannon Salter","Deputy Minister to the Premier, Cabinet Secretary and Head of the Public Service")]},
- {id:"sd",abbr:"SD",name:"Ministry of Social Development",heads:[],desc:"New ministry name. Previously Social Development and Poverty Reduction."},
- {id:"fin",abbr:"FIN",name:"Ministry of Finance",heads:[dmo("Jonathan Dubé","Acting Deputy Minister")]},
+ {id:"premier",abbr:"Premier",name:"Office of the Premier",heads:[dmo("Kim Henderson","Deputy Minister to the Premier, Cabinet Secretary and Head of the Public Service"),dmo("Thomas McCarthy","Deputy Minister, Office of the Premier")]},
+ {id:"sd",abbr:"SD",name:"Ministry of Social Development",heads:[dmo("Teri Collins","Deputy Minister")],desc:"New ministry name. Previously Social Development and Poverty Reduction."},
+ {id:"fin",abbr:"FIN",name:"Ministry of Finance",heads:[dmo("Heather Wood","Deputy Minister and Secretary to Treasury Board"),dmo("Deb Godfrey","Deputy Minister and Head of the BC Public Service Agency"),dmo("Steve Vanagas","Deputy Minister, Government Communications and Public Engagement"),dmo("John Davison","President and Chief Executive Officer, Public Sector Employers' Council Secretariat")]},
  {id:"irr",abbr:"IRR",name:"Ministry of Indigenous Relations and Reconciliation",heads:[dmo("Alex MacLennan","Deputy Minister")]},
- {id:"hlth",abbr:"HLTH",name:"Ministry of Health",heads:[dmo("Cynthia Johansen","Deputy Minister")]},
- {id:"agri",abbr:"AGRI",name:"Ministry of Agriculture",heads:[],desc:"New ministry name. Previously Agriculture and Food."},
- {id:"cst",abbr:"CST",name:"Ministry of Citizens' Services and Technology",heads:[],desc:"New ministry name. Previously Citizens' Services."},
- {id:"edt",abbr:"EDT",name:"Ministry of Economic Development and Tourism",heads:[],desc:"New ministry."},
- {id:"emp",abbr:"EMPR",name:"Ministry of Energy, Mines and Petroleum Resources",heads:[],desc:"New ministry."},
- {id:"psel",abbr:"PSEL",name:"Ministry of Post-Secondary Education and Labour",heads:[],desc:"New ministry."},
- {id:"env",abbr:"ENV",name:"Ministry of Environment",heads:[],desc:"New ministry name. Previously Environment and Parks."},
- {id:"mcfd",abbr:"MCFD",name:"Ministry of Children and Family Development",heads:[dmo("Keith M. Godin","Deputy Minister")]},
- {id:"ecc",abbr:"ECC",name:"Ministry of Education and Child Care",heads:[dmo("Kathryn Krishna","Deputy Minister")]},
- {id:"for",abbr:"FOR",name:"Ministry of Forests",heads:[dmo("Makenzie Leine","Deputy Minister")]},
- {id:"lhsc",abbr:"LGHSC",name:"Ministry of Local Government, Housing, Sport and Culture",heads:[],desc:"New ministry."},
- {id:"ti",abbr:"TI",name:"Ministry of Transportation and Infrastructure",heads:[],desc:"New ministry."},
- {id:"pssg",abbr:"PSSG",name:"Ministry of Public Safety and Solicitor General",heads:[dmo("Tara Richards","Deputy Solicitor General")]},
- {id:"wlnro",abbr:"WLNRO",name:"Ministry of Water, Land and Natural Resource Operations",heads:[],desc:"New ministry."},
- {id:"ag",abbr:"AG",name:"Ministry of Attorney General",heads:[dmo("Barbara Carmichael","Deputy Attorney General")]}
+ {id:"hlth",abbr:"HLTH",name:"Ministry of Health",heads:[dmo("Peter Pokorny","Deputy Minister")]},
+ {id:"agri",abbr:"AGRI",name:"Ministry of Agriculture",heads:[dmo("Michelle Koski","Deputy Minister")],desc:"New ministry name. Previously Agriculture and Food."},
+ {id:"cst",abbr:"CST",name:"Ministry of Citizens' Services and Technology",heads:[dmo("Silas Brownsey","Deputy Minister")],desc:"New ministry name. Previously Citizens' Services."},
+ {id:"edt",abbr:"EDT",name:"Ministry of Economic Development and Tourism",heads:[dmo("Fazil Mihlar","Deputy Minister")],desc:"New ministry."},
+ {id:"emp",abbr:"EMPR",name:"Ministry of Energy, Mines and Petroleum Resources",heads:[dmo("Nathaniel Amann-Blake","Deputy Minister")],desc:"New ministry."},
+ {id:"psel",abbr:"PSEL",name:"Ministry of Post-Secondary Education and Labour",heads:[dmo("Trevor Hughes","Deputy Minister")],desc:"New ministry."},
+ {id:"env",abbr:"ENV",name:"Ministry of Environment",heads:[dmo("Lori Halls","Deputy Minister and Chief Executive Assessment Officer")],desc:"New ministry name. Previously Environment and Parks."},
+ {id:"mcfd",abbr:"MCFD",name:"Ministry of Children and Family Development",heads:[dmo("Kaye Krishna","Deputy Minister")]},
+ {id:"ecc",abbr:"ECC",name:"Ministry of Education and Child Care",heads:[dmo("Bobbi Plecas","Deputy Minister")]},
+ {id:"for",abbr:"FOR",name:"Ministry of Forests",heads:[dmo("Janis Simpkins","Deputy Minister")]},
+ {id:"lhsc",abbr:"LGHSC",name:"Ministry of Local Government, Housing, Sport and Culture",heads:[dmo("Jonathan Dubé","Deputy Minister")],desc:"New ministry."},
+ {id:"ti",abbr:"TI",name:"Ministry of Transportation and Infrastructure",heads:[dmo("Keith M. Godin","Deputy Minister")],desc:"New ministry."},
+ {id:"pssg",abbr:"PSSG",name:"Ministry of Public Safety and Solicitor General",heads:[dmo("Tara Richards","Deputy Solicitor General"),dmo("Lorie Hrycuik","Deputy Minister, Emergency Management BC")]},
+ {id:"wlnro",abbr:"WLNRO",name:"Ministry of Water, Land and Natural Resource Operations",heads:[dmo("Kevin Jardine","Deputy Minister")],desc:"New ministry."},
+ {id:"ag",abbr:"AG",name:"Ministry of Attorney General",heads:[dmo("Geoff Cowper","Deputy Attorney General")]}
 ];
 const BC_MOS=[["Harman Bhangu","Labour"],["Carson Binda","Red Tape Reduction"],["Ward Stamer","Emergency Management"],["Anna Kindy","Rural Development"],["Pete Davis","Mining"],["Zeeshan Wahla","Housing"]];
 const BC_PS=[["Rosalyn Bird","Armed Forces and Veterans Affairs"],["Margareta Dovgal","Children and Youth with Special Needs"],["Steve Kooner","Insurance Corporation of British Columbia"],["Misty Van Popta","Infrastructure"],["Megan Knight","Metro Vancouver"],["Tracy St. Claire","Rural Health"],["Sharon Hartwell","Seniors"],["Mandeep Dhaliwal","Sport and Culture"],["Sacha Peter","Technology and Innovation"],["Jody Toor","Tourism"],["Harj Dhaliwal","TransLink"],["Bryan Tepper","Urban Policing"]];

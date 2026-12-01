@@ -171,7 +171,7 @@ function bmTip(e,d){
   else if(d.type==="minister") h=`<b>${d.m.name}</b><span>${d.m.title}</span><span>${d.m.mpp?"MLA for "+d.m.mpp.place:""}</span>`;
   else if(d.type==="ministry") h=`<b>${d.o.name}</b><span>${d.o.heads.length?d.o.heads.map(x=>x.name).join(", "):"Deputy minister not yet announced"}</span>`;
   else if(d.type==="premier") h=`<b>Lorne Doerkson</b><span>Premier · Conservative leader · Cariboo-Chilcotin</span>`;
-  else if(d.type==="sec") h=`<b>Shannon Salter</b><span>Deputy Minister to the Premier, Cabinet Secretary and Head of the Public Service</span>`;
+  else if(d.type==="sec") h=`<b>Kim Henderson</b><span>Deputy Minister to the Premier, Cabinet Secretary and Head of the Public Service</span>`;
   else if(d.type==="lg") h=`<b>${BC_LG.name}</b><span>${BC_LG.title}</span>`;
   else h=`<b>Statutory officers</b><span>${BC_OFFICERS.map(o=>o.role).join(" · ")}</span>`;
   t.innerHTML=h; t.hidden=false; const r=document.getElementById("bm-stage").getBoundingClientRect(); let lx=e.clientX-r.left+16; if(lx>r.width-280) lx-=300; t.style.left=lx+"px"; t.style.top=(e.clientY-r.top+16)+"px";
@@ -204,13 +204,13 @@ function bmPanel(key){
     h=`<div class="kicker">Independent of government</div><h2>Statutory officers of the Legislature</h2><div class="lede">Appointed by and reporting to the whole Legislature, not to the Premier or Cabinet.</div>
       <ul class="list">${BC_OFFICERS.map(o=>`<li class="item"><span class="nm">${o.name||`<span class="muted">Name not confirmed here</span>`}</span><span class="rl"><b>${o.role}</b> · ${o.what}</span>${srcA(o.src)}</li>`).join("")}</ul>${srcA(BC_OFF_SRC)}`;
   } else if(key==="sec"){
-    h=`<div class="kicker">Public service</div><h2>Shannon Salter</h2><div class="lede">Deputy Minister to the Premier, Cabinet Secretary and Head of the BC Public Service. Leads the deputy ministers who run each ministry.</div>
-      <div class="note">Listed in this role on October 26, 2026. The new government had not announced its senior public service appointments when this page was updated.</div><div class="note">Public servants are non-partisan, so there is no party colour here.</div>${srcA(BC_S.dm)}`;
+    h=`<div class="kicker">Public service</div><h2>Kim Henderson</h2><div class="lede">Deputy Minister to the Premier, Cabinet Secretary and Head of the BC Public Service. Leads the deputy ministers who run each ministry.</div>
+      <div class="note">Listed in this role on the Deputy Ministers' Council page, updated November 25, 2026.</div><div class="note">Public servants are non-partisan, so there is no party colour here.</div>${srcA(BC_S.dm)}`;
   } else if(key.startsWith("o_")){
     const o=[...D.ministries,...D.premierOffices].find(x=>"o_"+x.id===key);
     h=`<div class="kicker">Ministry · ${o.abbr}</div><h2>${o.name}</h2><h3>Minister${o.ms.length>1?"s":""}</h3>${o.desc?`<div class="note">${o.desc}</div>`:""}
       ${o.ms.length?`<ul class="list">${o.ms.map(m=>`<li class="item"><button class="linkbtn" data-k="${m.id}">${m.name}</button><span class="rl">${m.title}${m.mpp?" · MLA for "+m.mpp.place:""}</span></li>`).join("")}</ul>`:`<ul class="list"><li class="item"><button class="linkbtn" data-k="premier">Lorne Doerkson</button><span class="rl">Premier</span></li></ul>`}
-      <h3>Deputy minister${o.heads.length>1?"s":""} (public service)</h3>${o.heads.length?dmList(o):`<p class="muted">Not yet announced by the new government.</p>`}${srcA(BC_S.cab)}`;
+      <h3>Deputy minister${o.heads.length>1?"s":""} (public service)</h3>${o.heads.length?dmList(o):`<p class="muted">Not yet announced by the new government.</p>`}${srcA(BC_S.dm)}`;
   } else if(/^m\d+$/.test(key)){
     const m=D.mpps[+key.slice(1)], mn=D.mins.find(x=>x.mpp===m);
     if(mn) return bmPanel(mn.id); if(m===D.doerk) return bmPanel("premier");
@@ -247,7 +247,7 @@ function bmSearchIndex(){ const D=BM.D, idx=[];
   D.mpps.forEach(m=>{ const mn=D.mins.find(x=>x.mpp===m); idx.push({k:bmKeyForMpp(m.i),label:m.name,sub:`${D.G[m.group].short} · ${m.place}${mn?" · "+mn.title:""}`}); });
   D.mins.filter(m=>!m.mpp).forEach(m=>idx.push({k:m.id,label:m.name,sub:m.title+" · not re-elected"}));
   [...D.ministries,...D.premierOffices].forEach(o=>{ idx.push({k:"o_"+o.id,label:o.name,sub:o.abbr}); o.heads.forEach(x=>idx.push({k:"o_"+o.id,label:x.name,sub:x.role+" · "+o.abbr})); });
-  idx.push({k:"sec",label:"Shannon Salter",sub:"Head of the Public Service"},{k:"lg",label:BC_LG.name,sub:BC_LG.title});
+  idx.push({k:"sec",label:"Kim Henderson",sub:"Head of the Public Service"},{k:"lg",label:BC_LG.name,sub:BC_LG.title});
   BC_OFFICERS.forEach(o=>idx.push({k:"officers",label:o.name||o.role,sub:o.role}));
   return idx; }
 function renderBcMap(){

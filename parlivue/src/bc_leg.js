@@ -49,7 +49,7 @@ function renderBcLeg(){
           ["Cabinet","is the Premier's team: 18 ministers, each also an MLA with a seat in the room."],
           ["Ministries","are the departments that do the work, like Health or Forests. A deputy minister runs each one every day."]],
          [["Point at","or tap any dot, name or box to see who it is."],["Click a minister","to see their ministry and their seat."],["Click a ministry","to see who is in charge of it."],["Search","for any MLA, riding, minister or ministry. Details appear in the box under the map."]],
-         "MLAs from the final count. Cabinet from The Canadian Press list of November 20, 2026. Deputy ministers were not yet announced by the new government.")}
+         "MLAs from the final count. Cabinet from The Canadian Press list of November 20, 2026. Deputy ministers from the Deputy Ministers' Council page, updated November 25, 2026.")}
        <div id="bm-slot"></div>
        <div class="src">${C.approx}</div></section>
      <div class="hgrid"><div class="hmain"><section class="nsec"><div class="kicker">About the Legislature</div><h2 class="nh">What the Legislative Assembly does</h2>

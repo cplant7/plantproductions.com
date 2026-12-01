@@ -68,7 +68,7 @@ const DS={
    inner:BC_MIN.map(m=>({...m,role:"bc_min",src:"cab"})),
    outer:BC_OUT, hubLinks:["premier"],
    sats:[{key:"mos",pos:"top",label:"Ministers of State",sub:"6 · WITHIN PORTFOLIOS",color:"var(--muted)",role:"bc_mos",list:BC_MOS.map(m=>[m[0],"Minister of State for "+m[1]]),src:"cab"},
-         {key:"head",pos:"bottom",label:"Head of Public Service",sub:"DEPUTY MINISTERS' COUNCIL",color:"var(--brass)",ps:true,person:"Shannon Salter",title:"Deputy Minister to the Premier, Cabinet Secretary and Head of the Public Service (listed Oct 26, 2026; not yet confirmed by the new government)",role:"bc_head",status:"C",src:"dm"}]},
+         {key:"head",pos:"bottom",label:"Head of Public Service",sub:"DEPUTY MINISTERS' COUNCIL",color:"var(--brass)",ps:true,person:"Kim Henderson",title:"Deputy Minister to the Premier, Cabinet Secretary and Head of the Public Service",role:"bc_head",status:"A",src:"dm"}]},
  victoria:{id:"victoria",tab:"Victoria",stamp:"City of Victoria · Snapshot Nov 5 2026",
    tagline:"Who runs the City of Victoria: the Mayor and Council, the City Manager and department directors, the independent boards, and where the 2026 budget goes.",
    party:"ind", hub:{name:"Marianne Alto",kicker:"MAYOR",l1:"Marianne",l2:"Alto",title:"Mayor of Victoria",role:"vic_mayor",src:"elec"},
