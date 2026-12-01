@@ -36,6 +36,8 @@ const NEWS=[
   ents:[["federal","hub"]],src:["PMO, Nov 1 2026","https://www.pm.gc.ca/en/news/news-releases/2026/11/01/prime-minister-carney-announces-elections"]},
  {date:"2026-10-24",tag:"Election",title:"B.C. election: BC Conservatives win a majority",text:"The final count gave the Conservatives 64 seats, the NDP 27 and the Greens 2. Lorne Doerkson was sworn in as Premier on Nov 20.",
   ents:[],people:[["Lorne Doerkson","con"],["David Eby","ndp"]],go:"bcscore",src:BC_TRANSITION.srcs[0]},
+ {date:"2026-10-21",tag:"Government",title:"Québec: Paul St-Pierre Plamondon sworn in as Premier",text:"The Parti Québécois formed a minority government after the October 5, 2026 election, with 60 of 127 seats. The Premier named a Conseil des ministres of 22 ministers. See the new National Assembly page.",
+  ents:[],go:"qcleg",src:["CTV News / The Canadian Press, Oct 21 2026","https://www.ctvnews.ca/montreal/article/quebec-premier-designate-paul-st-pierre-plamondon-to-be-sworn-in-and-unveil-cabinet/"]},
  {date:"2026-03-26",tag:"Budget",title:"Ontario 2026 Budget tabled",text:"Ontario's fiscal plan for FY 2026–27 to FY 2028–29: a $13.8 billion deficit planned for FY 2026–27.",
   ents:[],go:"onscore",src:["2026 Ontario Budget","https://budget.ontario.ca/2026/brief.html"]},
  {date:"2026-02-17",tag:"Budget",title:"B.C. Budget 2026 tabled",text:"B.C.'s fiscal plan and Estimates for FY 2026–27, with service plans for each ministry.",
@@ -43,12 +45,15 @@ const NEWS=[
 ];
 /* Coming up: scheduled releases that will update the scorecards */
 const COMING=[
+ ["Dec 2, 2026","Opening sitting of Québec's 44th legislature; the National Assembly elects its President"],
  ["Dec 7, 2026","Six federal by-elections"],
  ["Spring 2027","Federal Main Estimates and 2027–28 Departmental Plans; B.C. and Ontario budgets"],
  ["Summer–fall 2027","B.C. and Ontario Public Accounts for FY 2026–27"]
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-12-01","qcleg","Québec: National Assembly page added. All 127 MNAs elected October 5, 2026 (PQ 60, PLQ 39, PCQ 19, QS 9) from the Assemblée nationale's member list, with Premier Paul St-Pierre Plamondon's Conseil des ministres (22 ministers, as listed on quebec.ca, updated Nov 3, 2026) and 18 portfolios. Seats are grouped by party until the Assembly publishes a seating plan; the President (Speaker) will be added once elected."],
+ ["2026-12-01","bcleg","British Columbia: deputy ministers added for all 18 ministries and the Office of the Premier, from the Deputy Ministers' Council page (updated Nov 25, 2026). Kim Henderson is shown as Deputy Minister to the Premier, Cabinet Secretary and Head of the Public Service. Seats stay grouped by party until the Legislature publishes its seating plan."],
  ["2026-11-30","fedscore","Federal Departments Scorecard: easier to read. The summary now shows one fiscal year per row (FY 2025–26 results first, then FY 2026–27 plans); each gauge says what it is measured against; the departments table shows one fiscal year at a time and sorts by any column; a glossary is added under How to read this page; department pages note large transfers between departments, such as the Coast Guard's move to National Defence."],
  ["2026-11-30","fedbudget","Federal Budget 2026: each section's main figure is shown before you open it; the date notes and a glossary are under How to read this page; the FY 2025–26 audited deficit ($39.3 billion, Annual Financial Report, Nov 6, 2026) is added to Projections compared with results."],
  ["2026-11-20","bc","British Columbia: Cabinet wheel and Legislature page now show Premier Lorne Doerkson's Cabinet (sworn in Nov 20, 2026) and the 18 new ministries, with MLAs from the final count. Deputy ministers for renamed or new ministries are not yet announced. Seats stay grouped by party until the Legislature publishes its seating plan."],

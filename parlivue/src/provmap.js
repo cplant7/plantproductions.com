@@ -50,11 +50,11 @@ function pvBuild(cfg){
     ch.append("rect").attr("x",m.px-dw/2+2).attr("y",m.py-dh/2+2).attr("width",dw-4).attr("height",dh-4).attr("rx",9).attr("class",front?"pmdesk front":"pmdesk").attr("fill",front?"#222":"#1b1b1b");
     if(m.group!==cfg.gov) ch.append("rect").attr("x",m.px-dw/2).attr("y",m.py-dh/2).attr("width",dw).attr("height",dh).attr("rx",11).attr("class","pmblock").attr("stroke",G[m.group].color); });
   if(cfg.vacant) cfg.vacant.forEach(v=>{ const [vx,vy]=T(v[0],v[1]); ch.append("rect").attr("x",vx-dw/2+2).attr("y",vy-dh/2+2).attr("width",dw-4).attr("height",dh-4).attr("rx",9).attr("class","pmdesk").attr("fill","none").attr("stroke","var(--rule)").attr("stroke-dasharray","3 3"); });
-  const [sx,sy]=[C.spk.px,C.spk.py];
+  const [sx,sy]=C.spk?[C.spk.px,C.spk.py]:cfg.T(cfg.chair[0],cfg.chair[1]); /* no Speaker yet: draw the empty chair */
   ch.append("rect").attr("x",sx-24).attr("y",sy-24).attr("width",48).attr("height",48).attr("rx",10).attr("fill","none").attr("stroke","var(--brass)").attr("stroke-width",2);
   const below=cfg.spkLabel==="below", sl=cfg.spkLabelSide||-1, sa=below?"middle":sl<0?"end":"start", lx0=below?sx:sx+sl*34, ly0=below?sy+42:sy-2;
   ch.append("text").attr("x",lx0).attr("y",ly0).attr("text-anchor",sa).attr("class","clbl brass").text(cfg.spkWord||"SPEAKER");
-  ch.append("text").attr("x",lx0).attr("y",ly0+14).attr("text-anchor",sa).attr("class","clbl").text(C.spk.name.toUpperCase());
+  ch.append("text").attr("x",lx0).attr("y",ly0+14).attr("text-anchor",sa).attr("class","clbl").text(C.spk?C.spk.name.toUpperCase():(cfg.spkPending||"TO BE ELECTED").toUpperCase());
   const bot=cfg.bot;
   if(!cfg.noSides) [["gov",(cfg.sideNames||["GOVERNMENT"])[0],"SPEAKER'S RIGHT"],["opp",(cfg.sideNames||[0,"OPPOSITION"])[1],"SPEAKER'S LEFT"]].forEach(([k,a,b])=>{ const x=T(cfg.sideLbl[k][0],cfg.sideLbl[k][1]||0)[0];
     ch.append("text").attr("x",x).attr("y",bot+36).attr("text-anchor","middle").attr("class","clbl side").text(a);
@@ -182,7 +182,7 @@ function pvPanel(cfg,key){
   else if(!key){
     h=`<div class="kicker">Start here</div><h2>How power flows in ${cfg.region}</h2>
       <ol class="steps">${cfg.steps?cfg.steps.map(x=>`<li>${x}</li>`).join(""):`<li><b>Voters</b> in each of the ${cfg.total||C.members.length} ${cfg.placeNounPl} elect one MLA. The last general election was ${cfg.lastElection}.</li><li>The ${cfg.crown||"Lieutenant Governor"} asks the leader who holds the Assembly's confidence to form government. The <b>${cfg.govName} holds ${c[cfg.gov]||0} of ${cfg.total||C.members.length}</b> seats, past the ${C.majority} needed.</li><li><b>${cfg.premier.name}</b>, as Premier, chooses <b>Cabinet</b>, and the ${cfg.crown||"Lieutenant Governor"} appoints them on the Premier's advice.</li><li>Each minister directs one or more <b>${(cfg.minTitle||"ministries").toLowerCase()}</b>, which deputy ministers run day to day.</li>`}</ol>
-      <h3>Key roles</h3><ul class="list"><li class="item"><button class="linkbtn" data-k="premier">${cfg.premier.name}</button><span class="rl">Premier</span></li>${opp?`<li class="item"><button class="linkbtn" data-k="m${opp.i}">${opp.name}</button><span class="rl">${cfg.oppLeaderTitle||"Leader of the Opposition"}</span></li>`:""}<li class="item"><button class="linkbtn" data-k="m${C.spk.i}">${C.spk.name}</button><span class="rl">Speaker</span></li><li class="item"><button class="linkbtn" data-k="lg">${cfg.LG.name}</button><span class="rl">${cfg.crown||"Lieutenant Governor"}</span></li></ul>
+      <h3>Key roles</h3><ul class="list"><li class="item"><button class="linkbtn" data-k="premier">${cfg.premier.name}</button><span class="rl">Premier</span></li>${opp?`<li class="item"><button class="linkbtn" data-k="m${opp.i}">${opp.name}</button><span class="rl">${cfg.oppLeaderTitle||"Leader of the Opposition"}</span></li>`:""}${C.spk?`<li class="item"><button class="linkbtn" data-k="m${C.spk.i}">${C.spk.name}</button><span class="rl">Speaker</span></li>`:`<li class="item"><span class="nm">${cfg.spkPending||"To be elected"}</span><span class="rl">Speaker</span></li>`}<li class="item"><button class="linkbtn" data-k="lg">${cfg.LG.name}</button><span class="rl">${cfg.crown||"Lieutenant Governor"}</span></li></ul>
       <div class="note">Hover or tap anything. Pick a minister or ministry and a line runs back to the minister's seat.</div>${srcA(S.mla)}${srcA(S.cab)}`;
   } else if(key==="premier"){
     h=head(D.prem,`Premier of ${cfg.region}`,cfg.gov,cfg.premier.place)+`<div class="lede">${cfg.premier.lede}</div>
