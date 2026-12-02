@@ -26,6 +26,8 @@ const NOT_RUNNING_SRC=["Wikipedia: 2026 BC general election","https://en.wikiped
 // News items: summaries are written here in plain words; follow the source link for the full story.
 /* Key events: only those that change a scorecard (budgets, Public Accounts, elections, Cabinet changes). Newest first. */
 const NEWS=[
+ {date:"2026-12-01",tag:"Legislature",title:"Québec: National Assembly opens; Jean-François Arsenault elected President",text:"The 44th legislature opened on December 1, 2026. MNAs elected Jean-François Arsenault (PQ, Granby) as President of the National Assembly, with Nathalie Boisclair, Pier-Luc Bujold and Frantz Benjamin as first, second and third vice-presidents.",
+  ents:[],go:"qcleg",src:["Gouvernement du Québec (CNW), Dec 1 2026","https://www.quebec.ca/nouvelles/actualites/details/44e-legislature-de-lassemblee-nationale-du-quebec-election-de-la-presidence-et-des-membres-de-la-vice-presidence-73282"]},
  {date:"2026-11-20",tag:"Cabinet",title:"B.C.: Premier Lorne Doerkson and Cabinet sworn in",text:"The new Cabinet has 18 ministers, 6 ministers of state and 12 parliamentary secretaries. Ministries went from 23 to 18. Claire Rattée is Deputy Premier and Minister of Social Development; Peter Milobar is Minister of Finance. FY 2026–27 figures on the B.C. scorecard still follow the old ministry structure.",
   ents:[["bc","hub"],["bc","rattee"],["bc","milobar"]],go:"bc",src:["The Canadian Press via InfoNews, Nov 20 2026","https://infonews.ca/news/7990273/a-list-of-who-is-in-the-new-british-columbia-conservative-cabinet/"]},
  {date:"2026-11-06",tag:"Public accounts",title:"Public Accounts of Canada 2026 tabled",text:"The audited federal results for FY 2025–26 were tabled with the Supplementary Estimates (B), 2026–27 and the 2025–26 Departmental Results Reports. The Public Accounts report an annual deficit of $39.3 billion: revenues of $526.4 billion, program expenses of $498.5 billion, public debt charges of $53.5 billion and net actuarial losses of $13.6 billion.",
@@ -48,11 +50,11 @@ const COMING=[
  ["Summer–fall 2027","B.C. and Ontario Public Accounts for FY 2026–27"],
  ["Spring 2027","Federal Main Estimates and 2027–28 Departmental Plans; B.C. and Ontario budgets"],
  ["December 2026","New Brunswick Public Accounts, Volume II (department results for FY 2025–26); last year's volume was tabled Dec 19"],
- ["Dec 7, 2026","Six federal by-elections"],
- ["Dec 2, 2026","Opening sitting of Québec's 44th legislature; the National Assembly elects its President"]
+ ["Dec 7, 2026","Six federal by-elections"]
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-12-02","qcleg","Québec National Assembly: Jean-François Arsenault (PQ, Granby) is shown in the President's chair, elected December 1, 2026, with the three vice-presidents. The page now notes the parliamentary groups: PQ government, Liberal Official Opposition, Conservative second opposition group; the Assembly lists Québec solidaire's 9 MNAs under Independents (a group needs 12 MNAs or 20% of the vote)."],
  ["2026-12-02","fedscore","All scorecards: dates now run newest first everywhere. Fiscal-year buttons, summary rows, table columns and year-by-year tables start with the latest year (FY 2026–27, then FY 2025–26, then FY 2024–25); city tables start with the latest calendar year. Staff figures now sit right after the financial figures for the same fiscal year."],
  ["2026-12-02","fedscore","Federal Departments Scorecard: the Goals set column is removed from the FY 2026–27 table, and the Goals set card from each department's FY 2026–27 and FY 2025–26 sections. Goals met (FY 2025–26 and FY 2024–25 results) stays."],
  ["2026-12-01","qcleg","Québec: National Assembly page added. All 127 MNAs elected October 5, 2026 (PQ 60, PLQ 39, PCQ 19, QS 9) from the Assemblée nationale's member list, with Premier Paul St-Pierre Plamondon's Conseil des ministres (22 ministers, as listed on quebec.ca, updated Nov 3, 2026) and 18 portfolios. Seats are grouped by party until the Assembly publishes a seating plan; the President (Speaker) will be added once elected."],

@@ -396,7 +396,7 @@ const CH_META={abscore:["Snapshot · Dec 2 2026","Province of Alberta · Alberta
   ntleg:["Snapshot · Nov 5 2026","Legislative Assembly of the Northwest Territories · 20th Assembly","All 19 seats in Yellowknife: a consensus government with no political parties."],
   nuleg:["Snapshot · Nov 5 2026","Legislative Assembly of Nunavut · 7th Assembly","All 22 seats in Iqaluit: a consensus government with no political parties."],
   nsleg:["Snapshot · Nov 5 2026","Nova Scotia House of Assembly · 65th General Assembly","All 56 seats in Halifax, with every MLA, the Cabinet and every department."],
-  qcleg:["Snapshot · Dec 1 2026","Assemblée nationale du Québec · 44th legislature","All 127 seats in Québec City, with every MNA, the Conseil des ministres and every portfolio. Seats are grouped by party."],
+  qcleg:["Snapshot · Dec 2 2026","Assemblée nationale du Québec · 44th legislature","All 127 seats in Québec City, with every MNA, the Conseil des ministres and every portfolio. Seats are grouped by party."],
   nlleg:["Snapshot · Nov 5 2026","House of Assembly of Newfoundland and Labrador · 51st General Assembly","All 40 seats in St. John's, with every MHA, the Cabinet and every portfolio. Seats are grouped by party."],
   ykleg:["Snapshot · Nov 5 2026","Yukon Legislative Assembly · 36th Legislative Assembly","All 21 seats in Whitehorse, with every MLA, the Cabinet and every department."],
   ableg:["Snapshot · Nov 5 2026","Legislative Assembly of Alberta · 31st Legislature","All 87 seats in Edmonton, with every MLA, the Cabinet and every ministry."],

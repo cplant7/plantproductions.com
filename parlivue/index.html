@@ -5224,6 +5224,8 @@ const NOT_RUNNING_SRC=["Wikipedia: 2026 BC general election","https://en.wikiped
 // News items: summaries are written here in plain words; follow the source link for the full story.
 /* Key events: only those that change a scorecard (budgets, Public Accounts, elections, Cabinet changes). Newest first. */
 const NEWS=[
+ {date:"2026-12-01",tag:"Legislature",title:"Québec: National Assembly opens; Jean-François Arsenault elected President",text:"The 44th legislature opened on December 1, 2026. MNAs elected Jean-François Arsenault (PQ, Granby) as President of the National Assembly, with Nathalie Boisclair, Pier-Luc Bujold and Frantz Benjamin as first, second and third vice-presidents.",
+  ents:[],go:"qcleg",src:["Gouvernement du Québec (CNW), Dec 1 2026","https://www.quebec.ca/nouvelles/actualites/details/44e-legislature-de-lassemblee-nationale-du-quebec-election-de-la-presidence-et-des-membres-de-la-vice-presidence-73282"]},
  {date:"2026-11-20",tag:"Cabinet",title:"B.C.: Premier Lorne Doerkson and Cabinet sworn in",text:"The new Cabinet has 18 ministers, 6 ministers of state and 12 parliamentary secretaries. Ministries went from 23 to 18. Claire Rattée is Deputy Premier and Minister of Social Development; Peter Milobar is Minister of Finance. FY 2026–27 figures on the B.C. scorecard still follow the old ministry structure.",
   ents:[["bc","hub"],["bc","rattee"],["bc","milobar"]],go:"bc",src:["The Canadian Press via InfoNews, Nov 20 2026","https://infonews.ca/news/7990273/a-list-of-who-is-in-the-new-british-columbia-conservative-cabinet/"]},
  {date:"2026-11-06",tag:"Public accounts",title:"Public Accounts of Canada 2026 tabled",text:"The audited federal results for FY 2025–26 were tabled with the Supplementary Estimates (B), 2026–27 and the 2025–26 Departmental Results Reports. The Public Accounts report an annual deficit of $39.3 billion: revenues of $526.4 billion, program expenses of $498.5 billion, public debt charges of $53.5 billion and net actuarial losses of $13.6 billion.",
@@ -5246,11 +5248,11 @@ const COMING=[
  ["Summer–fall 2027","B.C. and Ontario Public Accounts for FY 2026–27"],
  ["Spring 2027","Federal Main Estimates and 2027–28 Departmental Plans; B.C. and Ontario budgets"],
  ["December 2026","New Brunswick Public Accounts, Volume II (department results for FY 2025–26); last year's volume was tabled Dec 19"],
- ["Dec 7, 2026","Six federal by-elections"],
- ["Dec 2, 2026","Opening sitting of Québec's 44th legislature; the National Assembly elects its President"]
+ ["Dec 7, 2026","Six federal by-elections"]
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-12-02","qcleg","Québec National Assembly: Jean-François Arsenault (PQ, Granby) is shown in the President's chair, elected December 1, 2026, with the three vice-presidents. The page now notes the parliamentary groups: PQ government, Liberal Official Opposition, Conservative second opposition group; the Assembly lists Québec solidaire's 9 MNAs under Independents (a group needs 12 MNAs or 20% of the vote)."],
  ["2026-12-02","fedscore","All scorecards: dates now run newest first everywhere. Fiscal-year buttons, summary rows, table columns and year-by-year tables start with the latest year (FY 2026–27, then FY 2025–26, then FY 2024–25); city tables start with the latest calendar year. Staff figures now sit right after the financial figures for the same fiscal year."],
  ["2026-12-02","fedscore","Federal Departments Scorecard: the Goals set column is removed from the FY 2026–27 table, and the Goals set card from each department's FY 2026–27 and FY 2025–26 sections. Goals met (FY 2025–26 and FY 2024–25 results) stays."],
  ["2026-12-01","qcleg","Québec: National Assembly page added. All 127 MNAs elected October 5, 2026 (PQ 60, PLQ 39, PCQ 19, QS 9) from the Assemblée nationale's member list, with Premier Paul St-Pierre Plamondon's Conseil des ministres (22 ministers, as listed on quebec.ca, updated Nov 3, 2026) and 18 portfolios. Seats are grouped by party until the Assembly publishes a seating plan; the President (Speaker) will be added once elected."],
@@ -6548,14 +6550,14 @@ function chDraw(C){
   chPaint(C);
 }
 function chTip(C,e,m){ const t=document.getElementById(C.id+"-tip"); const G=C.groups[m.group];
-  t.innerHTML=`<b>${m.name||"Vacant"}</b><span>${m.place}</span><span class="tparty"><span class="pchip" style="--pc:${G.color}">${G.short}</span> ${m===C.spk?"Speaker":m.side==="gov"?"Government side":"Opposition side"}</span>`;
+  t.innerHTML=`<b>${m.name||"Vacant"}</b><span>${m.place}</span><span class="tparty"><span class="pchip" style="--pc:${G.color}">${G.short}</span> ${m===C.spk?(C.spkTitle||"Speaker"):m.side==="gov"?"Government side":"Opposition side"}</span>`;
   t.hidden=false; const r=document.getElementById(C.id+"-stage").getBoundingClientRect(); let lx=e.clientX-r.left+16; if(lx>r.width-280) lx-=300; t.style.left=lx+"px"; t.style.top=(e.clientY-r.top+16)+"px"; }
 function chPaint(C){ const st=chState[C.id], f=chFilter(C);
   if(C.map){ d3.selectAll(C.map.svg+" .mpp").classed("pfade",d=>(st.focus&&d.m.group!==st.focus)||!f(d.m)); return; }
   d3.selectAll(`#${C.id}-svg .seat`).attr("opacity",m=>(st.focus&&m.group!==st.focus)?.1:f(m)?1:.1)
     .attr("stroke",m=>m.i===st.sel?"var(--ink)":m.group==="vac"?"var(--muted)":"none").attr("stroke-width",m=>m.i===st.sel?3:1.5); }
 function chRole(C,m){
-  if(m===C.spk) return C.id==="senate"?"Speaker of the Senate":"Speaker";
+  if(m===C.spk) return C.id==="senate"?"Speaker of the Senate":(C.spkTitle||"Speaker");
   if(C.id==="ontario"){ const r=(C.roles||[]).filter(([k,n])=>n.replace(/^Hon\. /,"")===m.name).map(x=>x[0]); const mn=ON_MIN.find(x=>x.ola===m.name); if(mn) r.push(mn.title); return r.join(" · "); }
   if(m.group==="GRO") return "Government Representative's Office";
   return "";
@@ -6581,7 +6583,7 @@ function chSummary(C){
 }
 function chList(C){ if(!document.getElementById(C.id+"-rows")){ chPaint(C); return; } const st=chState[C.id], f=chFilter(C), rows=C.members.filter(f).sort((a,b)=>a.sort.localeCompare(b.sort));
   document.getElementById(C.id+"-count").textContent=`${rows.length} of ${C.members.length} seats`;
-  document.getElementById(C.id+"-rows").innerHTML=rows.map(m=>`<tr data-i="${m.i}" class="${m.i===st.sel?"sel":""}"><td><b>${m.name||'<span class="muted">Vacant</span>'}</b>${chRole(C,m)?` <span class="tagm">${m===C.spk?"Speaker":C.id==="ontario"&&m.hon?"Cabinet":"GRO"}</span>`:""}</td><td>${m.place}</td><td><span class="pchip" style="--pc:${C.groups[m.group].color}">${C.groups[m.group].short}</span></td>${C.id==="senate"?`<td>${m.retires?m.retires.slice(0,4):""}</td>`:""}</tr>`).join("");
+  document.getElementById(C.id+"-rows").innerHTML=rows.map(m=>`<tr data-i="${m.i}" class="${m.i===st.sel?"sel":""}"><td><b>${m.name||'<span class="muted">Vacant</span>'}</b>${chRole(C,m)?` <span class="tagm">${m===C.spk?(C.spkTitle||"Speaker"):C.id==="ontario"&&m.hon?"Cabinet":"GRO"}</span>`:""}</td><td>${m.place}</td><td><span class="pchip" style="--pc:${C.groups[m.group].color}">${C.groups[m.group].short}</span></td>${C.id==="senate"?`<td>${m.retires?m.retires.slice(0,4):""}</td>`:""}</tr>`).join("");
   document.querySelectorAll(`#${C.id}-rows tr`).forEach(tr=>tr.onclick=()=>chSelect(C,+tr.dataset.i,true)); chPaint(C); }
 function chProfile(C){
   const st=chState[C.id], c=chCounts(C); let h="";
@@ -7714,7 +7716,7 @@ function pvPanel(cfg,key){
   else if(!key){
     h=`<div class="kicker">Start here</div><h2>How power flows in ${cfg.region}</h2>
       <ol class="steps">${cfg.steps?cfg.steps.map(x=>`<li>${x}</li>`).join(""):`<li><b>Voters</b> in each of the ${cfg.total||C.members.length} ${cfg.placeNounPl} elect one MLA. The last general election was ${cfg.lastElection}.</li><li>The ${cfg.crown||"Lieutenant Governor"} asks the leader who holds the Assembly's confidence to form government. The <b>${cfg.govName} holds ${c[cfg.gov]||0} of ${cfg.total||C.members.length}</b> seats, past the ${C.majority} needed.</li><li><b>${cfg.premier.name}</b>, as Premier, chooses <b>Cabinet</b>, and the ${cfg.crown||"Lieutenant Governor"} appoints them on the Premier's advice.</li><li>Each minister directs one or more <b>${(cfg.minTitle||"ministries").toLowerCase()}</b>, which deputy ministers run day to day.</li>`}</ol>
-      <h3>Key roles</h3><ul class="list"><li class="item"><button class="linkbtn" data-k="premier">${cfg.premier.name}</button><span class="rl">Premier</span></li>${opp?`<li class="item"><button class="linkbtn" data-k="m${opp.i}">${opp.name}</button><span class="rl">${cfg.oppLeaderTitle||"Leader of the Opposition"}</span></li>`:""}${C.spk?`<li class="item"><button class="linkbtn" data-k="m${C.spk.i}">${C.spk.name}</button><span class="rl">Speaker</span></li>`:`<li class="item"><span class="nm">${cfg.spkPending||"To be elected"}</span><span class="rl">Speaker</span></li>`}<li class="item"><button class="linkbtn" data-k="lg">${cfg.LG.name}</button><span class="rl">${cfg.crown||"Lieutenant Governor"}</span></li></ul>
+      <h3>Key roles</h3><ul class="list"><li class="item"><button class="linkbtn" data-k="premier">${cfg.premier.name}</button><span class="rl">Premier</span></li>${opp?`<li class="item"><button class="linkbtn" data-k="m${opp.i}">${opp.name}</button><span class="rl">${cfg.oppLeaderTitle||"Leader of the Opposition"}</span></li>`:""}${C.spk?`<li class="item"><button class="linkbtn" data-k="m${C.spk.i}">${C.spk.name}</button><span class="rl">${cfg.spkTitle||"Speaker"}</span></li>`:`<li class="item"><span class="nm">${cfg.spkPending||"To be elected"}</span><span class="rl">${cfg.spkTitle||"Speaker"}</span></li>`}<li class="item"><button class="linkbtn" data-k="lg">${cfg.LG.name}</button><span class="rl">${cfg.crown||"Lieutenant Governor"}</span></li></ul>
       <div class="note">Hover or tap anything. Pick a minister or ministry and a line runs back to the minister's seat.</div>${srcA(S.mla)}${srcA(S.cab)}`;
   } else if(key==="premier"){
     h=head(D.prem,`Premier of ${cfg.region}`,cfg.gov,cfg.premier.place)+`<div class="lede">${cfg.premier.lede}</div>
@@ -7740,11 +7742,11 @@ function pvPanel(cfg,key){
   } else if(/^m\d+$/.test(key)){
     const m=D.mpps[+key.slice(1)], mn=D.mins.find(x=>x.mpp===m);
     if(mn) return pvPanel(cfg,mn.id); if(m===D.prem) return pvPanel(cfg,"premier");
-    const role=m===C.spk?"Speaker of the Legislative Assembly":(cfg.roles&&cfg.roles[m.name])||"Member of the Legislative Assembly";
-    const lede=m===C.spk?"Elected by MLAs to chair debates and keep order impartially. The Speaker votes only to break a tie."
+    const asm=cfg.asmTitle||"Legislative Assembly", role=m===C.spk?(cfg.spkRole||"Speaker of the Legislative Assembly"):(cfg.roles&&cfg.roles[m.name])||"Member of the "+asm;
+    const lede=m===C.spk?((cfg.notes&&cfg.notes[m.name])||"Elected by MLAs to chair debates and keep order impartially. The Speaker votes only to break a tie.")
       :(cfg.notes&&cfg.notes[m.name])||(cfg.memberLede&&cfg.memberLede[m.group])||(m.group===cfg.gov?`Sits with the governing ${cfg.govName}.`:G[m.group].name.startsWith("Independent")?"Sits as an independent member.":`Sits with the ${G[m.group].name}.`);
     h=head(m,role,null,m.place)+`<div class="lede">${lede}</div>
-      <div class="role"><div class="kicker">About this role</div><p>Members of the Legislative Assembly represent one ${cfg.placeNoun} each in ${cfg.capital}, where they debate and vote on ${cfg.region}'s laws and budget and question the ${cfg.govWord||"provincial"} government.</p></div>${seatLine(m)}${srcA((cfg.noteSrc&&cfg.noteSrc[m.name])||S.mla)}`;
+      <div class="role"><div class="kicker">About this role</div><p>Members of the ${asm} represent one ${cfg.placeNoun} each in ${cfg.capital}, where they debate and vote on ${cfg.region}'s laws and budget and question the ${cfg.govWord||"provincial"} government.</p></div>${seatLine(m)}${srcA((cfg.noteSrc&&cfg.noteSrc[m.name])||(cfg.groupSrc&&cfg.groupSrc[m.group])||S.mla)}`;
   } else {
     const mn=D.mins.find(x=>x.id===key);
     h=head(mn,"Cabinet minister",cfg.gov,mn.mpp?mn.mpp.place:null)+`<div class="lede">${mn.title}</div>${mn.note?`<div class="note">${mn.note}</div>`:""}
@@ -9111,7 +9113,8 @@ const QC_S={
  mla:["Assemblée nationale du Québec: Députés (read Dec 1 2026)","https://www.assnat.qc.ca/fr/deputes/index.html"],
  roles:["Assemblée nationale du Québec: Liste des députés et de leurs fonctions","https://www.assnat.qc.ca/fr/deputes/rapport-liste-depute.html"],
  plan:["Assemblée nationale du Québec: Députés (no seating plan for the 44th legislature found)","https://www.assnat.qc.ca/fr/deputes/index.html"],
- pres:["Assemblée nationale du Québec: Présidence (opening sitting notice)","https://www.assnat.qc.ca/fr/deputes/president-assemblee.html"],
+ pres:["Gouvernement du Québec (CNW): 44e législature, élection de la présidence et des membres de la vice-présidence (Dec 1 2026)","https://www.quebec.ca/nouvelles/actualites/details/44e-legislature-de-lassemblee-nationale-du-quebec-election-de-la-presidence-et-des-membres-de-la-vice-presidence-73282"],
+ qs:["Radio-Canada: Québec solidaire n’a pas encore obtenu son statut de groupe parlementaire reconnu (Nov 2026)","https://ici.radio-canada.ca/article/info/2302220/quebec-solidaire-statut-groupe-parlementaire"],
  cab:["Gouvernement du Québec: Conseil des ministres (updated Nov 3 2026)","https://www.quebec.ca/premier-ministre/equipe/conseil-des-ministres"],
  cabpdf:["Gouvernement du Québec: Conseil des ministres, Nov 2 2026 (PDF)","https://cdn-contenu.quebec.ca/cdn-contenu/premier-ministre/equipe/conseil-ministre/conseil-ministres.pdf"],
  lg:["Gouvernement du Québec: Manon Jeannotte appointed 30th Lieutenant Governor of Quebec","https://www.quebec.ca/en/news/actualites/detail/the-honourable-jmichel-doyon-congratulates-manon-jeanotte-on-her-appointment-as-30th-lieutenant-governor-of-quebec-52675"],
@@ -9300,12 +9303,12 @@ const QC_OFFICERS=[
 const QC_LOG=[];
 CH.qcleg={id:"qcleg",title:"National Assembly of Québec",fr:"Assemblée nationale du Québec",kicker:"",rows:4,memberNoun:"MNA",placeNoun:"Riding",
   groups:{pq:{name:"Parti Québécois",short:"PQ",color:"#3E8EDE"},plq:{name:"Quebec Liberal Party (Parti libéral du Québec)",short:"PLQ",color:"var(--p-lib)"},pcq:{name:"Conservative Party of Quebec (Parti conservateur du Québec)",short:"PCQ",color:"var(--p-con)"},qs:{name:"Québec solidaire",short:"QS",color:"#F26522"}},
-  order:["pq","plq","pcq","qs"],govSide:["pq"],oppSide:["plq","pcq","qs"],speaker:null,leaders:["Paul St-Pierre Plamondon","Charles Milliard","Éric Duhaime"],majority:64,gov:"pq",ge:{pq:60,plq:39,pcq:19,qs:9},geLabel:"seats listed by the Assembly, Dec 1 2026",src:QC_S.mla};
+  order:["pq","plq","pcq","qs"],govSide:["pq"],oppSide:["plq","pcq","qs"],speaker:"Jean-François Arsenault",spkTitle:"President",leaders:["Paul St-Pierre Plamondon","Charles Milliard","Éric Duhaime"],majority:64,gov:"pq",ge:{pq:60,plq:39,pcq:19,qs:9},geLabel:"seats listed by the Assembly, Dec 1 2026",src:QC_S.mla};
 CH.qcleg.members=QC_RAW.split("\n").map((l,i)=>{ const [n,r,p]=l.split("|"); return {i,name:n,hon:QC_MIN.some(m=>m.name===n)||n==="Paul St-Pierre Plamondon",sort:n,group:p,place:r}; });
 CH.qcleg.summary=(c,total)=>{ const gov=c.pq||0, others=total-gov;
   return [`<div class="hsub"><span class="majtag">PQ minority</span> <b>${gov}</b> of ${total} seats · ${64-gov} short of the 64 needed for a majority</div>`,
-   `<div class="majbtn static"><span class="kicker">Seats short of a majority</span><span class="bign">${64-gov}</span><span class="src">The government needs votes from other parties to pass bills and keep confidence. The other parties hold ${others} seats. The Speaker had not been elected when this page was updated.</span></div>
-    <dl class="kv"><dt>Premier</dt><dd>Paul St-Pierre Plamondon</dd><dt>Leader of the Official Opposition</dt><dd>Charles Milliard</dd><dt>Speaker</dt><dd>To be elected at the opening sitting</dd><dt>Election</dt><dd>October 5, 2026</dd></dl>`]; };
+   `<div class="majbtn static"><span class="kicker">Seats short of a majority</span><span class="bign">${64-gov}</span><span class="src">The government needs votes from other parties to pass bills and keep confidence. The other parties hold ${others} seats. The President of the Assembly, elected December 1, 2026, is a PQ MNA.</span></div>
+    <dl class="kv"><dt>Premier</dt><dd>Paul St-Pierre Plamondon</dd><dt>Leader of the Official Opposition</dt><dd>Charles Milliard</dd><dt>President</dt><dd>Jean-François Arsenault</dd><dt>Groups</dt><dd>PQ government · PLQ Official Opposition · PCQ second opposition group · QS listed as independents</dd><dt>Election</dt><dd>October 5, 2026</dd></dl>`]; };
 // no seating plan: lay seats out by party, government on the President's right
 CH.qcleg.cabOrder={}; QC_MIN.forEach((m,k)=>CH.qcleg.cabOrder[m.name]=k);
 chLayout(CH.qcleg);
@@ -9320,10 +9323,13 @@ const QC_CFG={id:"qcleg",pre:"qc",region:"Québec",capital:"Québec City",gov:"p
   sec:{name:"Secrétaire général du Conseil exécutif",title:"Head of the public service",l1:"Secrétaire général",l2:"CONSEIL EXÉCUTIF",src:QC_S.cab,
     lede:"Supports the Premier and Cabinet and leads the deputy ministers. The current holder was not confirmed in the sources checked for this page."},
   oppLeader:"Charles Milliard",oppLeaderTitle:"Leader of the Official Opposition",
-  roles:{"Charles Milliard":"Chef de l'opposition officielle","Éric Duhaime":"Chef du deuxième groupe d'opposition","André Fortin":"Leader parlementaire de l'opposition officielle","Maïté Blanchette Vézina":"Leader parlementaire du deuxième groupe d'opposition","William Fradette":"Whip en chef du gouvernement","Stéphane Handfield":"Leader parlementaire adjoint du gouvernement","Madwa-Nika Cadet":"Whip en chef de l'opposition officielle","Renaud Labrecque":"Whip du deuxième groupe d'opposition","Nadine Le Gal":"Présidente du caucus du gouvernement","Frantz Benjamin":"Troisième vice-président de l'Assemblée"},
+  roles:{"Charles Milliard":"Chef de l'opposition officielle","Éric Duhaime":"Chef du deuxième groupe d'opposition","André Fortin":"Leader parlementaire de l'opposition officielle","Maïté Blanchette Vézina":"Leader parlementaire du deuxième groupe d'opposition","William Fradette":"Whip en chef du gouvernement","Stéphane Handfield":"Leader parlementaire adjoint du gouvernement","Madwa-Nika Cadet":"Whip en chef de l'opposition officielle","Renaud Labrecque":"Whip du deuxième groupe d'opposition","Nadine Le Gal":"Présidente du caucus du gouvernement","Frantz Benjamin":"Troisième vice-président de l'Assemblée","Jean-François Arsenault":"Président de l'Assemblée nationale","Nathalie Boisclair":"Première vice-présidente de l'Assemblée","Pier-Luc Bujold":"Deuxième vice-président de l'Assemblée"},
   notes:{"Charles Milliard":"Leads the Quebec Liberal Party, the Official Opposition (39 seats).","Éric Duhaime":"Leads the Conservative Party of Quebec, the second opposition group (19 seats).",
-    "Nadine Le Gal":"Also sits on the Conseil des ministres as chair of the government caucus, without a ministry."},
-  noteSrc:{"Charles Milliard":QC_S.roles,"Éric Duhaime":QC_S.roles,"Nadine Le Gal":QC_S.cab},
+    "Nadine Le Gal":"Also sits on the Conseil des ministres as chair of the government caucus, without a ministry.",
+    "Jean-François Arsenault":"Elected President of the National Assembly by the MNAs at the opening sitting of the 44th legislature on December 1, 2026. Succeeds Nathalie Roy, President since November 29, 2022.",
+    "Nathalie Boisclair":"Elected First Vice-President of the Assembly on December 1, 2026.","Pier-Luc Bujold":"Elected Second Vice-President of the Assembly on December 1, 2026.","Frantz Benjamin":"Elected Third Vice-President of the Assembly on December 1, 2026."},
+  memberLede:{qs:"Sits with Québec solidaire. The Assembly's member list shows Québec solidaire's 9 MNAs under Independents. A party is recognized as a parliamentary group with 12 MNAs or 20% of the vote; talks on recognizing Québec solidaire were still under way when the legislature opened on December 1, 2026."},
+  noteSrc:{"Charles Milliard":QC_S.roles,"Éric Duhaime":QC_S.roles,"Nadine Le Gal":QC_S.cab,"Jean-François Arsenault":QC_S.pres,"Nathalie Boisclair":QC_S.pres,"Pier-Luc Bujold":QC_S.pres,"Frantz Benjamin":QC_S.pres},
   cabSub:"Chosen by the Premier from PQ MNAs. As listed on quebec.ca, updated November 3, 2026.",
   title:"National Assembly",sub:"127 MNAs, 1 per riding, representing the people of Québec",
   seats:QC_SEATS,T:QC_T,isGov:(x,y)=>y>0,rowOf:(x,y)=>Math.round((Math.abs(y)-48)/38)+1,chair:[CH.qcleg.X0-80,0],
@@ -9331,9 +9337,9 @@ const QC_CFG={id:"qcleg",pre:"qc",region:"Québec",capital:"Québec City",gov:"p
   confPath:(m,px,py)=>{ const top=QC_T(CH.qcleg.X0-80,0)[1], hy=top-34, vx=-340; return {d:`M${m.px+14},${m.py} L${vx-14},${m.py} Q${vx},${m.py} ${vx},${m.py-14} L${vx},${hy+14} Q${vx},${hy} ${vx+14},${hy} L${px-120},${hy} C${px-95},${hy} ${px-100},${py} ${px-76},${py}`,lx:-300,ly:hy-30}; },
   placeNoun:"riding",placeNounPl:"ridings",lastElection:"October 5, 2026",planDate:"(no published plan)",
   planNote:"No seating plan for the 44th legislature was available, so seats are grouped by party: government on the President's right, opposition on the left. Positions within each group are approximate.",
-  foldNote:"Members from the Assemblée nationale list read December 1, 2026. Cabinet from quebec.ca, updated November 3, 2026; titles are the official French titles. Deputy ministers not yet checked.",
-  geYear:"2026",LOG:QC_LOG,logSrcs:[QC_S.mla],memberWord:"MNA",asmTitle:"National Assembly",spkTitle:"President",noPlan:true,spkWord:"PRESIDENT",spkPending:"To be elected",
-  steps:["<b>Voters</b> in each of the 127 ridings elected one MNA on October 5, 2026.","The Parti Québécois won the most seats, <b>60 of 127</b>, short of the 64 needed for a majority, and formed a minority government.","<b>Paul St-Pierre Plamondon</b>, as Premier, chose the <b>Conseil des ministres</b>, sworn in on October 21, 2026.","Each minister leads one or more <b>portfolios</b>, which deputy ministers (sous-ministres) run day to day.","The Assembly elects its <b>President</b> (Speaker) at the opening sitting of the new legislature."]};
+  foldNote:"Members from the Assemblée nationale list read December 2, 2026; President and vice-presidents elected December 1, 2026. Cabinet from quebec.ca, updated November 3, 2026; titles are the official French titles. Deputy ministers not yet checked.",
+  geYear:"2026",LOG:QC_LOG,logSrcs:[QC_S.mla],memberWord:"MNA",asmTitle:"National Assembly",spkTitle:"President",spkRole:"President of the National Assembly",groupSrc:{qs:QC_S.qs},noPlan:true,spkWord:"PRESIDENT",
+  steps:["<b>Voters</b> in each of the 127 ridings elected one MNA on October 5, 2026.","The Parti Québécois won the most seats, <b>60 of 127</b>, short of the 64 needed for a majority, and formed a minority government.","<b>Paul St-Pierre Plamondon</b>, as Premier, chose the <b>Conseil des ministres</b>, sworn in on October 21, 2026.","Each minister leads one or more <b>portfolios</b>, which deputy ministers (sous-ministres) run day to day.","The Assembly elected <b>Jean-François Arsenault</b> (PQ, Granby) as its <b>President</b> (Speaker) when the 44th legislature opened on December 1, 2026."]};
 pvWire(QC_CFG);
 
 /* ================= CITY OF VICTORIA: COUNCIL CHAMBER (provincial chamber design) =================
@@ -10200,7 +10206,7 @@ const CH_META={abscore:["Snapshot · Dec 2 2026","Province of Alberta · Alberta
   ntleg:["Snapshot · Nov 5 2026","Legislative Assembly of the Northwest Territories · 20th Assembly","All 19 seats in Yellowknife: a consensus government with no political parties."],
   nuleg:["Snapshot · Nov 5 2026","Legislative Assembly of Nunavut · 7th Assembly","All 22 seats in Iqaluit: a consensus government with no political parties."],
   nsleg:["Snapshot · Nov 5 2026","Nova Scotia House of Assembly · 65th General Assembly","All 56 seats in Halifax, with every MLA, the Cabinet and every department."],
-  qcleg:["Snapshot · Dec 1 2026","Assemblée nationale du Québec · 44th legislature","All 127 seats in Québec City, with every MNA, the Conseil des ministres and every portfolio. Seats are grouped by party."],
+  qcleg:["Snapshot · Dec 2 2026","Assemblée nationale du Québec · 44th legislature","All 127 seats in Québec City, with every MNA, the Conseil des ministres and every portfolio. Seats are grouped by party."],
   nlleg:["Snapshot · Nov 5 2026","House of Assembly of Newfoundland and Labrador · 51st General Assembly","All 40 seats in St. John's, with every MHA, the Cabinet and every portfolio. Seats are grouped by party."],
   ykleg:["Snapshot · Nov 5 2026","Yukon Legislative Assembly · 36th Legislative Assembly","All 21 seats in Whitehorse, with every MLA, the Cabinet and every department."],
   ableg:["Snapshot · Nov 5 2026","Legislative Assembly of Alberta · 31st Legislature","All 87 seats in Edmonton, with every MLA, the Cabinet and every ministry."],

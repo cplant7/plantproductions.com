@@ -147,14 +147,14 @@ function chDraw(C){
   chPaint(C);
 }
 function chTip(C,e,m){ const t=document.getElementById(C.id+"-tip"); const G=C.groups[m.group];
-  t.innerHTML=`<b>${m.name||"Vacant"}</b><span>${m.place}</span><span class="tparty"><span class="pchip" style="--pc:${G.color}">${G.short}</span> ${m===C.spk?"Speaker":m.side==="gov"?"Government side":"Opposition side"}</span>`;
+  t.innerHTML=`<b>${m.name||"Vacant"}</b><span>${m.place}</span><span class="tparty"><span class="pchip" style="--pc:${G.color}">${G.short}</span> ${m===C.spk?(C.spkTitle||"Speaker"):m.side==="gov"?"Government side":"Opposition side"}</span>`;
   t.hidden=false; const r=document.getElementById(C.id+"-stage").getBoundingClientRect(); let lx=e.clientX-r.left+16; if(lx>r.width-280) lx-=300; t.style.left=lx+"px"; t.style.top=(e.clientY-r.top+16)+"px"; }
 function chPaint(C){ const st=chState[C.id], f=chFilter(C);
   if(C.map){ d3.selectAll(C.map.svg+" .mpp").classed("pfade",d=>(st.focus&&d.m.group!==st.focus)||!f(d.m)); return; }
   d3.selectAll(`#${C.id}-svg .seat`).attr("opacity",m=>(st.focus&&m.group!==st.focus)?.1:f(m)?1:.1)
     .attr("stroke",m=>m.i===st.sel?"var(--ink)":m.group==="vac"?"var(--muted)":"none").attr("stroke-width",m=>m.i===st.sel?3:1.5); }
 function chRole(C,m){
-  if(m===C.spk) return C.id==="senate"?"Speaker of the Senate":"Speaker";
+  if(m===C.spk) return C.id==="senate"?"Speaker of the Senate":(C.spkTitle||"Speaker");
   if(C.id==="ontario"){ const r=(C.roles||[]).filter(([k,n])=>n.replace(/^Hon\. /,"")===m.name).map(x=>x[0]); const mn=ON_MIN.find(x=>x.ola===m.name); if(mn) r.push(mn.title); return r.join(" · "); }
   if(m.group==="GRO") return "Government Representative's Office";
   return "";
@@ -180,7 +180,7 @@ function chSummary(C){
 }
 function chList(C){ if(!document.getElementById(C.id+"-rows")){ chPaint(C); return; } const st=chState[C.id], f=chFilter(C), rows=C.members.filter(f).sort((a,b)=>a.sort.localeCompare(b.sort));
   document.getElementById(C.id+"-count").textContent=`${rows.length} of ${C.members.length} seats`;
-  document.getElementById(C.id+"-rows").innerHTML=rows.map(m=>`<tr data-i="${m.i}" class="${m.i===st.sel?"sel":""}"><td><b>${m.name||'<span class="muted">Vacant</span>'}</b>${chRole(C,m)?` <span class="tagm">${m===C.spk?"Speaker":C.id==="ontario"&&m.hon?"Cabinet":"GRO"}</span>`:""}</td><td>${m.place}</td><td><span class="pchip" style="--pc:${C.groups[m.group].color}">${C.groups[m.group].short}</span></td>${C.id==="senate"?`<td>${m.retires?m.retires.slice(0,4):""}</td>`:""}</tr>`).join("");
+  document.getElementById(C.id+"-rows").innerHTML=rows.map(m=>`<tr data-i="${m.i}" class="${m.i===st.sel?"sel":""}"><td><b>${m.name||'<span class="muted">Vacant</span>'}</b>${chRole(C,m)?` <span class="tagm">${m===C.spk?(C.spkTitle||"Speaker"):C.id==="ontario"&&m.hon?"Cabinet":"GRO"}</span>`:""}</td><td>${m.place}</td><td><span class="pchip" style="--pc:${C.groups[m.group].color}">${C.groups[m.group].short}</span></td>${C.id==="senate"?`<td>${m.retires?m.retires.slice(0,4):""}</td>`:""}</tr>`).join("");
   document.querySelectorAll(`#${C.id}-rows tr`).forEach(tr=>tr.onclick=()=>chSelect(C,+tr.dataset.i,true)); chPaint(C); }
 function chProfile(C){
   const st=chState[C.id], c=chCounts(C); let h="";
