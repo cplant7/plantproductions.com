@@ -1017,6 +1017,14 @@ div.dkpi{cursor:default} div.dkpi:hover{background:none}
 .fgloss{display:grid;grid-template-columns:minmax(140px,max-content) 1fr;gap:6px 14px;margin:6px 0 0;font-size:14px}
 .fgloss dt{font-weight:700} .fgloss dd{margin:0}
 @media (max-width:620px){.fgloss{grid-template-columns:1fr} .fgloss dd{margin-bottom:6px}}
+/* Dec 2, 2026: Home page links read as plain text links, not buttons; site footer smaller and full width */
+.hlinks{gap:6px 18px!important}
+.hlinks button,.hlinks a{all:unset;cursor:pointer;padding:2px 0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--brass)!important;font:500 14.5px/1.5 var(--f-body)!important;text-decoration:underline!important;text-decoration-color:color-mix(in srgb,var(--brass) 35%,transparent)!important;text-underline-offset:3px!important}
+.hlinks button:hover,.hlinks a:hover,.hlinks button:focus-visible,.hlinks a:focus-visible{background:none!important;color:var(--brass)!important;text-decoration-color:currentColor!important}
+footer.sitefoot{max-width:none;font-size:11.5px;line-height:1.5}
+#fedtblbox .dsh-kpis{margin-bottom:16px}
+#fedtblbox .sctwrap{margin-top:16px}
+#fedtblbox > .dsh-kh:first-child{margin-top:4px}
 </style>
 
 <div class="wrap">
@@ -3199,7 +3207,7 @@ const FED_HOW=`<details class="flowdd fedhow"><summary><span><h2>How to read thi
   <ol class="steps">
    <li class="yrhl"><b>Fiscal years, not calendar years.</b> The federal government's year runs April 1 to March 31 and is written with “FY”: FY 2024–25 means April 1, 2024 to March 31, 2025. Dates without “FY” are calendar dates, such as Nov 5, 2024. Budget 2026 is named for the day it was presented, Nov 5, 2026. In Government of Canada quotes, a range such as 2027-28 is a fiscal year. City scorecards use calendar years (January to December).</li>
    <li><b>Financials and goals.</b> Before each year starts, a department sets a budget (the funding it needs) and goals (what it plans to do). After the year ends, it reports what it spent and what it achieved.</li>
-   <li><b>Financials.</b> The <b>budget</b> is set before the year starts. The <b>actuals</b> are what was really spent, audited in the Public Accounts. The <b>variance</b> is the difference. Funding approved but not spent by March 31 is <b>lapsed</b>. All amounts are in millions of dollars ($M): $4,685.2M is $4.69 billion.</li>
+   <li><b>Financials.</b> The <b>budget</b> is set before the year starts. The <b>actuals</b> are what was really spent, audited in the Public Accounts. The <b>variance</b> is the difference. Funding approved but not spent by March 31 is <b>lapsed</b>. <b>All amounts are in millions of dollars ($M).</b> $1,000M is $1 billion, so $4,685.2M is $4.69 billion. Large totals are rounded to the nearest million.</li>
    <li><b>Goals.</b> After the year ends, the department compares its results with its goals, showing what was done and what was not. Each department sets and rates its own goals, so results are not comparable between departments.</li>
    <li><b>Timing.</b> Results for a year come out the following fall. The FY 2025–26 Public Accounts and Departmental Results Reports were tabled on Nov 6, 2026, so FY 2025–26 is the latest audited year. Budget 2026 (Nov 5, 2026) is not in the FY 2026–27 figures; each department's Budget 2026 section lists the measures that name it.</li>
   </ol>
@@ -3217,6 +3225,9 @@ const FED_HOW=`<details class="flowdd fedhow"><summary><span><h2>How to read thi
     <dt>Departmental Plan</dt><dd>Published before the year starts: the department's planned spending, staff and goals.</dd>
     <dt>Departmental Results Report</dt><dd>Published the fall after the year ends: what the department spent and whether it met its goals.</dd>
     <dt>Public Accounts of Canada</dt><dd>The government's audited financial statements, tabled each fall for the fiscal year just ended.</dd>
+    <dt>Goals met</dt><dd>Goals the department rated “met”, out of those it rated “met” or “not met”. Goals due later or not reported are left out.</dd>
+    <dt>Not comparable</dt><dd>The department's plan says its amounts cannot be compared directly with the year before, for example after the Coast Guard's move to National Defence.</dd>
+    <dt>Large statutory payments</dt><dd>Transfers to provinces (Finance Canada) and Old Age Security (Employment and Social Development Canada) make up most of those departments' totals.</dd>
    </dl></div>
   <div class="fhowkey"><b>Colours</b>
    <div class="dkey"><span><i class="blk"></i>Budget and totals</span><span><i class="watch"></i>Funding added; 50–74% of goals met</span><span><i class="off"></i>Over budget; under 50% of goals met</span><span><i class="ok"></i>Within budget or unspent; 75%+ of goals met</span><span class="muted">Gauge: the line under each gauge says what the % is measured against</span></div></div>
@@ -3402,19 +3413,29 @@ function fedOverview(){
   const over5=D.filter(d=>T25(d.id)&&T25(d.id).used>T25(d.id).main).length, overAuth5=D.filter(d=>T25(d.id)&&T25(d.id).used>T25(d.id).auth).length;
   const K5=D.reduce((t,d)=>{const k=G25(d.id);return {m:t.m+k.m,n:t.n+k.n,u:t.u+k.u};},{m:0,n:0,u:0}), q5=K5.m/(K5.m+K5.n)*100, cl5=q5>=75?"ok":q5>=50?"watch":"off";
   const p26=D.reduce((s,d)=>s+(d.plan.y26||0),0), p25=D.reduce((s,d)=>s+(d.plan.y25||0),0), f26=D.reduce((s,d)=>s+(d.plan.f26||0),0), tp=C.m/(C.m+C.n)*100, sp=fSpend(P,A), sp5=fSpend(S5.main,S5.used);
-  /* summary: one fiscal year per row, newest year first */
-  const kp=`<div class="dsh-kh">FY 2026–27 · this year (April 1, 2026 – March 31, 2027)<span>Plans only: results for this year come out in fall 2027.</span></div>
+  /* one section per fiscal year, all built the same way: heading, summary cards, (What happened), table */
+  const over24=have.filter(d=>fLast(d)[2]>fLast(d)[1]).length, overAuth24=D.filter(d=>d.pa24&&d.pa24.used>d.pa24.auth).length;
+  const KP={
+   y26:`<div class="dsh-kh">FY 2026–27 · this year (April 1, 2026 – March 31, 2027)<span>Plans only: results for this year come out in fall 2027.</span></div>
    <div class="dsh-kpis k2" aria-label="FY 2026–27 summary">${[
     ["Budgeted spending · FY 2026–27",fBk(p26),fPill("neu",(p26>=p25?"+":"−")+Math.abs((p26-p25)/p25*100).toFixed(1)+"% vs FY 2025–26 plans"),(D.every(d=>d.plan.s26)?"All "+D.length+" departments, from their 2026–27 Departmental Plans":D.filter(d=>d.plan.s26).length+" of "+D.length+" departments from 2026–27 Departmental Plans")+". Does not include Budget 2026 (Nov 5, 2026) proposals.",""],
     ["Staff planned · FY 2026–27",fN(f26),fPill("neu","Full-time staff"),"All "+D.length+" departments, from their 2026–27 Departmental Plans",""]
-   ].map(fCard).join("")}</div>
-   <div class="dsh-kh">FY 2025–26 · latest results (April 1, 2025 – March 31, 2026)<span>Audited Public Accounts and 2025–26 Departmental Results Reports, both tabled Nov 6, 2026.</span></div>
+   ].map(fCard).join("")}</div>`,
+   y25:`<div class="dsh-kh">FY 2025–26 · latest results (April 1, 2025 – March 31, 2026)<span>Audited Public Accounts and 2025–26 Departmental Results Reports, both tabled Nov 6, 2026.</span></div>
    <div class="dsh-kpis k4f" aria-label="FY 2025–26 summary">${[
     ["Spent · FY 2025–26",fBk(S5.used),fPill(S5.used>S5.main?"off":"ok",(S5.used>S5.main?"Over starting budget +":"Under starting budget −")+fB(Math.abs(S5.used-S5.main))),"Starting budget "+fB(S5.main)+" (Main Estimates) · all "+D.length+" departments",fGauge(S5.used/S5.main*100,S5.used>S5.main?"off":"ok","Spent vs starting budget","of starting budget")],
     ["Departments over starting budget · FY 2025–26",over5+" of "+D.length,fPill(over5>D.length/2?"off":"watch",overAuth5?overAuth5+" over total approved":"None over total approved"),"Spent more than the budget set at the start of the year. Parliament can approve more funding during the year.",""],
     ["Approved but not spent · FY 2025–26",fBk(S5.lapsed),fPill("neu",fPf(S5.used/S5.auth*100)+"% of total approved was spent"),"Parliament approved "+fB(S5.auth)+" in total, including funding added during the year",fGauge(S5.used/S5.auth*100,"ok","Spent vs total approved","of total approved")],
     ["Goals met · FY 2025–26",fN(K5.m)+" of "+fN(K5.m+K5.n),fPill(cl5,fN(K5.n)+" not met"),fN(K5.u)+" more not yet measurable or not rated",fGauge(q5,cl5,"Goals met","of goals rated")]
-   ].map(fCard).join("")}</div>`;
+   ].map(fCard).join("")}</div>`,
+   y24:`<div class="dsh-kh">FY 2024–25 · final results (April 1, 2024 – March 31, 2025)<span>Treasury Board open data and the audited Public Accounts of Canada 2025.</span></div>
+   <div class="dsh-kpis k4f" aria-label="FY 2024–25 summary">${[
+    ["Spent · FY 2024–25",fBk(A),fPill(A>P?"off":"ok",(A>P?"Over budget +":"Under budget −")+fB(Math.abs(A-P))),"Start-of-year budget "+fB(P)+" · "+have.length+" departments in the open data",fGauge(A/P*100,A>P?"off":"ok","Spent vs budget","of start-of-year budget")],
+    ["Departments over budget · FY 2024–25",over24+" of "+have.length,fPill(over24>have.length/2?"off":"watch",overAuth24?overAuth24+" over total approved":"None over total approved"),"Spent more than the budget set at the start of the year. Parliament can approve more funding during the year.",""],
+    PA?["Approved but not spent · FY 2024–25",fBk(PA.lapsed),fPill("neu",fPf(PA.used/PA.auth*100)+"% of total approved was spent"),"Parliament approved "+fB(PA.auth)+" in total, including funding added during the year",fGauge(PA.used/PA.auth*100,"ok","Spent vs total approved","of total approved")]:["Approved but not spent · FY 2024–25","—",fPill("neu","Not available"),"",""],
+    ["Goals met · FY 2024–25",fN(C.m)+" of "+fN(C.m+C.n),fPill(tp>=75?"ok":tp>=50?"watch":"off",fN(C.n)+" not met"),fN(C.u)+" more not yet measurable or not rated",fGauge(tp,tp>=75?"ok":tp>=50?"watch":"off","Goals met","of goals rated")]
+   ].map(fCard).join("")}</div>`
+  };
   /* the table: one fiscal year at a time; every column is sortable */
   const td=(v,html,cls)=>`<td data-v="${v==null?"":v}"${cls?` class="${cls}"`:""}>${html}</td>`;
   const nm=d=>`<th scope="row" data-v="${fEsc(d.name)}"><button class="linkbtn fdgo" data-id="${d.id}">${d.name}</button></th>`;
@@ -3449,13 +3470,13 @@ function fedOverview(){
   };
   const tbl=k=>{const v=V[k];return `<div class="sctwrap"><table class="sct fedtbl"><caption>${D.length} departments · ${v.lab} · select a name for its dashboard, or a heading to sort</caption><thead><tr><th scope="col"><button class="fsort" data-c="0">Department</button></th>${v.cols.map((c,i)=>`<th scope="col"><button class="fsort" data-c="${i+1}">${c[0]}<small class="fth">${c[1]}</small></button></th>`).join("")}</tr></thead><tbody>${D.map(d=>`<tr>${nm(d)}${v.row(d)}</tr>`).join("")}</tbody>
      <tfoot><tr class="tot"><th scope="row">Total<small class="fcr">${v.totLab}</small></th>${v.tot}</tr></tfoot></table></div>
-     <div class="note"><ul class="fnotes">${v.notes}<li><b>Large statutory payments:</b> transfers to provinces (Finance Canada) and Old Age Security (Employment and Social Development Canada) make up most of those departments' totals.</li></ul></div>`;};
+`;};
   const yrs=[["y26","FY 2026–27","this year: plans"],["y25","FY 2025–26","latest results"],["y24","FY 2024–25","final results"]];
-  el.innerHTML=fedHead()+`<div class="dsh-kh"><span><b class="fmil">All amounts in millions of dollars ($M).</b> $1,000M is $1 billion. Large totals are rounded to the nearest million.</span></div>${kp}
-    ${fedYearPanel(D)}
-    <div class="fyr" role="group" aria-label="Fiscal year shown in the table"><span class="fyrl">Show the table for</span>${yrs.map((y,i)=>`<button type="button" data-y="${y[0]}" aria-pressed="${y[0]==="y25"?"true":"false"}">${y[1]} <small>· ${y[2]}</small></button>`).join("")}</div>
-    <div id="fedtblbox">${tbl("y25")}</div>
-    <div class="src">Sources: ${fA(PA25_SRC)} · ${typeof DRR25_SRC!=="undefined"?fA(DRR25_SRC)+" · ":""}${fA(FSC_SRC.rbpo)} · ${fA(FSC_SRC.pipo)}</div>
+  const SRC=`<div class="src">Sources: ${fA(PA25_SRC)} · ${typeof DRR25_SRC!=="undefined"?fA(DRR25_SRC)+" · ":""}${fA(FSC_SRC.rbpo)} · ${fA(FSC_SRC.pipo)}</div>`;
+  const view=k=>KP[k]+(k==="y25"?fedYearPanel(D):"")+tbl(k)+SRC;
+  el.innerHTML=fedHead()+`
+    <div class="fyr" role="group" aria-label="Fiscal year shown"><span class="fyrl">Show</span>${yrs.map((y,i)=>`<button type="button" data-y="${y[0]}" aria-pressed="${y[0]==="y25"?"true":"false"}">${y[1]} <small>· ${y[2]}</small></button>`).join("")}</div>
+    <div id="fedtblbox">${view("y25")}</div>
     ${fedCycle()}`;
   const box=el.querySelector("#fedtblbox");
   const wire=()=>{
@@ -3469,14 +3490,14 @@ function fedOverview(){
       rows.forEach(r=>tb.appendChild(r));});
   };
   wire();
-  el.querySelectorAll(".fyr button").forEach(b=>b.onclick=()=>{el.querySelectorAll(".fyr button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); box.innerHTML=tbl(b.dataset.y); wire();});
+  el.querySelectorAll(".fyr button").forEach(b=>b.onclick=()=>{el.querySelectorAll(".fyr button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); box.innerHTML=view(b.dataset.y); wire();});
 }
 function fedDept(id,tab0){
   const el=document.getElementById("fedscore"), d=FSC.depts.find(x=>x.id===id), h=fLast(d), t=fTgt(d.c24);
   const sp=h?fSpend(h[1],h[2]):null;
   const ftep=h&&h[3]?h[4]/h[3]*100:null;
   const R5=typeof DRR25!=="undefined"&&DRR25[d.id], H5=R5&&R5.h, K5=(R5?R5.goals:[]).reduce((c,g)=>{if(g.s==="met")c.m++;else if(g.s==="not met")c.n++;else c.u++;return c;},{m:0,n:0,u:0}), q5=K5.m+K5.n?K5.m/(K5.m+K5.n)*100:null, c5=q5==null?"neu":q5>=75?"ok":q5>=50?"watch":"off";
-  const cards=`<div class="dsh-kh"><span><b class="fmil">All amounts in millions of dollars ($M).</b> $1,000M is $1 billion. Pick a year on the left to see more.</span></div>
+  const cards=`<div class="dsh-kh"><span>Amounts in millions of dollars ($M). Pick a year on the left to see more.</span></div>
    <div class="dsh-kh">FY 2026–27 · this year (April 1, 2026 – March 31, 2027)<span>Plans only: results come out in fall 2027.</span></div>
    <div class="dsh-kpis k2">${[
     ["Budget · FY 2026–27",fB(d.plan.y26),fPill("neu",d.plan.cmp26||"Planned spending"),(d.plan.s26?"From the department's 2026–27 Departmental Plan":"Estimate in the department's 2025–26 plan")+". Budget 2026 changes (Nov 5, 2026) not included.",""],
@@ -5252,6 +5273,7 @@ const COMING=[
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-12-02","fedscore","Federal Departments Scorecard: simpler layout. Pick a fiscal year and the summary cards, the \"What happened\" panel (FY 2025–26) and the table all switch to that year, so FY 2026–27, FY 2025–26 and FY 2024–25 look the same. FY 2024–25 now has its own summary cards. The notes under the table and the amounts line moved into How to read this page. Home page links are now plain text links, and the footer is smaller."],
  ["2026-12-02","qcleg","Québec National Assembly: Jean-François Arsenault (PQ, Granby) is shown in the President's chair, elected December 1, 2026, with the three vice-presidents. The page now notes the parliamentary groups: PQ government, Liberal Official Opposition, Conservative second opposition group; the Assembly lists Québec solidaire's 9 MNAs under Independents (a group needs 12 MNAs or 20% of the vote)."],
  ["2026-12-02","fedscore","All scorecards: dates now run newest first everywhere. Fiscal-year buttons, summary rows, table columns and year-by-year tables start with the latest year (FY 2026–27, then FY 2025–26, then FY 2024–25); city tables start with the latest calendar year. Staff figures now sit right after the financial figures for the same fiscal year."],
  ["2026-12-02","fedscore","Federal Departments Scorecard: the Goals set column is removed from the FY 2026–27 table, and the Goals set card from each department's FY 2026–27 and FY 2025–26 sections. Goals met (FY 2025–26 and FY 2024–25 results) stays."],

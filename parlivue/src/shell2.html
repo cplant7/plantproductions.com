@@ -1017,6 +1017,14 @@ div.dkpi{cursor:default} div.dkpi:hover{background:none}
 .fgloss{display:grid;grid-template-columns:minmax(140px,max-content) 1fr;gap:6px 14px;margin:6px 0 0;font-size:14px}
 .fgloss dt{font-weight:700} .fgloss dd{margin:0}
 @media (max-width:620px){.fgloss{grid-template-columns:1fr} .fgloss dd{margin-bottom:6px}}
+/* Dec 2, 2026: Home page links read as plain text links, not buttons; site footer smaller and full width */
+.hlinks{gap:6px 18px!important}
+.hlinks button,.hlinks a{all:unset;cursor:pointer;padding:2px 0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--brass)!important;font:500 14.5px/1.5 var(--f-body)!important;text-decoration:underline!important;text-decoration-color:color-mix(in srgb,var(--brass) 35%,transparent)!important;text-underline-offset:3px!important}
+.hlinks button:hover,.hlinks a:hover,.hlinks button:focus-visible,.hlinks a:focus-visible{background:none!important;color:var(--brass)!important;text-decoration-color:currentColor!important}
+footer.sitefoot{max-width:none;font-size:11.5px;line-height:1.5}
+#fedtblbox .dsh-kpis{margin-bottom:16px}
+#fedtblbox .sctwrap{margin-top:16px}
+#fedtblbox > .dsh-kh:first-child{margin-top:4px}
 </style>
 
 <div class="wrap">
