@@ -74,8 +74,8 @@ function bcOverview(){
     ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+Math.abs((e27-e26r)/e26r*100).toFixed(1)+"% vs FY 2025–26"),"2026/27 Estimates, Budget 2026 (Feb 2026)",""],
     ["Spent · FY 2025–26",fB(a26),sp.pill,"Budget was "+fB(b26)+" · total approved "+fB(t26),fGauge(a26/b26*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
     ["Over budget · FY 2025–26",over+" of "+M.length,fPill(over>M.length/2?"off":"watch",Math.round(over/M.length*100)+"%"),"Spent more than the start-of-year budget · "+(overT?overT+" spent more than the total approved":"all stayed within the total approved"),""],
-    ["Goals met · FY 2025–26",G.met+" of "+(G.met+G.not),fPill(bcGcls(gp),G.not+" not met"),G.o+" more not yet measurable or unclear",fGauge(gp,bcGcls(gp),"Goals met")],
-    ["Staff · FY 2025–26",fN(F[0]),fPill(F[0]>F[1]?"watch":"ok",(F[0]>F[1]?"Above plan +":"Within plan −")+fN(Math.abs(F[0]-F[1]))),"Planned "+fN(F[1])+" full-time staff paid by the General Fund",fGauge(F[0]/F[1]*100,F[0]>F[1]?"watch":"ok","Staff vs plan")]
+    ["Staff · FY 2025–26",fN(F[0]),fPill(F[0]>F[1]?"watch":"ok",(F[0]>F[1]?"Above plan +":"Within plan −")+fN(Math.abs(F[0]-F[1]))),"Planned "+fN(F[1])+" full-time staff paid by the General Fund",fGauge(F[0]/F[1]*100,F[0]>F[1]?"watch":"ok","Staff vs plan")],
+    ["Goals met · FY 2025–26",G.met+" of "+(G.met+G.not),fPill(bcGcls(gp),G.not+" not met"),G.o+" more not yet measurable or unclear",fGauge(gp,bcGcls(gp),"Goals met")]
   ].map(fCard).join("")}</div>`;
   const rows=M.map(m=>{const p=m.pa26,s=fSpend(p.T[0],p.T[3]),g=bcGoalCount(m),e=m.est27.reduce((t,r)=>t+r[2],0);
     return `<tr><th scope="row"><button class="linkbtn bdgo" data-id="${m.id}">${m.name}</button></th><td>${fB(p.T[0])}</td><td>${fB(p.T[2])}</td><td>${fB(p.T[3])}</td>
@@ -137,8 +137,8 @@ function bcMin(id,tab0){
    <div class="dsh-kpis k4">${[
     ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+fB(Math.abs(e27-e26r))+" vs FY 2025–26"),"2026/27 Estimates (Budget 2026)",""],
     ["Spent · FY 2025–26",fB(p.T[3]),p.T[0]?s.pill:fPill("neu","No starting budget"),"Budget was "+fB(p.T[0])+" · total approved "+fB(p.T[2]),p.T[0]?fGauge(p.T[3]/p.T[0]*100,s.cls==="up"?"off":"ok","Spent vs budget"):""],
-    ["Goals met · FY 2025–26",g.n?g.met+" of "+g.n:"—",g.n?fPill(bcGcls(g.pct),g.not+" not met"):fPill("neu",m.goals?"See the report":"No service plan"),g.other?g.other+" more not yet measurable or unclear":"",g.n?fGauge(g.pct,bcGcls(g.pct),"Goals met"):""],
-    ["Staff · FY 2025–26",m.fte26!=null?fN(m.fte26):"—",m.fte25!=null&&m.fte26!=null?fPill("neu",(m.fte26>=m.fte25?"+":"−")+fN(Math.abs(m.fte26-m.fte25))+" vs FY 2024–25"):"","Full-time equivalent staff paid by the General Fund",""]].map(fCard).join("")}</div>`;
+    ["Staff · FY 2025–26",m.fte26!=null?fN(m.fte26):"—",m.fte25!=null&&m.fte26!=null?fPill("neu",(m.fte26>=m.fte25?"+":"−")+fN(Math.abs(m.fte26-m.fte25))+" vs FY 2024–25"):"","Full-time equivalent staff paid by the General Fund",""],
+    ["Goals met · FY 2025–26",g.n?g.met+" of "+g.n:"—",g.n?fPill(bcGcls(g.pct),g.not+" not met"):fPill("neu",m.goals?"See the report":"No service plan"),g.other?g.other+" more not yet measurable or unclear":"",g.n?fGauge(g.pct,bcGcls(g.pct),"Goals met"):""]].map(fCard).join("")}</div>`;
   const b26=bcPaBlock(m,"pa26","FY 2025–26"), b25=bcPaBlock(m,"pa25","FY 2024–25");
   const rows27=m.est27.map(r=>`<tr><td>${fEsc(r[0])}</td>${fCol(r[1],"")}${fCol(r[2],"")}${fCol(r[2]-r[1],"cau")}</tr>`);
   const tabs=[["y27","FY 2026–27","Apr 1, 2026 – Mar 31, 2027 · this year"],["y26","FY 2025–26","Apr 1, 2025 – Mar 31, 2026 · final results"],["y25","FY 2024–25","Apr 1, 2024 – Mar 31, 2025 · final results"]], sel=tab0||"y26";

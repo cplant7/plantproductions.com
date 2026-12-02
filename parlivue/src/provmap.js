@@ -284,7 +284,7 @@ function renderPvLeg(cfg){
          cfg.foldNote)}
        <div id="${cfg.pre}-slot"></div>
        <div class="src">${cfg.noPlan?"":`Every MLA is shown at their desk on the Assembly's ${cfg.planDate} seating plan. `}${cfg.planNote||""}</div>${srcA(cfg.S.plan)}</section>
-     <div class="hgrid"><div class="hmain">${cfg.aboutHTML||`<section class="nsec"><div class="kicker">About the Assembly</div><h2 class="nh">What the Legislative Assembly does</h2>
+     <div class="hgrid"><div class="hmain">${cfg.aboutHTML||`<section class="nsec"><div class="kicker">About the Assembly</div><h2 class="nh">What the ${cfg.asmTitle||"Legislative Assembly"} does</h2>
         <div class="does">
          <div><b>Forms the government</b><span>The leader who can win the support of most MLAs becomes Premier and picks Cabinet. That is usually the leader of the party with the most seats.</span></div>
          <div><b>Makes laws</b><span>Bills are debated here and in committees, then need ${cfg.assent||"Royal Assent"} from the ${cfg.crown||"Lieutenant Governor"}. ${cfg.region} has no upper house.</span></div>
@@ -292,7 +292,7 @@ function renderPvLeg(cfg){
          <div><b>Controls the money</b><span>Budgets, spending estimates and taxes must be approved by the Assembly.</span></div>
          <div><b>Represents ${cfg.region}</b><span>Each of the ${cfg.total||C.members.length} MLAs speaks for one ${cfg.placeNoun}.</span></div>
         </div>
-        <div class="who4"><span><b>Speaker</b> elected by MLAs; keeps order impartially</span><span><b>Cabinet</b> leads ${(cfg.minTitle||"ministries").toLowerCase()}; front bench</span><span><b>Opposition</b> questions and proposes alternatives</span><span><b>Backbenchers</b> most MLAs; debate and sit on committees</span></div>
+        <div class="who4"><span><b>${cfg.spkTitle||"Speaker"}</b> elected by MLAs; keeps order impartially</span><span><b>Cabinet</b> leads ${(cfg.minTitle||"ministries").toLowerCase()}; front bench</span><span><b>Opposition</b> questions and proposes alternatives</span><span><b>Backbenchers</b> most MLAs; debate and sit on committees</span></div>
        </section>`}</div>
        <div class="hside">${cfg.ridingKey?ridingBtn(cfg.ridingKey):""}<section class="nsec"><div class="lgh"><h2 class="nh">Changes since the ${cfg.geYear} election</h2></div>
         <ol class="hlog">${cfg.LOG.length?"":`<li class="lgi"><span class="lg-t" style="padding:10px"><span class="muted">No changes in membership since the election.</span></span></li>`}${cfg.LOG.map(x=>{ const m=C.members.find(mm=>mm.name===x[2])||C.members.find(mm=>mm.place===x[3]); const chip=g=>g?`<span class="pchip" style="--pc:${C.groups[g].color}">${C.groups[g].short}</span>`:"";

@@ -43,15 +43,18 @@ const NEWS=[
  {date:"2026-02-17",tag:"Budget",title:"B.C. Budget 2026 tabled",text:"B.C.'s fiscal plan and Estimates for FY 2026–27, with service plans for each ministry.",
   ents:[],go:"bcscore",src:["B.C. Budget 2026","https://www.bcbudget.gov.bc.ca/2026/"]}
 ];
-/* Coming up: scheduled releases that will update the scorecards */
+/* Coming up: scheduled releases that will update the scorecards. Latest date first, like every other list on the site. */
 const COMING=[
- ["Dec 2, 2026","Opening sitting of Québec's 44th legislature; the National Assembly elects its President"],
- ["Dec 7, 2026","Six federal by-elections"],
+ ["Summer–fall 2027","B.C. and Ontario Public Accounts for FY 2026–27"],
  ["Spring 2027","Federal Main Estimates and 2027–28 Departmental Plans; B.C. and Ontario budgets"],
- ["Summer–fall 2027","B.C. and Ontario Public Accounts for FY 2026–27"]
+ ["December 2026","New Brunswick Public Accounts, Volume II (department results for FY 2025–26); last year's volume was tabled Dec 19"],
+ ["Dec 7, 2026","Six federal by-elections"],
+ ["Dec 2, 2026","Opening sitting of Québec's 44th legislature; the National Assembly elects its President"]
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-12-02","fedscore","All scorecards: dates now run newest first everywhere. Fiscal-year buttons, summary rows, table columns and year-by-year tables start with the latest year (FY 2026–27, then FY 2025–26, then FY 2024–25); city tables start with the latest calendar year. Staff figures now sit right after the financial figures for the same fiscal year."],
+ ["2026-12-02","fedscore","Federal Departments Scorecard: the Goals set column is removed from the FY 2026–27 table, and the Goals set card from each department's FY 2026–27 and FY 2025–26 sections. Goals met (FY 2025–26 and FY 2024–25 results) stays."],
  ["2026-12-01","qcleg","Québec: National Assembly page added. All 127 MNAs elected October 5, 2026 (PQ 60, PLQ 39, PCQ 19, QS 9) from the Assemblée nationale's member list, with Premier Paul St-Pierre Plamondon's Conseil des ministres (22 ministers, as listed on quebec.ca, updated Nov 3, 2026) and 18 portfolios. Seats are grouped by party until the Assembly publishes a seating plan; the President (Speaker) will be added once elected."],
  ["2026-12-01","bcleg","British Columbia: deputy ministers added for all 18 ministries and the Office of the Premier, from the Deputy Ministers' Council page (updated Nov 25, 2026). Kim Henderson is shown as Deputy Minister to the Premier, Cabinet Secretary and Head of the Public Service. Seats stay grouped by party until the Legislature publishes its seating plan."],
  ["2026-11-30","fedscore","Federal Departments Scorecard: easier to read. The summary now shows one fiscal year per row (FY 2025–26 results first, then FY 2026–27 plans); each gauge says what it is measured against; the departments table shows one fiscal year at a time and sorts by any column; a glossary is added under How to read this page; department pages note large transfers between departments, such as the Coast Guard's move to National Defence."],

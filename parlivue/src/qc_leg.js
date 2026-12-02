@@ -227,6 +227,6 @@ const QC_CFG={id:"qcleg",pre:"qc",region:"Québec",capital:"Québec City",gov:"p
   placeNoun:"riding",placeNounPl:"ridings",lastElection:"October 5, 2026",planDate:"(no published plan)",
   planNote:"No seating plan for the 44th legislature was available, so seats are grouped by party: government on the President's right, opposition on the left. Positions within each group are approximate.",
   foldNote:"Members from the Assemblée nationale list read December 1, 2026. Cabinet from quebec.ca, updated November 3, 2026; titles are the official French titles. Deputy ministers not yet checked.",
-  geYear:"2026",LOG:QC_LOG,logSrcs:[QC_S.mla],memberWord:"MNA",noPlan:true,spkWord:"PRESIDENT",spkPending:"To be elected",
+  geYear:"2026",LOG:QC_LOG,logSrcs:[QC_S.mla],memberWord:"MNA",asmTitle:"National Assembly",spkTitle:"President",noPlan:true,spkWord:"PRESIDENT",spkPending:"To be elected",
   steps:["<b>Voters</b> in each of the 127 ridings elected one MNA on October 5, 2026.","The Parti Québécois won the most seats, <b>60 of 127</b>, short of the 64 needed for a majority, and formed a minority government.","<b>Paul St-Pierre Plamondon</b>, as Premier, chose the <b>Conseil des ministres</b>, sworn in on October 21, 2026.","Each minister leads one or more <b>portfolios</b>, which deputy ministers (sous-ministres) run day to day.","The Assembly elects its <b>President</b> (Speaker) at the opening sitting of the new legislature."]};
 pvWire(QC_CFG);

@@ -192,11 +192,11 @@ const vscWhy=y=>{const T=VSC_TOT,a="a"+y,b="b"+y,gap=T.exp[a]-T.exp[b],ex=T.amor
   return `<p class="vsp">The City’s budget and its audited year-end results count costs differently. Two costs appear in the results but not in the budget:</p><ul class="vsul"><li><b>Amortization</b> (${vsM(T.amort[a])}). The annual cost of roads, buildings, vehicles and equipment as they are used up over their useful life. It is recorded as an expense, but no cash leaves the City that year.</li><li><b>Capital maintenance</b> (${vsM(T.capmaint[a])}). Maintenance work funded through the capital budget but recorded as an operating expense in the audited results.</li></ul><p class="vsp">Together they explain ${vsM1(ex)}, or ${Math.round(ex/gap*100)}%, of the ${vsM1(gap)} gap between budgeted and actual expenses.</p><div class="src">Notes 18 and 19 of the audited statements.</div>`;};
 /* Overage not in the operating budget: costs in the audited results that the operating budget did not include. Tracked year to year. */
 function vscOverage(){
-  const T=VSC_TOT,yr=[24,25].map(y=>{const g=T.exp["a"+y]-T.exp["b"+y],am=T.amort["a"+y],cm=T.capmaint["a"+y];return {y,g,am,cm,ov:am+cm,rest:g-am-cm};});
+  const T=VSC_TOT,yr=[25,24].map(y=>{const g=T.exp["a"+y]-T.exp["b"+y],am=T.amort["a"+y],cm=T.capmaint["a"+y];return {y,g,am,cm,ov:am+cm,rest:g-am-cm};});
   const td=(f)=>yr.map(f).join("");
   return `<p class="vsp">Each year the audited results include costs not in the operating budget. This page tracks them as an <b>overage not in the operating budget</b>, so the 2026 figure can be compared when the City reports it.</p>
-  <div class="sctwrap"><table class="sct fn"><thead><tr><th scope="col">Item</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody>
-  <tr><th scope="row">Expenses over budget (total)</th>${td(o=>`<td class="up">${vsMs(o.g)}</td>`)}<td class="muted" rowspan="5">Not yet reported. 2026 actuals come with the 2026 Annual Report, published in 2027.</td></tr>
+  <div class="sctwrap"><table class="sct fn"><thead><tr><th scope="col">Item</th><th scope="col">2026</th><th scope="col">2025</th><th scope="col">2024</th></tr></thead><tbody>
+  <tr><th scope="row">Expenses over budget (total)</th><td class="muted" rowspan="5">Not yet reported. 2026 actuals come with the 2026 Annual Report, published in 2027.</td>${td(o=>`<td class="up">${vsMs(o.g)}</td>`)}</tr>
   <tr><th scope="row">Amortization <small>(no cash spent)</small></th>${td(o=>`<td>${vsMs(o.am)}</td>`)}</tr>
   <tr><th scope="row">Capital maintenance <small>(funded by the capital budget)</small></th>${td(o=>`<td>${vsMs(o.cm)}</td>`)}</tr>
   <tr class="tot"><th scope="row">Overage not in the operating budget</th>${td(o=>`<td class="up">${vsMs(o.ov)} <small>${Math.round(o.ov/o.g*100)}% of the total</small></td>`)}</tr>
