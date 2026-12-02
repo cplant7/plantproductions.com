@@ -155,18 +155,15 @@ function renderMisScore(){
    check:`<div class="sctwrap"><table class="sct"><thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">What the City documents show</th></tr></thead><tbody>
       ${MSC_CHECK.map(r=>`<tr><th scope="row">${r[0]}</th><td style="text-align:left"><span class="vd v-${r[1].toLowerCase().replace(/[^a-z]/g,"")}">${r[1]}</span></td><td style="text-align:left">${r[2]}</td></tr>`).join("")}</tbody></table></div>${src(["c25","c24","hl25","b26","tgt"])}`
   };
-  const tabs=[["card","Report card","Goals and progress"],["y26","2026 plan","Jan–Dec 2026 · budget and forecast"],["y25","2025 results","Jan–Dec 2025 · plan vs actual"],["y24","2024 results","Jan–Dec 2024 · plan vs actual"],["yoy","Year over year","2023–2025 calendar years"],["check","Data validation","Sources checked"]];
+  const tabs=[["y26","2026 plan","Jan–Dec 2026 · budget and forecast"],["y25","2025 results","Jan–Dec 2025 · plan vs actual"],["y24","2024 results","Jan–Dec 2024 · plan vs actual"],["card","Report card","Goals and progress"],["yoy","Year over year","2023–2025 calendar years"],["check","Data validation","Sources checked"]], DEF="y25";
   el.innerHTML=`<header class="dsh-head"><div><div class="kicker">City of Mississauga · Department dashboard</div><h2 class="nh">Council Scorecard 2024–2026</h2>
      <p class="pagelede">Plans, budgets and results from the City's audited statements and financial reports.</p></div>
      </header>
     ${cityHow("City of Mississauga"," the following spring",["<b>Timing.</b> Until the audited results are out, figures for the current year are budgets, not results. This page uses documents available on Nov 1, 2026: audited results for 2024 and 2025 and the adopted 2026 budget.","<b>Status labels.</b> The City aligns its plans to five pillars (move, belong, connect, prosper, green) and reports results by corporate priority. Few goals carry numeric targets, so labels reflect reported progress. \"Not reported\" means the documents used here don't measure progress against the goal."])}
-    <div class="dsh-kh">2026 · current year budget<span>Actual results for each year are in its own section below.</span></div>
-    ${kp26}
-    <div class="dsh">
-    <nav class="dsh-rail" role="tablist" aria-orientation="vertical" aria-label="Scorecard sections"><div class="dsh-rl">Sections</div>${tabs.map((t,i)=>`<button role="tab" id="mst-${t[0]}" aria-controls="msp-${t[0]}" aria-selected="${i?"false":"true"}" tabindex="${i?-1:0}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
-    <div class="dsh-main">${tabs.map((t,i)=>`<div role="tabpanel" id="msp-${t[0]}" aria-labelledby="mst-${t[0]}" class="vspane" ${i?"hidden":""}><h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>${panes[t[0]]}</div>`).join("")}</div></div>`;
-  const bs=[...el.querySelectorAll(".dsh-rail button")];
-  const pick=b=>bs.forEach(x=>{const on=x===b; x.setAttribute("aria-selected",on); x.tabIndex=on?0:-1; document.getElementById("msp-"+x.dataset.k).hidden=!on;});
+    <div class="fyr cyr" role="tablist" aria-label="Year or section shown"><span class="fyrl">Show</span>${tabs.map(t=>`<button role="tab" id="mst-${t[0]}" aria-controls="msp-${t[0]}" aria-selected="${t[0]===DEF?"true":"false"}" aria-pressed="${t[0]===DEF?"true":"false"}" tabindex="${t[0]===DEF?0:-1}" data-k="${t[0]}"><span class="fyy">${t[1]}</span><small>${t[2]}</small></button>`).join("")}</div>
+    <div class="cymain">${tabs.map(t=>`<div role="tabpanel" id="msp-${t[0]}" aria-labelledby="mst-${t[0]}" class="vspane" ${t[0]===DEF?"":"hidden"}>${t[0]==="y26"?`<div class="dsh-kh">2026 · this year (January 1 – December 31, 2026)<span>Budget only: results for 2026 come out in the 2026 Annual Report in 2027.</span></div>${kp26}`:`<h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>`}${panes[t[0]]}</div>`).join("")}</div>`;
+  const bs=[...el.querySelectorAll(".cyr button")];
+  const pick=b=>bs.forEach(x=>{const on=x===b; x.setAttribute("aria-selected",on); x.setAttribute("aria-pressed",on); x.tabIndex=on?0:-1; document.getElementById("msp-"+x.dataset.k).hidden=!on;});
   el._pick=k=>pick(bs.find(b=>b.dataset.k===k)); cWire(el);
   bs.forEach((b,i)=>{ b.onclick=()=>pick(b); b.onkeydown=e=>{ const d=(e.key==="ArrowDown"||e.key==="ArrowRight")?1:(e.key==="ArrowUp"||e.key==="ArrowLeft")?-1:0; if(d){ const n=bs[(i+d+bs.length)%bs.length]; pick(n); n.focus(); e.preventDefault(); } }; });
 }

@@ -18,7 +18,7 @@ const ON_HOW=`<details class="flowdd fedhow"><summary><span><h2>How to read this
    <li><b>C · Reductions and transfers.</b> Money taken away by Treasury Board orders, including money moved out to other ministries or programs.</li>
    <li><b>E · Total approved.</b> A + B + C (the "total appropriations" in the Public Accounts). <b>Spent</b> is the actual expense. "Over budget" compares spending with the start-of-year budget (A). Statutory spending can go above the approved amount without a new vote.</li>
    <li><b>Goals.</b> The key performance indicators each ministry published in its 2025–26 Published Plan and Annual Report: a baseline, the latest result and the target, with their dates. Ontario reports most of them without a met / not met status, so this page shows the numbers and does not score them.</li>
-   <li><b>Amounts.</b> All amounts are in millions of dollars ($M). Spending is the ministry's own operating and capital expense. It does not include hospitals', school boards' or colleges' own spending, which the Province adds in its consolidated statements.</li>
+   <li><b>Amounts.</b> All amounts are in millions of dollars ($M). Spending is the ministry's own operating and capital expense. It does not include hospitals', school boards' or colleges' own spending, which the Province adds in its consolidated statements (FY 2025–26 consolidated expense: $236.3 billion). The FY 2025–26 budget total includes Ontario's Contingency Fund (about $4.9 billion, held by Treasury Board Secretariat); money drawn from it shows up as additional funding (B) in other ministries, so the total "spent vs budget" is lower than the sum of individual overruns. The four legislative offices have no FY 2026–27 figure in Volume 1 of the Estimates. Goals are the key performance indicators in each ministry's 2025–26 Published Plan; ministries left blank did not publish indicators with targets in table form.</li>
   </ol>
   <div class="fhowkey"><b>Colours</b><div class="dkey"><span><i class="ok"></i>On or under budget</span><span><i class="watch"></i>Caution</span><span><i class="off"></i>Over budget</span><span class="muted">Gauge: spent as % of budget</span></div></div>
 </details>`;
@@ -58,40 +58,51 @@ function renderOnScorePage(){
 function onOverview(){
   const el=document.getElementById("onscore"), M=ONS, X=ONS_META;
   const sum=f=>M.reduce((t,m)=>t+f(m),0);
-  const b26=sum(m=>m.pa26.T[0]), t26=sum(m=>m.pa26.T[3]), a26=sum(m=>m.pa26.T[4]);
   const e27=sum(m=>m.est27?m.est27.T[0]:0), e26r=sum(m=>m.est27?m.est27.T[1]:0);
-  const over=M.filter(m=>m.pa26.T[4]>m.pa26.T[0]).length, overT=M.filter(m=>m.pa26.T[4]>m.pa26.T[3]+5e4).length;
   const gN=sum(onGn), gL=sum(onGl), gM=M.filter(m=>onGn(m)).length;
-  const sp=fSpend(b26,a26), P=X.pa26, dB=P.budget.bal*1e6, dA=P.actual.bal*1e6;
-  const kp=`<div class="dsh-kpis k5" aria-label="Ontario summary">${[
-    ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+Math.abs((e27-e26r)/e26r*100).toFixed(1)+"% vs FY 2025–26"),"2026–27 Expenditure Estimates, ministries only",""],
-    ["Spent · FY 2025–26",fB(a26),sp.pill,"Budget was "+fB(b26)+" · total approved "+fB(t26),fGauge(a26/b26*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
-    ["Over budget · FY 2025–26",over+" of "+M.length,fPill(over>M.length/2?"off":"watch",Math.round(over/M.length*100)+"%"),"Spent more than the start-of-year budget · "+overT+" spent more than the total approved",""],
-    ["Deficit · FY 2025–26",fB(Math.abs(dA)),fPill(dA>=dB?"ok":"off",dA>=dB?"Smaller than budget by "+fB(dA-dB):"Larger than budget by "+fB(dB-dA)),"Budget plan was a "+fB(Math.abs(dB))+" deficit (whole government)",""],
-    ["Goals · FY 2025–26 plans",gN+" measures",fPill("neu",gL+" with a latest result"),gM+" of "+M.length+" ministries and offices published measures with targets",""]
-  ].map(fCard).join("")}</div>`;
-  const rows=M.map(m=>{const p=m.pa26,s=fSpend(p.T[0],p.T[4]),n=onGn(m);
-    return `<tr><th scope="row"><button class="linkbtn odgo" data-id="${m.id}">${m.name}</button></th><td>${fB(p.T[0])}</td><td>${fB(p.T[3])}</td><td>${fB(p.T[4])}</td>
-      <td class="vcell ${s.cls}">${vsSgn(p.T[4]-p.T[0],fB)} <small>${vsP(s.pc)}</small></td>
-      <td>${n?n+" <small>"+onGl(m)+" with result</small>":'<span class="muted">—</span>'}</td><td>${m.est27?fB(m.est27.T[0]):'<span class="muted">—</span>'}</td></tr>`;}).join("");
-  const fis=X.b26, F=(v)=>fB(v*1e9);
-  el.innerHTML=onHead()+`<div class="dsh-kh">FY 2026–27 · current fiscal year (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> FY 2025–26 is the latest year with results: the Public Accounts were released in fall 2026.</span></div>${kp}
-   <div class="sctwrap"><table class="sct fedtbl"><caption>35 ministries and offices · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">FY 2025–26</small></th><th scope="col">Total approved<small class="fth">FY 2025–26</small></th><th scope="col">Spent<small class="fth">FY 2025–26</small></th><th scope="col">Spent vs budget<small class="fth">FY 2025–26</small></th><th scope="col">Goals<small class="fth">FY 2025–26 plan</small></th><th scope="col">Budget<small class="fth">FY 2026–27</small></th></tr></thead><tbody>${rows}
-    <tr class="tot"><th scope="row">Total</th><td>${fB(b26)}</td><td>${fB(t26)}</td><td>${fB(a26)}</td><td class="vcell ${sp.cls}">${vsSgn(a26-b26,fB)} <small>${vsP(sp.pc)}</small></td><td>${gN}</td><td>${fB(e27)}</td></tr></tbody></table></div>
-   <div class="note">The FY 2025–26 budget total includes Ontario's Contingency Fund (about $4.9 billion, held by Treasury Board Secretariat). Money drawn from it shows up as additional funding (B) in other ministries, so the total "spent vs budget" is lower than the sum of individual overruns. These are ministry totals, not the Province's consolidated expense of $236.3 billion, which adds hospitals, school boards, colleges and agencies. The four legislative offices have no FY 2026–27 figure in Volume 1 of the Estimates. Goals are the key performance indicators in each ministry's 2025–26 Published Plan; ministries left blank did not publish indicators with targets in table form.</div>
-   <div class="src">Sources: ${fA(ONS_SRC.pa26)} · ${fA(ONS_SRC.pa25)} · ${fA(ONS_SRC.est27)} · ${fA(ONS_SRC.ppar)}</div>
-   ${onYearPanel()}
-   <h4 class="fgrp">Government-wide plans</h4><div class="fstack">
-    ${fRoll("$","bs","2026 Budget fiscal plan","Revenue, expense and deficit, FY 2024–25 to FY 2028–29",onSg(fis.bal[2]*1e9)+" FY 2026–27","up",`<div class="sctwrap"><table class="sct fitems"><caption>Province of Ontario fiscal plan ($M)</caption><thead><tr><th scope="col">Item</th>${fis.cols.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${[["Total revenue","rev"],["Program expense","prog"],["Interest on debt","int"],["Total expense","exp"],["Reserve","res"],["Surplus / (deficit)","bal"]].map(r=>`<tr><td>${r[0]}</td>${fis[r[1]].map(v=>`<td>${r[1]==="bal"?onSg(v*1e9):F(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Whole-government figures, including hospitals, school boards, colleges and agencies. The budget shows these in billions with one decimal, so the $M figures here are rounded to the nearest $100M. The 2026 Budget was tabled March 26, 2026.</p><div class="src">Source: ${fA(ONS_SRC.b26)}</div>`)}
-    ${fRoll("$","bs","FY 2025–26 results vs budget","Consolidated statement of operations, whole government",onSg(dA)+" deficit",dA<dB?"up":"dn",`<div class="sctwrap"><table class="sct fitems"><caption>Province of Ontario, FY 2025–26 ($M)</caption><thead><tr><th scope="col">Item</th><th scope="col">Budget</th><th scope="col">Actual</th><th scope="col">Difference</th></tr></thead><tbody>
+  const P=X.pa26, dB=P.budget.bal*1e6, dA=P.actual.bal*1e6, fis=X.b26, F=(v)=>fB(v*1e9);
+  const nm=m=>`<th scope="row"><button class="linkbtn odgo" data-id="${m.id}">${m.name}</button></th>`;
+  const res=(pk,lab,latest)=>{
+    const R=M.filter(m=>m[pk]), b=R.reduce((t,m)=>t+m[pk].T[0],0), t=R.reduce((t2,m)=>t2+m[pk].T[3],0), a=R.reduce((t2,m)=>t2+m[pk].T[4],0), sp=fSpend(b,a);
+    const over=R.filter(m=>m[pk].T[4]>m[pk].T[0]).length, overT=R.filter(m=>m[pk].T[4]>m[pk].T[3]+5e4).length;
+    const cards=[
+      ["Spent · "+lab,fB(a),sp.pill,"Budget was "+fB(b)+" · total approved "+fB(t),fGauge(a/b*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
+      ["Over budget · "+lab,over+" of "+R.length,fPill(over>R.length/2?"off":"watch",Math.round(over/R.length*100)+"%"),"Spent more than the start-of-year budget · "+overT+" spent more than the total approved",""],
+      ["Approved but not spent · "+lab,fB(Math.max(t-a,0)),fPill("neu",fPf(a/t*100)+"% of total approved was spent"),"Total approved "+fB(t),fGauge(a/t*100,"ok","Spent vs total approved")]];
+    if(latest){ cards.push(["Deficit · "+lab,fB(Math.abs(dA)),fPill(dA>=dB?"ok":"off",dA>=dB?"Smaller than budget by "+fB(dA-dB):"Larger than budget by "+fB(dB-dA)),"Budget plan was a "+fB(Math.abs(dB))+" deficit (whole government)",""]);
+      cards.push(["Goals · "+lab+" plans",gN+" measures",fPill("neu",gL+" with a latest result"),gM+" of "+M.length+" ministries and offices published measures with targets",""]); }
+    const rows=R.map(m=>{const p=m[pk],s2=fSpend(p.T[0],p.T[4]),n=onGn(m);return `<tr>${nm(m)}<td>${fB(p.T[0])}</td><td>${fB(p.T[3])}</td><td>${fB(p.T[4])}</td><td class="vcell ${s2.cls}">${vsSgn(p.T[4]-p.T[0],fB)} <small>${vsP(s2.pc)}</small></td>${latest?`<td>${n?n+" <small>"+onGl(m)+" with result</small>":'<span class="muted">—</span>'}</td>`:""}</tr>`;}).join("");
+    return `<div class="dsh-kh">${lab} · ${latest?"latest results":"final results"} (${pvFYrange(lab)})<span>${latest?"The Public Accounts were released in fall 2026.":"Final results from the Public Accounts."}</span></div>
+     <div class="dsh-kpis ${cards.length===5?"k5":"k3"}" aria-label="${lab} summary">${cards.map(fCard).join("")}</div>
+     ${latest?onYearPanel():""}
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${R.length} ministries and offices · ${lab} · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">start of year</small></th><th scope="col">Total approved</th><th scope="col">Spent</th><th scope="col">Spent vs budget</th>${latest?`<th scope="col">Goals<small class="fth">FY 2025–26 plan</small></th>`:""}</tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(b)}</td><td>${fB(t)}</td><td>${fB(a)}</td><td class="vcell ${sp.cls}">${vsSgn(a-b,fB)} <small>${vsP(sp.pc)}</small></td>${latest?`<td>${gN}</td>`:""}</tr></tbody></table></div>
+     ${latest?`<div class="fstack">${fRoll("$","bs","FY 2025–26 results vs budget","Consolidated statement of operations, whole government",onSg(dA)+" deficit",dA<dB?"up":"dn",`<div class="sctwrap"><table class="sct fitems"><caption>Province of Ontario, FY 2025–26 ($M)</caption><thead><tr><th scope="col">Item</th><th scope="col">Budget</th><th scope="col">Actual</th><th scope="col">Difference</th></tr></thead><tbody>
        <tr><td>Total revenue</td>${fCol(P.budget.rev*1e6,"")}${fCol(P.actual.rev*1e6,"")}${fCol((P.actual.rev-P.budget.rev)*1e6,"")}</tr>
        ${Object.entries(P.sect).map(([k,v])=>`<tr><td>Expense: ${k}</td>${fCol(v[0]*1e6,"")}${fCol(v[1]*1e6,"")}${fCol((v[1]-v[0])*1e6,v[1]>v[0]?"up":"")}</tr>`).join("")}
        <tr class="tot"><th scope="row">Total expense</th>${fCol(P.budget.exp*1e6,"")}${fCol(P.actual.exp*1e6,"")}${fCol((P.actual.exp-P.budget.exp)*1e6,P.actual.exp>P.budget.exp?"up":"")}</tr>
        <tr><td>Reserve</td>${fCol(P.budget.res*1e6,"")}<td>—</td><td></td></tr>
        <tr class="tot"><th scope="row">Surplus / (deficit)</th>${fCol(dB,"")}${fCol(dA,"")}${fCol(dA-dB,"")}</tr></tbody></table></div>
-       <p class="note">Health expense was $6.9 billion above budget; revenue was $4.7 billion above budget. Net debt rose from $427.1 billion to $455.0 billion. The FY 2024–25 actuals were restated in this report; the original FY 2024–25 deficit was $1.1 billion against a budgeted $9.8 billion.</p><div class="src">Sources: ${fA(ONS_SRC.cfs26)} · ${fA(ONS_SRC.cfs25)}</div>`)}
-   </div>`;
-  el.querySelectorAll(".odgo").forEach(b=>b.onclick=()=>{onMin(+b.dataset.id); window.scrollTo(0,el.offsetTop-10);});
+       <p class="note">Health expense was $6.9 billion above budget; revenue was $4.7 billion above budget. Net debt rose from $427.1 billion to $455.0 billion. The FY 2024–25 actuals were restated in this report; the original FY 2024–25 deficit was $1.1 billion against a budgeted $9.8 billion.</p><div class="src">Sources: ${fA(ONS_SRC.cfs26)} · ${fA(ONS_SRC.cfs25)}</div>`)}</div>`:""}
+     <div class="src">Sources: ${fA(ONS_SRC[pk])}${latest?" · "+fA(ONS_SRC.ppar):""}</div>`;
+  };
+  const plan=()=>{
+    const R=M.filter(m=>m.est27);
+    const rows=M.map(m=>{const e=m.est27; if(!e) return `<tr>${nm(m)}<td><span class="muted">—</span></td><td><span class="muted">—</span></td><td></td></tr>`; const c=e.T[1]?(e.T[0]-e.T[1])/e.T[1]*100:null; return `<tr>${nm(m)}<td>${fB(e.T[0])}</td><td>${e.T[1]?fB(e.T[1]):'<span class="muted">—</span>'}</td><td>${c!=null?vsP(c):'<span class="muted">New</span>'}</td></tr>`;}).join("");
+    return `<div class="dsh-kh">FY 2026–27 · this year (${pvFYrange("2026")})<span>Plans only: results for this year come out in fall 2027.</span></div>
+     <div class="dsh-kpis k2" aria-label="FY 2026–27 summary">${[
+      ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+Math.abs((e27-e26r)/e26r*100).toFixed(1)+"% vs FY 2025–26"),"2026–27 Expenditure Estimates, ministries only",""],
+      ["Deficit planned · FY 2026–27",onSg(fis.bal[2]*1e9),fPill("neu","2026 Budget"),"Whole government, 2026 Ontario Budget fiscal plan",""]].map(fCard).join("")}</div>
+     <div class="fstack">${fRoll("$","bs","2026 Budget fiscal plan","Revenue, expense and deficit, FY 2024–25 to FY 2028–29",onSg(fis.bal[2]*1e9)+" FY 2026–27","up",`<div class="sctwrap"><table class="sct fitems"><caption>Province of Ontario fiscal plan ($M)</caption><thead><tr><th scope="col">Item</th>${fis.cols.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${[["Total revenue","rev"],["Program expense","prog"],["Interest on debt","int"],["Total expense","exp"],["Reserve","res"],["Surplus / (deficit)","bal"]].map(r=>`<tr><td>${r[0]}</td>${fis[r[1]].map(v=>`<td>${r[1]==="bal"?onSg(v*1e9):F(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Whole-government figures, including hospitals, school boards, colleges and agencies. The budget shows these in billions with one decimal, so the $M figures here are rounded to the nearest $100M. The 2026 Budget was tabled March 26, 2026.</p><div class="src">Source: ${fA(ONS_SRC.b26)}</div>`)}</div>
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${M.length} ministries and offices · FY 2026–27 · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">FY 2026–27</small></th><th scope="col">Budget<small class="fth">FY 2025–26 restated</small></th><th scope="col">Change</th></tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(e27)}</td><td>${fB(e26r)}</td><td>${vsP((e27-e26r)/e26r*100)}</td></tr></tbody></table></div>
+     <div class="src">Source: ${fA(ONS_SRC.est27)}</div>`;
+  };
+  const yrs=[["y27","FY 2026–27","this year: plans"],["y26","FY 2025–26","latest results"],["y25","FY 2024–25","final results"]];
+  const view=k=>k==="y27"?plan():k==="y26"?res("pa26","FY 2025–26",true):res("pa25","FY 2024–25",false);
+  el.innerHTML=onHead()+pvYrBtns(yrs,"y26")+`<div class="pvybox">${view("y26")}</div>`;
+  const box=el.querySelector(".pvybox");
+  pvYrWire(el,box,view,()=>box.querySelectorAll(".odgo").forEach(b=>b.onclick=()=>{onMin(+b.dataset.id); window.scrollTo(0,el.offsetTop-10);}));
 }
 /* one fiscal year of Public Accounts in the template layout */
 function onPaBlock(p,yr,srcK,title){

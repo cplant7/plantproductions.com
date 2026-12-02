@@ -333,7 +333,7 @@ function renderVicScore(){
   };
 
 
-  const tabs=[["card","Report card","Strategic Plan progress"],["y26","2026 plan","Jan–Dec 2026 · budget by department"],["y25","2025 results","Jan–Dec 2025 · plan vs actual"],["y24","2024 results","Jan–Dec 2024 · plan vs actual"],["yoy","Year over year","2023–2025 calendar years"],["check","Data validation","Sources checked"]];
+  const tabs=[["y26","2026 plan","Jan–Dec 2026 · budget by department"],["y25","2025 results","Jan–Dec 2025 · plan vs actual"],["y24","2024 results","Jan–Dec 2024 · plan vs actual"],["card","Report card","Strategic Plan progress"],["yoy","Year over year","2023–2025 calendar years"],["check","Data validation","Sources checked"]], DEF="y25";
   const met=VSC_CARD.filter(c=>c.g==="D").length;
   const vpill=(cls,txt)=>`<span class="dpill ${cls}">${txt}</span>`;
   const pf=x=>{const t=x.toFixed(1);return t.endsWith(".0")?t.slice(0,-2):t;};
@@ -368,13 +368,10 @@ function renderVicScore(){
      <p class="pagelede">Plans, budgets and results from the City's audited statements, with progress on the 2023–2026 Strategic Plan.</p></div>
      </header>
     ${cityHow("City of Victoria"," in its Annual Report the following year",["<b>Timing.</b> Until the Annual Report is out, figures for the current year are budgets, not results. This page uses documents available on Nov 1, 2026: audited results for 2024 and 2025 and the adopted 2026 budget.","<b>Status labels.</b> Each label compares the 2023–2026 Strategic Plan with what the City reports in its Annual Reports and Financial Plans. The Strategic Plan sets few numeric targets, so labels reflect reported progress. \"Not reported\" means the documents used here don't cover that area."])}
-    <div class="dsh-kh">2026 · current year budget<span>Actual results for each year are in its own section below.</span></div>
-    ${kp26}
-    <div class="dsh">
-    <nav class="dsh-rail" role="tablist" aria-orientation="vertical" aria-label="Scorecard sections"><div class="dsh-rl">Sections</div>${tabs.map((t,i)=>`<button role="tab" id="vst-${t[0]}" aria-controls="vsp-${t[0]}" aria-selected="${i?"false":"true"}" tabindex="${i?-1:0}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
-    <div class="dsh-main">${tabs.map((t,i)=>`<div role="tabpanel" id="vsp-${t[0]}" aria-labelledby="vst-${t[0]}" class="vspane" ${i?"hidden":""}><h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>${panes[t[0]]}</div>`).join("")}</div></div>`;
-  const bs=[...el.querySelectorAll(".dsh-rail button")];
-  const pick=b=>{ bs.forEach(x=>{const on=x===b; x.setAttribute("aria-selected",on); x.tabIndex=on?0:-1; document.getElementById("vsp-"+x.dataset.k).hidden=!on;}); };
+    <div class="fyr cyr" role="tablist" aria-label="Year or section shown"><span class="fyrl">Show</span>${tabs.map(t=>`<button role="tab" id="vst-${t[0]}" aria-controls="vsp-${t[0]}" aria-selected="${t[0]===DEF?"true":"false"}" aria-pressed="${t[0]===DEF?"true":"false"}" tabindex="${t[0]===DEF?0:-1}" data-k="${t[0]}"><span class="fyy">${t[1]}</span><small>${t[2]}</small></button>`).join("")}</div>
+    <div class="cymain">${tabs.map(t=>`<div role="tabpanel" id="vsp-${t[0]}" aria-labelledby="vst-${t[0]}" class="vspane" ${t[0]===DEF?"":"hidden"}>${t[0]==="y26"?`<div class="dsh-kh">2026 · this year (January 1 – December 31, 2026)<span>Budget only: results for 2026 come out in the 2026 Annual Report in 2027.</span></div>${kp26}`:`<h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>`}${panes[t[0]]}</div>`).join("")}</div>`;
+  const bs=[...el.querySelectorAll(".cyr button")];
+  const pick=b=>{ bs.forEach(x=>{const on=x===b; x.setAttribute("aria-selected",on); x.setAttribute("aria-pressed",on); x.tabIndex=on?0:-1; document.getElementById("vsp-"+x.dataset.k).hidden=!on;}); };
   el._pick=k=>pick(bs.find(b=>b.dataset.k===k)); cWire(el);
     bs.forEach((b,i)=>{ b.onclick=()=>pick(b); b.onkeydown=e=>{ const d=(e.key==="ArrowDown"||e.key==="ArrowRight")?1:(e.key==="ArrowUp"||e.key==="ArrowLeft")?-1:0; if(d){ const n=bs[(i+d+bs.length)%bs.length]; pick(n); n.focus(); e.preventDefault(); } }; });
 }

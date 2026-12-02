@@ -1024,6 +1024,35 @@ div.dkpi{cursor:default} div.dkpi:hover{background:none}
 footer.sitefoot{max-width:none;font-size:11.5px;line-height:1.5}
 #fedtblbox .dsh-kpis{margin-bottom:16px}
 #fedtblbox .sctwrap{margin-top:16px}
+/* Dec 2, 2026 (2): scorecard headers. Intro reads as one smaller paragraph; How to read is one line; year buttons are the focal point */
+.dsh-head .pagelede{display:inline;font-size:13px;line-height:1.55}
+.dsh-head .pagelede+.pagelede::before{content:" "}
+.dsh-head .pagelede+.pagelede{margin-top:0}
+.dsh-head .nh{margin-bottom:6px}
+.fedhow .ddhint{display:none!important}
+.fedhow>summary{padding:7px 12px}
+.fedhow>summary h2{font-size:16px;line-height:1.3}
+.fedhow>summary .ddarrow{width:26px;height:26px}
+.fedhow>summary .ddarrow svg{width:14px;height:14px}
+.dsh-kh{margin:0 0 10px!important}
+.dsh-kpis+.dsh-kh,.dsh-kh+.dsh-kpis+.dsh-kh{margin-top:22px!important}
+.fyr{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:22px 0 22px}
+.fyr .fyrl{display:none}
+.fyr button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:190px;padding:14px 22px;border-radius:14px;border:2px solid var(--rule);background:var(--surface);color:var(--ink);transition:border-color .2s,background .2s}
+.fyr button .fyy{font:800 22px/1.15 var(--f-mark);letter-spacing:-.01em}
+.fyr button small{font:500 13px var(--f-body);color:var(--muted)}
+.fyr button:hover{border-color:color-mix(in srgb,var(--brass) 60%,var(--rule))}
+.fyr button[aria-pressed=true],.fyr button[aria-selected=true]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,var(--surface))}
+.fyr button[aria-pressed=true] .fyy,.fyr button[aria-selected=true] .fyy{color:var(--brass)}
+.fyr button:focus-visible{outline:3px solid var(--brass-2);outline-offset:2px}
+.cyr{gap:10px}
+.cyr button{min-width:0;flex:1 1 0;padding:12px 16px}
+.cyr button .fyy{font-size:19px}
+.pvybox .fstack,#fedtblbox .fstack{margin:0 0 4px}
+.pvybox .dsh-kpis{margin-bottom:16px}
+.pvybox .sctwrap{margin-top:16px}
+.pvybox .pvgov{margin-top:16px}
+@media (max-width:640px){.fyr button{min-width:0;flex:1 1 calc(50% - 12px);padding:12px 14px}.fyr button .fyy{font-size:18px}}
 #fedtblbox > .dsh-kh:first-child{margin-top:4px}
 </style>
 
@@ -1816,7 +1845,7 @@ function renderVicScore(){
   };
 
 
-  const tabs=[["card","Report card","Strategic Plan progress"],["y26","2026 plan","Jan–Dec 2026 · budget by department"],["y25","2025 results","Jan–Dec 2025 · plan vs actual"],["y24","2024 results","Jan–Dec 2024 · plan vs actual"],["yoy","Year over year","2023–2025 calendar years"],["check","Data validation","Sources checked"]];
+  const tabs=[["y26","2026 plan","Jan–Dec 2026 · budget by department"],["y25","2025 results","Jan–Dec 2025 · plan vs actual"],["y24","2024 results","Jan–Dec 2024 · plan vs actual"],["card","Report card","Strategic Plan progress"],["yoy","Year over year","2023–2025 calendar years"],["check","Data validation","Sources checked"]], DEF="y25";
   const met=VSC_CARD.filter(c=>c.g==="D").length;
   const vpill=(cls,txt)=>`<span class="dpill ${cls}">${txt}</span>`;
   const pf=x=>{const t=x.toFixed(1);return t.endsWith(".0")?t.slice(0,-2):t;};
@@ -1851,13 +1880,10 @@ function renderVicScore(){
      <p class="pagelede">Plans, budgets and results from the City's audited statements, with progress on the 2023–2026 Strategic Plan.</p></div>
      </header>
     ${cityHow("City of Victoria"," in its Annual Report the following year",["<b>Timing.</b> Until the Annual Report is out, figures for the current year are budgets, not results. This page uses documents available on Nov 1, 2026: audited results for 2024 and 2025 and the adopted 2026 budget.","<b>Status labels.</b> Each label compares the 2023–2026 Strategic Plan with what the City reports in its Annual Reports and Financial Plans. The Strategic Plan sets few numeric targets, so labels reflect reported progress. \"Not reported\" means the documents used here don't cover that area."])}
-    <div class="dsh-kh">2026 · current year budget<span>Actual results for each year are in its own section below.</span></div>
-    ${kp26}
-    <div class="dsh">
-    <nav class="dsh-rail" role="tablist" aria-orientation="vertical" aria-label="Scorecard sections"><div class="dsh-rl">Sections</div>${tabs.map((t,i)=>`<button role="tab" id="vst-${t[0]}" aria-controls="vsp-${t[0]}" aria-selected="${i?"false":"true"}" tabindex="${i?-1:0}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
-    <div class="dsh-main">${tabs.map((t,i)=>`<div role="tabpanel" id="vsp-${t[0]}" aria-labelledby="vst-${t[0]}" class="vspane" ${i?"hidden":""}><h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>${panes[t[0]]}</div>`).join("")}</div></div>`;
-  const bs=[...el.querySelectorAll(".dsh-rail button")];
-  const pick=b=>{ bs.forEach(x=>{const on=x===b; x.setAttribute("aria-selected",on); x.tabIndex=on?0:-1; document.getElementById("vsp-"+x.dataset.k).hidden=!on;}); };
+    <div class="fyr cyr" role="tablist" aria-label="Year or section shown"><span class="fyrl">Show</span>${tabs.map(t=>`<button role="tab" id="vst-${t[0]}" aria-controls="vsp-${t[0]}" aria-selected="${t[0]===DEF?"true":"false"}" aria-pressed="${t[0]===DEF?"true":"false"}" tabindex="${t[0]===DEF?0:-1}" data-k="${t[0]}"><span class="fyy">${t[1]}</span><small>${t[2]}</small></button>`).join("")}</div>
+    <div class="cymain">${tabs.map(t=>`<div role="tabpanel" id="vsp-${t[0]}" aria-labelledby="vst-${t[0]}" class="vspane" ${t[0]===DEF?"":"hidden"}>${t[0]==="y26"?`<div class="dsh-kh">2026 · this year (January 1 – December 31, 2026)<span>Budget only: results for 2026 come out in the 2026 Annual Report in 2027.</span></div>${kp26}`:`<h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>`}${panes[t[0]]}</div>`).join("")}</div>`;
+  const bs=[...el.querySelectorAll(".cyr button")];
+  const pick=b=>{ bs.forEach(x=>{const on=x===b; x.setAttribute("aria-selected",on); x.setAttribute("aria-pressed",on); x.tabIndex=on?0:-1; document.getElementById("vsp-"+x.dataset.k).hidden=!on;}); };
   el._pick=k=>pick(bs.find(b=>b.dataset.k===k)); cWire(el);
     bs.forEach((b,i)=>{ b.onclick=()=>pick(b); b.onkeydown=e=>{ const d=(e.key==="ArrowDown"||e.key==="ArrowRight")?1:(e.key==="ArrowUp"||e.key==="ArrowLeft")?-1:0; if(d){ const n=bs[(i+d+bs.length)%bs.length]; pick(n); n.focus(); e.preventDefault(); } }; });
 }
@@ -2019,18 +2045,15 @@ function renderMisScore(){
    check:`<div class="sctwrap"><table class="sct"><thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">What the City documents show</th></tr></thead><tbody>
       ${MSC_CHECK.map(r=>`<tr><th scope="row">${r[0]}</th><td style="text-align:left"><span class="vd v-${r[1].toLowerCase().replace(/[^a-z]/g,"")}">${r[1]}</span></td><td style="text-align:left">${r[2]}</td></tr>`).join("")}</tbody></table></div>${src(["c25","c24","hl25","b26","tgt"])}`
   };
-  const tabs=[["card","Report card","Goals and progress"],["y26","2026 plan","Jan–Dec 2026 · budget and forecast"],["y25","2025 results","Jan–Dec 2025 · plan vs actual"],["y24","2024 results","Jan–Dec 2024 · plan vs actual"],["yoy","Year over year","2023–2025 calendar years"],["check","Data validation","Sources checked"]];
+  const tabs=[["y26","2026 plan","Jan–Dec 2026 · budget and forecast"],["y25","2025 results","Jan–Dec 2025 · plan vs actual"],["y24","2024 results","Jan–Dec 2024 · plan vs actual"],["card","Report card","Goals and progress"],["yoy","Year over year","2023–2025 calendar years"],["check","Data validation","Sources checked"]], DEF="y25";
   el.innerHTML=`<header class="dsh-head"><div><div class="kicker">City of Mississauga · Department dashboard</div><h2 class="nh">Council Scorecard 2024–2026</h2>
      <p class="pagelede">Plans, budgets and results from the City's audited statements and financial reports.</p></div>
      </header>
     ${cityHow("City of Mississauga"," the following spring",["<b>Timing.</b> Until the audited results are out, figures for the current year are budgets, not results. This page uses documents available on Nov 1, 2026: audited results for 2024 and 2025 and the adopted 2026 budget.","<b>Status labels.</b> The City aligns its plans to five pillars (move, belong, connect, prosper, green) and reports results by corporate priority. Few goals carry numeric targets, so labels reflect reported progress. \"Not reported\" means the documents used here don't measure progress against the goal."])}
-    <div class="dsh-kh">2026 · current year budget<span>Actual results for each year are in its own section below.</span></div>
-    ${kp26}
-    <div class="dsh">
-    <nav class="dsh-rail" role="tablist" aria-orientation="vertical" aria-label="Scorecard sections"><div class="dsh-rl">Sections</div>${tabs.map((t,i)=>`<button role="tab" id="mst-${t[0]}" aria-controls="msp-${t[0]}" aria-selected="${i?"false":"true"}" tabindex="${i?-1:0}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
-    <div class="dsh-main">${tabs.map((t,i)=>`<div role="tabpanel" id="msp-${t[0]}" aria-labelledby="mst-${t[0]}" class="vspane" ${i?"hidden":""}><h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>${panes[t[0]]}</div>`).join("")}</div></div>`;
-  const bs=[...el.querySelectorAll(".dsh-rail button")];
-  const pick=b=>bs.forEach(x=>{const on=x===b; x.setAttribute("aria-selected",on); x.tabIndex=on?0:-1; document.getElementById("msp-"+x.dataset.k).hidden=!on;});
+    <div class="fyr cyr" role="tablist" aria-label="Year or section shown"><span class="fyrl">Show</span>${tabs.map(t=>`<button role="tab" id="mst-${t[0]}" aria-controls="msp-${t[0]}" aria-selected="${t[0]===DEF?"true":"false"}" aria-pressed="${t[0]===DEF?"true":"false"}" tabindex="${t[0]===DEF?0:-1}" data-k="${t[0]}"><span class="fyy">${t[1]}</span><small>${t[2]}</small></button>`).join("")}</div>
+    <div class="cymain">${tabs.map(t=>`<div role="tabpanel" id="msp-${t[0]}" aria-labelledby="mst-${t[0]}" class="vspane" ${t[0]===DEF?"":"hidden"}>${t[0]==="y26"?`<div class="dsh-kh">2026 · this year (January 1 – December 31, 2026)<span>Budget only: results for 2026 come out in the 2026 Annual Report in 2027.</span></div>${kp26}`:`<h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>`}${panes[t[0]]}</div>`).join("")}</div>`;
+  const bs=[...el.querySelectorAll(".cyr button")];
+  const pick=b=>bs.forEach(x=>{const on=x===b; x.setAttribute("aria-selected",on); x.setAttribute("aria-pressed",on); x.tabIndex=on?0:-1; document.getElementById("msp-"+x.dataset.k).hidden=!on;});
   el._pick=k=>pick(bs.find(b=>b.dataset.k===k)); cWire(el);
   bs.forEach((b,i)=>{ b.onclick=()=>pick(b); b.onkeydown=e=>{ const d=(e.key==="ArrowDown"||e.key==="ArrowRight")?1:(e.key==="ArrowUp"||e.key==="ArrowLeft")?-1:0; if(d){ const n=bs[(i+d+bs.length)%bs.length]; pick(n); n.focus(); e.preventDefault(); } }; });
 }
@@ -2835,7 +2858,7 @@ const BC_HOW=`<details class="flowdd fedhow"><summary><span><h2>How to read this
    <li><b>C · Changes and transfers.</b> Money moved between ministries when government reorganized, and transfers between a ministry's own accounts.</li>
    <li><b>E · Total approved.</b> A + B + C. <b>Spent</b> is the actual expense in the Public Accounts. "Over budget" compares spending with the start-of-year budget (A), even when extra funding was approved.</li>
    <li><b>Goals.</b> Each ministry's performance measures for the year, with the target and the result from its Annual Service Plan Report. The "met / not met" status is ParliVue's comparison of the result with the target; the reports themselves show the numbers.</li>
-   <li><b>Amounts.</b> All amounts are in millions of dollars ($M). Spending is the ministry's own (Consolidated Revenue Fund) expense, net of recoveries; it does not include health authorities, school districts or Crown corporations' own spending.</li>
+   <li><b>Amounts.</b> All amounts are in millions of dollars ($M). Spending is the ministry's own (Consolidated Revenue Fund) expense, net of recoveries; it does not include health authorities, school districts or Crown corporations' own spending. "Other Appropriations" (central contingencies and capital funding held for all ministries) is left out, so ministry totals do not equal the Province's total expense ($94.7 billion in FY 2025–26). The Legislative Assembly, Officers of the Legislature and debt interest do not publish service plans; Infrastructure and Mining and Critical Minerals had no performance measures for FY 2025–26 because they were newly created.</li>
   </ol>
   <div class="fhowkey"><b>Colours</b><div class="dkey"><span><i class="ok"></i>Good: on or under budget, goal met</span><span><i class="watch"></i>Caution</span><span><i class="off"></i>Over budget, goal not met</span><span class="muted">Gauge: spent as % of budget</span></div></div>
 </details>`;
@@ -2871,30 +2894,45 @@ function renderBcScorePage(){
 }
 function bcOverview(){
   const el=document.getElementById("bcscore"), M=BCS;
-  const S=k=>M.reduce((t,m)=>t+(m[k]?m[k].T[0]:0),0), A=k=>M.reduce((t,m)=>t+(m[k]?m[k].T[3]:0),0);
-  const b26=S("pa26"), a26=A("pa26"), t26=M.reduce((t,m)=>t+m.pa26.T[2],0), e27=M.reduce((t,m)=>t+m.est27.reduce((s,r)=>s+r[2],0),0), e26r=M.reduce((t,m)=>t+m.est27.reduce((s,r)=>s+r[1],0),0);
-  const over=M.filter(m=>m.pa26.T[3]>m.pa26.T[0]).length, overT=M.filter(m=>m.pa26.T[3]>m.pa26.T[2]).length;
-  const G=M.reduce((c,m)=>{const g=bcGoalCount(m);c.met+=g.met;c.not+=g.not;c.o+=g.other;return c;},{met:0,not:0,o:0}), gp=G.met/(G.met+G.not)*100;
-  const sp=fSpend(b26,a26), F=BCS_META.fte["26"];
-  const kp=`<div class="dsh-kpis k5" aria-label="BC summary">${[
-    ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+Math.abs((e27-e26r)/e26r*100).toFixed(1)+"% vs FY 2025–26"),"2026/27 Estimates, Budget 2026 (Feb 2026)",""],
-    ["Spent · FY 2025–26",fB(a26),sp.pill,"Budget was "+fB(b26)+" · total approved "+fB(t26),fGauge(a26/b26*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
-    ["Over budget · FY 2025–26",over+" of "+M.length,fPill(over>M.length/2?"off":"watch",Math.round(over/M.length*100)+"%"),"Spent more than the start-of-year budget · "+(overT?overT+" spent more than the total approved":"all stayed within the total approved"),""],
-    ["Staff · FY 2025–26",fN(F[0]),fPill(F[0]>F[1]?"watch":"ok",(F[0]>F[1]?"Above plan +":"Within plan −")+fN(Math.abs(F[0]-F[1]))),"Planned "+fN(F[1])+" full-time staff paid by the General Fund",fGauge(F[0]/F[1]*100,F[0]>F[1]?"watch":"ok","Staff vs plan")],
-    ["Goals met · FY 2025–26",G.met+" of "+(G.met+G.not),fPill(bcGcls(gp),G.not+" not met"),G.o+" more not yet measurable or unclear",fGauge(gp,bcGcls(gp),"Goals met")]
-  ].map(fCard).join("")}</div>`;
-  const rows=M.map(m=>{const p=m.pa26,s=fSpend(p.T[0],p.T[3]),g=bcGoalCount(m),e=m.est27.reduce((t,r)=>t+r[2],0);
-    return `<tr><th scope="row"><button class="linkbtn bdgo" data-id="${m.id}">${m.name}</button></th><td>${fB(p.T[0])}</td><td>${fB(p.T[2])}</td><td>${fB(p.T[3])}</td>
-      <td class="vcell ${s.cls}">${vsSgn(p.T[3]-p.T[0],fB)} <small>${vsP(s.pc)}</small></td>
-      <td class="vcell ${g.n?(bcGcls(g.pct)==="ok"?"dn":bcGcls(g.pct)==="off"?"up":"cau"):""}">${g.n?fPf(g.pct)+"% <small>"+g.met+" of "+g.n+"</small>":'<span class="muted">—</span>'}</td><td>${fB(e)}</td></tr>`;}).join("");
-  el.innerHTML=bcHead()+`<div class="dsh-kh">FY 2026–27 · current fiscal year (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> FY 2025–26 is the latest year with results: the Public Accounts and Annual Service Plan Reports were released in July 2026.</span></div>${kp}
-   <div class="bcplans"><div class="fstack">${bcYearPanel()}</div><div class="fstack">${fRoll("$","bs","Budget 2026 fiscal plan","Revenue, expense, deficit, debt and staff, FY 2025–26 to FY 2028–29","","",`<div class="sctwrap"><table class="sct fitems"><caption>Province of B.C. fiscal plan ($M)</caption><thead><tr><th scope="col">Item</th>${BCS_META.fiscal.cols.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${BCS_META.fiscal.rows.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td>${/FTE/.test(r[0])?fN(v):fB(v*1e6)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">These are whole-government figures, including health authorities, school districts, universities and Crown corporations. Staff are full-time equivalents in ministries and special offices; the FY 2025–26 figure is the forecast adjusted for job action. Budget 2026 was tabled Feb 17, 2026.</p><div class="src">Source: ${fA(BC_SRC.bfp26)}, Table 1.1 and Table A13</div>`)}</div></div>
-   <div class="sctwrap"><table class="sct fedtbl"><caption>27 ministries and offices · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">FY 2025–26</small></th><th scope="col">Total approved<small class="fth">FY 2025–26</small></th><th scope="col">Spent<small class="fth">FY 2025–26</small></th><th scope="col">Spent vs budget<small class="fth">FY 2025–26</small></th><th scope="col">Goals met<small class="fth">FY 2025–26</small></th><th scope="col">Budget<small class="fth">FY 2026–27</small></th></tr></thead><tbody>${rows}
-    <tr class="tot"><th scope="row">Total</th><td>${fB(b26)}</td><td>${fB(t26)}</td><td>${fB(a26)}</td><td class="vcell ${sp.cls}">${vsSgn(a26-b26,fB)} <small>${vsP(sp.pc)}</small></td><td>${fPf(gp)}% <small>${G.met} of ${G.met+G.not}</small></td><td>${fB(e27)}</td></tr></tbody></table></div>
-   <div class="note">These totals cover ministry spending from the Consolidated Revenue Fund. "Other Appropriations" (central contingencies and capital funding held for all ministries) is left out, so they do not equal the Province's total expense of $94.7 billion in FY 2025–26. Goals: Infrastructure and Mining and Critical Minerals had no performance measures for FY 2025–26 because they were newly created. The Legislative Assembly, Officers of the Legislature and debt interest do not publish service plans.</div>
-   <div class="src">Sources: ${fA(BC_SRC.pa26)} · ${fA(BC_SRC.pa25)} · ${fA(BC_SRC.est27)} · <a href="https://www.bcbudget.gov.bc.ca/Annual_Reports/2025_2026/" target="_blank" rel="noopener">2025/26 Annual Service Plan Reports</a></div>
-`;
-  el.querySelectorAll(".bdgo").forEach(b=>b.onclick=()=>{bcMin(+b.dataset.id); window.scrollTo(0,el.offsetTop-10);});
+  const e27=M.reduce((t,m)=>t+m.est27.reduce((s,r)=>s+r[2],0),0), e26r=M.reduce((t,m)=>t+m.est27.reduce((s,r)=>s+r[1],0),0);
+  const FP=BCS_META.fiscal, fteI=FP.rows.findIndex(r=>/FTE/.test(r[0])), fte27=fteI>=0?FP.rows[fteI][1][1]:null;
+  const nm=m=>`<th scope="row"><button class="linkbtn bdgo" data-id="${m.id}">${m.name}</button></th>`;
+  const gCell=g=>`<td class="vcell ${g.n?(bcGcls(g.pct)==="ok"?"dn":bcGcls(g.pct)==="off"?"up":"cau"):""}">${g.n?fPf(g.pct)+"% <small>"+g.met+" of "+g.n+"</small>":'<span class="muted">—</span>'}</td>`;
+  const res=(yy,lab,latest)=>{
+    const pk="pa"+yy, gk=yy==="26"?"goals":"goals25", fk="fte"+yy, F=BCS_META.fte[yy];
+    const b=M.reduce((t,m)=>t+m[pk].T[0],0), a=M.reduce((t,m)=>t+m[pk].T[3],0), t=M.reduce((t2,m)=>t2+m[pk].T[2],0), sp=fSpend(b,a);
+    const over=M.filter(m=>m[pk].T[3]>m[pk].T[0]).length, overT=M.filter(m=>m[pk].T[3]>m[pk].T[2]).length;
+    const G=M.reduce((c,m)=>{const g=bcGoalCount(m,gk);c.met+=g.met;c.not+=g.not;c.o+=g.other;return c;},{met:0,not:0,o:0}), gp=G.met+G.not?G.met/(G.met+G.not)*100:null;
+    const cards=[
+      ["Spent · "+lab,fB(a),sp.pill,"Budget was "+fB(b)+" · total approved "+fB(t),fGauge(a/b*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
+      ["Over budget · "+lab,over+" of "+M.length,fPill(over>M.length/2?"off":"watch",Math.round(over/M.length*100)+"%"),"Spent more than the start-of-year budget · "+(overT?overT+" spent more than the total approved":"all stayed within the total approved"),""],
+      ["Staff · "+lab,fN(F[0]),fPill(F[0]>F[1]?"watch":"ok",(F[0]>F[1]?"Above plan +":"Within plan −")+fN(Math.abs(F[0]-F[1]))),"Planned "+fN(F[1])+" full-time staff paid by the General Fund",fGauge(F[0]/F[1]*100,F[0]>F[1]?"watch":"ok","Staff vs plan")],
+      ["Goals met · "+lab,gp!=null?G.met+" of "+(G.met+G.not):"—",gp!=null?fPill(bcGcls(gp),G.not+" not met"):fPill("neu","Not available"),G.o+" more not yet measurable or unclear",gp!=null?fGauge(gp,bcGcls(gp),"Goals met"):""]];
+    const rows=M.map(m=>{const p=m[pk],s2=fSpend(p.T[0],p.T[3]);return `<tr>${nm(m)}<td>${fB(p.T[0])}</td><td>${fB(p.T[2])}</td><td>${fB(p.T[3])}</td><td class="vcell ${s2.cls}">${vsSgn(p.T[3]-p.T[0],fB)} <small>${vsP(s2.pc)}</small></td><td>${m[fk]!=null?fN(m[fk]):'<span class="muted">—</span>'}</td>${gCell(bcGoalCount(m,gk))}</tr>`;}).join("");
+    const st=M.reduce((t2,m)=>t2+(m[fk]||0),0);
+    return `<div class="dsh-kh">${lab} · ${latest?"latest results":"final results"} (${pvFYrange(lab)})<span>${latest?"The Public Accounts and Annual Service Plan Reports were released in July 2026.":"Public Accounts and Annual Service Plan Reports for FY 2024–25."}</span></div>
+     <div class="dsh-kpis k4" aria-label="${lab} summary">${cards.map(fCard).join("")}</div>
+     ${latest?`<div class="fstack">${bcYearPanel()}</div>`:""}
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${M.length} ministries and offices · ${lab} · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">start of year</small></th><th scope="col">Total approved</th><th scope="col">Spent</th><th scope="col">Spent vs budget</th><th scope="col">Staff<small class="fth">full-time equivalents</small></th><th scope="col">Goals met</th></tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(b)}</td><td>${fB(t)}</td><td>${fB(a)}</td><td class="vcell ${sp.cls}">${vsSgn(a-b,fB)} <small>${vsP(sp.pc)}</small></td><td>${fN(st)} <small>ministries listed</small></td><td>${gp!=null?fPf(gp)+"% <small>"+G.met+" of "+(G.met+G.not)+"</small>":"—"}</td></tr></tbody></table></div>
+     <div class="src">Sources: ${fA(BC_SRC[pk])}${latest?` · <a href="https://www.bcbudget.gov.bc.ca/Annual_Reports/2025_2026/" target="_blank" rel="noopener">2025/26 Annual Service Plan Reports</a>`:""}</div>`;
+  };
+  const plan=()=>{
+    const rows=M.map(m=>{const e=m.est27.reduce((t,r)=>t+r[2],0), r=m.est27.reduce((t,x)=>t+x[1],0), c=r?(e-r)/r*100:null;return `<tr>${nm(m)}<td>${fB(e)}</td><td>${r?fB(r):'<span class="muted">—</span>'}</td><td>${c!=null?vsP(c):'<span class="muted">New</span>'}</td></tr>`;}).join("");
+    return `<div class="dsh-kh">FY 2026–27 · this year (${pvFYrange("2026")})<span>Plans only: results for this year come out in summer 2027.</span></div>
+     <div class="dsh-kpis k2" aria-label="FY 2026–27 summary">${[
+      ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+Math.abs((e27-e26r)/e26r*100).toFixed(1)+"% vs FY 2025–26"),"2026/27 Estimates, Budget 2026 (Feb 2026)",""],
+      ["Staff planned · FY 2026–27",fte27!=null?fN(fte27):"—",fPill("neu","Full-time equivalents"),"Ministry and special office staff, Budget 2026 fiscal plan",""]].map(fCard).join("")}</div>
+     <div class="fstack">${fRoll("$","bs","Budget 2026 fiscal plan","Revenue, expense, deficit, debt and staff, FY 2025–26 to FY 2028–29","","",`<div class="sctwrap"><table class="sct fitems"><caption>Province of B.C. fiscal plan ($M)</caption><thead><tr><th scope="col">Item</th>${BCS_META.fiscal.cols.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${BCS_META.fiscal.rows.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td>${/FTE/.test(r[0])?fN(v):fB(v*1e6)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">These are whole-government figures, including health authorities, school districts, universities and Crown corporations. Staff are full-time equivalents in ministries and special offices; the FY 2025–26 figure is the forecast adjusted for job action. Budget 2026 was tabled Feb 17, 2026.</p><div class="src">Source: ${fA(BC_SRC.bfp26)}, Table 1.1 and Table A13</div>`)}</div>
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${M.length} ministries and offices · FY 2026–27 · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">FY 2026–27</small></th><th scope="col">Budget<small class="fth">FY 2025–26 restated</small></th><th scope="col">Change</th></tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(e27)}</td><td>${fB(e26r)}</td><td>${vsP((e27-e26r)/e26r*100)}</td></tr></tbody></table></div>
+     <div class="src">Source: ${fA(BC_SRC.est27)}</div>`;
+  };
+  const yrs=[["y27","FY 2026–27","this year: plans"],["y26","FY 2025–26","latest results"],["y25","FY 2024–25","final results"]];
+  const view=k=>k==="y27"?plan():k==="y26"?res("26","FY 2025–26",true):res("25","FY 2024–25",false);
+  el.innerHTML=bcHead()+pvYrBtns(yrs,"y26")+`<div class="pvybox">${view("y26")}</div>`;
+  const box=el.querySelector(".pvybox");
+  pvYrWire(el,box,view,()=>box.querySelectorAll(".bdgo").forEach(b=>b.onclick=()=>{bcMin(+b.dataset.id); window.scrollTo(0,el.offsetTop-10);}));
 }
 /* one fiscal year of Public Accounts in the template layout */
 function bcPaBlock(m,k,yr){
@@ -2991,7 +3029,7 @@ const ON_HOW=`<details class="flowdd fedhow"><summary><span><h2>How to read this
    <li><b>C · Reductions and transfers.</b> Money taken away by Treasury Board orders, including money moved out to other ministries or programs.</li>
    <li><b>E · Total approved.</b> A + B + C (the "total appropriations" in the Public Accounts). <b>Spent</b> is the actual expense. "Over budget" compares spending with the start-of-year budget (A). Statutory spending can go above the approved amount without a new vote.</li>
    <li><b>Goals.</b> The key performance indicators each ministry published in its 2025–26 Published Plan and Annual Report: a baseline, the latest result and the target, with their dates. Ontario reports most of them without a met / not met status, so this page shows the numbers and does not score them.</li>
-   <li><b>Amounts.</b> All amounts are in millions of dollars ($M). Spending is the ministry's own operating and capital expense. It does not include hospitals', school boards' or colleges' own spending, which the Province adds in its consolidated statements.</li>
+   <li><b>Amounts.</b> All amounts are in millions of dollars ($M). Spending is the ministry's own operating and capital expense. It does not include hospitals', school boards' or colleges' own spending, which the Province adds in its consolidated statements (FY 2025–26 consolidated expense: $236.3 billion). The FY 2025–26 budget total includes Ontario's Contingency Fund (about $4.9 billion, held by Treasury Board Secretariat); money drawn from it shows up as additional funding (B) in other ministries, so the total "spent vs budget" is lower than the sum of individual overruns. The four legislative offices have no FY 2026–27 figure in Volume 1 of the Estimates. Goals are the key performance indicators in each ministry's 2025–26 Published Plan; ministries left blank did not publish indicators with targets in table form.</li>
   </ol>
   <div class="fhowkey"><b>Colours</b><div class="dkey"><span><i class="ok"></i>On or under budget</span><span><i class="watch"></i>Caution</span><span><i class="off"></i>Over budget</span><span class="muted">Gauge: spent as % of budget</span></div></div>
 </details>`;
@@ -3031,40 +3069,51 @@ function renderOnScorePage(){
 function onOverview(){
   const el=document.getElementById("onscore"), M=ONS, X=ONS_META;
   const sum=f=>M.reduce((t,m)=>t+f(m),0);
-  const b26=sum(m=>m.pa26.T[0]), t26=sum(m=>m.pa26.T[3]), a26=sum(m=>m.pa26.T[4]);
   const e27=sum(m=>m.est27?m.est27.T[0]:0), e26r=sum(m=>m.est27?m.est27.T[1]:0);
-  const over=M.filter(m=>m.pa26.T[4]>m.pa26.T[0]).length, overT=M.filter(m=>m.pa26.T[4]>m.pa26.T[3]+5e4).length;
   const gN=sum(onGn), gL=sum(onGl), gM=M.filter(m=>onGn(m)).length;
-  const sp=fSpend(b26,a26), P=X.pa26, dB=P.budget.bal*1e6, dA=P.actual.bal*1e6;
-  const kp=`<div class="dsh-kpis k5" aria-label="Ontario summary">${[
-    ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+Math.abs((e27-e26r)/e26r*100).toFixed(1)+"% vs FY 2025–26"),"2026–27 Expenditure Estimates, ministries only",""],
-    ["Spent · FY 2025–26",fB(a26),sp.pill,"Budget was "+fB(b26)+" · total approved "+fB(t26),fGauge(a26/b26*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
-    ["Over budget · FY 2025–26",over+" of "+M.length,fPill(over>M.length/2?"off":"watch",Math.round(over/M.length*100)+"%"),"Spent more than the start-of-year budget · "+overT+" spent more than the total approved",""],
-    ["Deficit · FY 2025–26",fB(Math.abs(dA)),fPill(dA>=dB?"ok":"off",dA>=dB?"Smaller than budget by "+fB(dA-dB):"Larger than budget by "+fB(dB-dA)),"Budget plan was a "+fB(Math.abs(dB))+" deficit (whole government)",""],
-    ["Goals · FY 2025–26 plans",gN+" measures",fPill("neu",gL+" with a latest result"),gM+" of "+M.length+" ministries and offices published measures with targets",""]
-  ].map(fCard).join("")}</div>`;
-  const rows=M.map(m=>{const p=m.pa26,s=fSpend(p.T[0],p.T[4]),n=onGn(m);
-    return `<tr><th scope="row"><button class="linkbtn odgo" data-id="${m.id}">${m.name}</button></th><td>${fB(p.T[0])}</td><td>${fB(p.T[3])}</td><td>${fB(p.T[4])}</td>
-      <td class="vcell ${s.cls}">${vsSgn(p.T[4]-p.T[0],fB)} <small>${vsP(s.pc)}</small></td>
-      <td>${n?n+" <small>"+onGl(m)+" with result</small>":'<span class="muted">—</span>'}</td><td>${m.est27?fB(m.est27.T[0]):'<span class="muted">—</span>'}</td></tr>`;}).join("");
-  const fis=X.b26, F=(v)=>fB(v*1e9);
-  el.innerHTML=onHead()+`<div class="dsh-kh">FY 2026–27 · current fiscal year (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> FY 2025–26 is the latest year with results: the Public Accounts were released in fall 2026.</span></div>${kp}
-   <div class="sctwrap"><table class="sct fedtbl"><caption>35 ministries and offices · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">FY 2025–26</small></th><th scope="col">Total approved<small class="fth">FY 2025–26</small></th><th scope="col">Spent<small class="fth">FY 2025–26</small></th><th scope="col">Spent vs budget<small class="fth">FY 2025–26</small></th><th scope="col">Goals<small class="fth">FY 2025–26 plan</small></th><th scope="col">Budget<small class="fth">FY 2026–27</small></th></tr></thead><tbody>${rows}
-    <tr class="tot"><th scope="row">Total</th><td>${fB(b26)}</td><td>${fB(t26)}</td><td>${fB(a26)}</td><td class="vcell ${sp.cls}">${vsSgn(a26-b26,fB)} <small>${vsP(sp.pc)}</small></td><td>${gN}</td><td>${fB(e27)}</td></tr></tbody></table></div>
-   <div class="note">The FY 2025–26 budget total includes Ontario's Contingency Fund (about $4.9 billion, held by Treasury Board Secretariat). Money drawn from it shows up as additional funding (B) in other ministries, so the total "spent vs budget" is lower than the sum of individual overruns. These are ministry totals, not the Province's consolidated expense of $236.3 billion, which adds hospitals, school boards, colleges and agencies. The four legislative offices have no FY 2026–27 figure in Volume 1 of the Estimates. Goals are the key performance indicators in each ministry's 2025–26 Published Plan; ministries left blank did not publish indicators with targets in table form.</div>
-   <div class="src">Sources: ${fA(ONS_SRC.pa26)} · ${fA(ONS_SRC.pa25)} · ${fA(ONS_SRC.est27)} · ${fA(ONS_SRC.ppar)}</div>
-   ${onYearPanel()}
-   <h4 class="fgrp">Government-wide plans</h4><div class="fstack">
-    ${fRoll("$","bs","2026 Budget fiscal plan","Revenue, expense and deficit, FY 2024–25 to FY 2028–29",onSg(fis.bal[2]*1e9)+" FY 2026–27","up",`<div class="sctwrap"><table class="sct fitems"><caption>Province of Ontario fiscal plan ($M)</caption><thead><tr><th scope="col">Item</th>${fis.cols.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${[["Total revenue","rev"],["Program expense","prog"],["Interest on debt","int"],["Total expense","exp"],["Reserve","res"],["Surplus / (deficit)","bal"]].map(r=>`<tr><td>${r[0]}</td>${fis[r[1]].map(v=>`<td>${r[1]==="bal"?onSg(v*1e9):F(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Whole-government figures, including hospitals, school boards, colleges and agencies. The budget shows these in billions with one decimal, so the $M figures here are rounded to the nearest $100M. The 2026 Budget was tabled March 26, 2026.</p><div class="src">Source: ${fA(ONS_SRC.b26)}</div>`)}
-    ${fRoll("$","bs","FY 2025–26 results vs budget","Consolidated statement of operations, whole government",onSg(dA)+" deficit",dA<dB?"up":"dn",`<div class="sctwrap"><table class="sct fitems"><caption>Province of Ontario, FY 2025–26 ($M)</caption><thead><tr><th scope="col">Item</th><th scope="col">Budget</th><th scope="col">Actual</th><th scope="col">Difference</th></tr></thead><tbody>
+  const P=X.pa26, dB=P.budget.bal*1e6, dA=P.actual.bal*1e6, fis=X.b26, F=(v)=>fB(v*1e9);
+  const nm=m=>`<th scope="row"><button class="linkbtn odgo" data-id="${m.id}">${m.name}</button></th>`;
+  const res=(pk,lab,latest)=>{
+    const R=M.filter(m=>m[pk]), b=R.reduce((t,m)=>t+m[pk].T[0],0), t=R.reduce((t2,m)=>t2+m[pk].T[3],0), a=R.reduce((t2,m)=>t2+m[pk].T[4],0), sp=fSpend(b,a);
+    const over=R.filter(m=>m[pk].T[4]>m[pk].T[0]).length, overT=R.filter(m=>m[pk].T[4]>m[pk].T[3]+5e4).length;
+    const cards=[
+      ["Spent · "+lab,fB(a),sp.pill,"Budget was "+fB(b)+" · total approved "+fB(t),fGauge(a/b*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
+      ["Over budget · "+lab,over+" of "+R.length,fPill(over>R.length/2?"off":"watch",Math.round(over/R.length*100)+"%"),"Spent more than the start-of-year budget · "+overT+" spent more than the total approved",""],
+      ["Approved but not spent · "+lab,fB(Math.max(t-a,0)),fPill("neu",fPf(a/t*100)+"% of total approved was spent"),"Total approved "+fB(t),fGauge(a/t*100,"ok","Spent vs total approved")]];
+    if(latest){ cards.push(["Deficit · "+lab,fB(Math.abs(dA)),fPill(dA>=dB?"ok":"off",dA>=dB?"Smaller than budget by "+fB(dA-dB):"Larger than budget by "+fB(dB-dA)),"Budget plan was a "+fB(Math.abs(dB))+" deficit (whole government)",""]);
+      cards.push(["Goals · "+lab+" plans",gN+" measures",fPill("neu",gL+" with a latest result"),gM+" of "+M.length+" ministries and offices published measures with targets",""]); }
+    const rows=R.map(m=>{const p=m[pk],s2=fSpend(p.T[0],p.T[4]),n=onGn(m);return `<tr>${nm(m)}<td>${fB(p.T[0])}</td><td>${fB(p.T[3])}</td><td>${fB(p.T[4])}</td><td class="vcell ${s2.cls}">${vsSgn(p.T[4]-p.T[0],fB)} <small>${vsP(s2.pc)}</small></td>${latest?`<td>${n?n+" <small>"+onGl(m)+" with result</small>":'<span class="muted">—</span>'}</td>`:""}</tr>`;}).join("");
+    return `<div class="dsh-kh">${lab} · ${latest?"latest results":"final results"} (${pvFYrange(lab)})<span>${latest?"The Public Accounts were released in fall 2026.":"Final results from the Public Accounts."}</span></div>
+     <div class="dsh-kpis ${cards.length===5?"k5":"k3"}" aria-label="${lab} summary">${cards.map(fCard).join("")}</div>
+     ${latest?onYearPanel():""}
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${R.length} ministries and offices · ${lab} · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">start of year</small></th><th scope="col">Total approved</th><th scope="col">Spent</th><th scope="col">Spent vs budget</th>${latest?`<th scope="col">Goals<small class="fth">FY 2025–26 plan</small></th>`:""}</tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(b)}</td><td>${fB(t)}</td><td>${fB(a)}</td><td class="vcell ${sp.cls}">${vsSgn(a-b,fB)} <small>${vsP(sp.pc)}</small></td>${latest?`<td>${gN}</td>`:""}</tr></tbody></table></div>
+     ${latest?`<div class="fstack">${fRoll("$","bs","FY 2025–26 results vs budget","Consolidated statement of operations, whole government",onSg(dA)+" deficit",dA<dB?"up":"dn",`<div class="sctwrap"><table class="sct fitems"><caption>Province of Ontario, FY 2025–26 ($M)</caption><thead><tr><th scope="col">Item</th><th scope="col">Budget</th><th scope="col">Actual</th><th scope="col">Difference</th></tr></thead><tbody>
        <tr><td>Total revenue</td>${fCol(P.budget.rev*1e6,"")}${fCol(P.actual.rev*1e6,"")}${fCol((P.actual.rev-P.budget.rev)*1e6,"")}</tr>
        ${Object.entries(P.sect).map(([k,v])=>`<tr><td>Expense: ${k}</td>${fCol(v[0]*1e6,"")}${fCol(v[1]*1e6,"")}${fCol((v[1]-v[0])*1e6,v[1]>v[0]?"up":"")}</tr>`).join("")}
        <tr class="tot"><th scope="row">Total expense</th>${fCol(P.budget.exp*1e6,"")}${fCol(P.actual.exp*1e6,"")}${fCol((P.actual.exp-P.budget.exp)*1e6,P.actual.exp>P.budget.exp?"up":"")}</tr>
        <tr><td>Reserve</td>${fCol(P.budget.res*1e6,"")}<td>—</td><td></td></tr>
        <tr class="tot"><th scope="row">Surplus / (deficit)</th>${fCol(dB,"")}${fCol(dA,"")}${fCol(dA-dB,"")}</tr></tbody></table></div>
-       <p class="note">Health expense was $6.9 billion above budget; revenue was $4.7 billion above budget. Net debt rose from $427.1 billion to $455.0 billion. The FY 2024–25 actuals were restated in this report; the original FY 2024–25 deficit was $1.1 billion against a budgeted $9.8 billion.</p><div class="src">Sources: ${fA(ONS_SRC.cfs26)} · ${fA(ONS_SRC.cfs25)}</div>`)}
-   </div>`;
-  el.querySelectorAll(".odgo").forEach(b=>b.onclick=()=>{onMin(+b.dataset.id); window.scrollTo(0,el.offsetTop-10);});
+       <p class="note">Health expense was $6.9 billion above budget; revenue was $4.7 billion above budget. Net debt rose from $427.1 billion to $455.0 billion. The FY 2024–25 actuals were restated in this report; the original FY 2024–25 deficit was $1.1 billion against a budgeted $9.8 billion.</p><div class="src">Sources: ${fA(ONS_SRC.cfs26)} · ${fA(ONS_SRC.cfs25)}</div>`)}</div>`:""}
+     <div class="src">Sources: ${fA(ONS_SRC[pk])}${latest?" · "+fA(ONS_SRC.ppar):""}</div>`;
+  };
+  const plan=()=>{
+    const R=M.filter(m=>m.est27);
+    const rows=M.map(m=>{const e=m.est27; if(!e) return `<tr>${nm(m)}<td><span class="muted">—</span></td><td><span class="muted">—</span></td><td></td></tr>`; const c=e.T[1]?(e.T[0]-e.T[1])/e.T[1]*100:null; return `<tr>${nm(m)}<td>${fB(e.T[0])}</td><td>${e.T[1]?fB(e.T[1]):'<span class="muted">—</span>'}</td><td>${c!=null?vsP(c):'<span class="muted">New</span>'}</td></tr>`;}).join("");
+    return `<div class="dsh-kh">FY 2026–27 · this year (${pvFYrange("2026")})<span>Plans only: results for this year come out in fall 2027.</span></div>
+     <div class="dsh-kpis k2" aria-label="FY 2026–27 summary">${[
+      ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+Math.abs((e27-e26r)/e26r*100).toFixed(1)+"% vs FY 2025–26"),"2026–27 Expenditure Estimates, ministries only",""],
+      ["Deficit planned · FY 2026–27",onSg(fis.bal[2]*1e9),fPill("neu","2026 Budget"),"Whole government, 2026 Ontario Budget fiscal plan",""]].map(fCard).join("")}</div>
+     <div class="fstack">${fRoll("$","bs","2026 Budget fiscal plan","Revenue, expense and deficit, FY 2024–25 to FY 2028–29",onSg(fis.bal[2]*1e9)+" FY 2026–27","up",`<div class="sctwrap"><table class="sct fitems"><caption>Province of Ontario fiscal plan ($M)</caption><thead><tr><th scope="col">Item</th>${fis.cols.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${[["Total revenue","rev"],["Program expense","prog"],["Interest on debt","int"],["Total expense","exp"],["Reserve","res"],["Surplus / (deficit)","bal"]].map(r=>`<tr><td>${r[0]}</td>${fis[r[1]].map(v=>`<td>${r[1]==="bal"?onSg(v*1e9):F(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Whole-government figures, including hospitals, school boards, colleges and agencies. The budget shows these in billions with one decimal, so the $M figures here are rounded to the nearest $100M. The 2026 Budget was tabled March 26, 2026.</p><div class="src">Source: ${fA(ONS_SRC.b26)}</div>`)}</div>
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${M.length} ministries and offices · FY 2026–27 · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">FY 2026–27</small></th><th scope="col">Budget<small class="fth">FY 2025–26 restated</small></th><th scope="col">Change</th></tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(e27)}</td><td>${fB(e26r)}</td><td>${vsP((e27-e26r)/e26r*100)}</td></tr></tbody></table></div>
+     <div class="src">Source: ${fA(ONS_SRC.est27)}</div>`;
+  };
+  const yrs=[["y27","FY 2026–27","this year: plans"],["y26","FY 2025–26","latest results"],["y25","FY 2024–25","final results"]];
+  const view=k=>k==="y27"?plan():k==="y26"?res("pa26","FY 2025–26",true):res("pa25","FY 2024–25",false);
+  el.innerHTML=onHead()+pvYrBtns(yrs,"y26")+`<div class="pvybox">${view("y26")}</div>`;
+  const box=el.querySelector(".pvybox");
+  pvYrWire(el,box,view,()=>box.querySelectorAll(".odgo").forEach(b=>b.onclick=()=>{onMin(+b.dataset.id); window.scrollTo(0,el.offsetTop-10);}));
 }
 /* one fiscal year of Public Accounts in the template layout */
 function onPaBlock(p,yr,srcK,title){
@@ -3475,7 +3524,7 @@ function fedOverview(){
   const SRC=`<div class="src">Sources: ${fA(PA25_SRC)} · ${typeof DRR25_SRC!=="undefined"?fA(DRR25_SRC)+" · ":""}${fA(FSC_SRC.rbpo)} · ${fA(FSC_SRC.pipo)}</div>`;
   const view=k=>KP[k]+(k==="y25"?fedYearPanel(D):"")+tbl(k)+SRC;
   el.innerHTML=fedHead()+`
-    <div class="fyr" role="group" aria-label="Fiscal year shown"><span class="fyrl">Show</span>${yrs.map((y,i)=>`<button type="button" data-y="${y[0]}" aria-pressed="${y[0]==="y25"?"true":"false"}">${y[1]} <small>· ${y[2]}</small></button>`).join("")}</div>
+    <div class="fyr" role="group" aria-label="Fiscal year shown"><span class="fyrl">Show</span>${yrs.map((y,i)=>`<button type="button" data-y="${y[0]}" aria-pressed="${y[0]==="y25"?"true":"false"}"><span class="fyy">${y[1]}</span><small>${y[2]}</small></button>`).join("")}</div>
     <div id="fedtblbox">${view("y25")}</div>
     ${fedCycle()}`;
   const box=el.querySelector("#fedtblbox");
@@ -5094,7 +5143,7 @@ function pscHead(G,sub,intro){
     <li><b>A · Budget.</b> ${h.A}</li><li><b>B · Additional funding.</b> ${h.B}</li><li><b>C · Changes and transfers.</b> ${h.C}</li>
     <li><b>E · Total approved.</b> ${h.E} <b>Spent:</b> ${h.S} “Over budget” compares spending with the start-of-year budget (A).</li>
     <li><b>Goals.</b> ${G.goals?G.goals.how:`${G.prov}'s ${G.unit} publish plans and annual reports with performance measures. They are being added to this page.`}</li>
-    <li><b>Amounts.</b> All amounts are in millions of dollars ($M). ${h.basis}</li>
+    <li><b>Amounts.</b> All amounts are in millions of dollars ($M). ${h.basis} ${(G.y26||G.y25).totNote||""} FY 2026–27 totals use the Estimates' own basis; a “—” means the ${G.unit1} was renamed or reorganized and has no direct match.</li>
    </ol>
    <div class="fhowkey"><b>Colours</b><div class="dkey"><span><i class="ok"></i>On or under budget</span><span><i class="watch"></i>Caution</span><span><i class="off"></i>Over budget</span><span class="muted">Gauge: spent as % of budget</span></div></div></details>`;
 }
@@ -5118,31 +5167,53 @@ function pscGov(G){
   const dA=D.bal[1]*m, dB=D.bal[0]*m;
   return fRoll("$","bs",g.title,g.sub,(dA<0?"Deficit ":"Surplus ")+fB(Math.abs(dA)),dA<dB?"up":"dn",body+`<p class="note">${g.note}</p><div class="src">Source: ${fA(g.src)}</div>`);
 }
+/* Year picker shared by every scorecard: FY buttons (newest first) switch the cards, panels and table below them */
+function pvYrBtns(yrs,def){ return `<div class="fyr" role="group" aria-label="Fiscal year shown"><span class="fyrl">Show</span>${yrs.map(y=>`<button type="button" data-y="${y[0]}" aria-pressed="${y[0]===def?"true":"false"}"><span class="fyy">${y[1]}</span><small>${y[2]}</small></button>`).join("")}</div>`; }
+function pvYrWire(el,box,view,wire){ el.querySelectorAll(".fyr button").forEach(b=>b.onclick=()=>{ el.querySelectorAll(".fyr button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); box.innerHTML=view(b.dataset.y); wire&&wire(); }); wire&&wire(); }
+const pvFYrange=lab=>{const m=String(lab).match(/(20\d\d)/); if(!m) return ""; const y=+m[1]; return `April 1, ${y} – March 31, ${y+1}`;};
 function pscOverview(id){
-  const G=pscGet(id), el=document.getElementById(id), L=G.y26||G.y25, R=L.rows, Y=L.lab;
-  const f27=k=>G.y27.rows.find(r=>r.k===k);
-  const sum=f=>R.reduce((t,m)=>t+f(m),0);
-  const b=sum(m=>m.T[0]), t=sum(m=>m.T[3]), a=sum(m=>m.T[4]);
+  const G=pscGet(id), el=document.getElementById(id), L=G.y26||G.y25, Y=L.lab;
+  const unitS=G.unitS||(G.unit1==="ministry"?"Ministry":"Department");
+  const idx=k=>L.rows.findIndex(r=>r.k===k);
+  const nm=(k,n)=>{const i=idx(k);return `<th scope="row">${i>=0?`<button class="linkbtn odgo" data-i="${i}">${fEsc(n)}</button>`:fEsc(n)}</th>`;};
+  const D=G.gov.G, mul=G.gov.mul, dA=D.bal[1]*mul, dB=D.bal[0]*mul;
   const e27=G.y27.rows.reduce((s,r)=>s+r.T[0],0), e26=G.y27.rows.reduce((s,r)=>s+r.T[1],0);
-  const over=R.filter(m=>m.T[4]>m.T[0]+500).length, overT=R.filter(m=>m.T[4]>m.T[3]+500).length;
-  const sp=fSpend(b,a), D=G.gov.G, mul=G.gov.mul, dA=D.bal[1]*mul, dB=D.bal[0]*mul;
-  const kp=`<div class="dsh-kpis k4" aria-label="${G.prov} summary">${[
-    ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26?"+":"−")+Math.abs((e27-e26)/e26*100).toFixed(1)+"% vs FY 2025–26"),"2026–27 Estimates, "+G.unit+" total",""],
-    ["Spent · "+Y,fB(a),sp.pill,"Budget was "+fB(b)+" · total approved "+fB(t),fGauge(a/b*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
-    ["Over budget · "+Y,over+" of "+R.length,fPill(over>R.length/2?"off":"watch",Math.round(over/R.length*100)+"%"),"Spent more than the start-of-year budget · "+overT+" spent more than the total approved",""],
-    [(dA<0?"Deficit":"Surplus")+" · "+(G.gov.yl||"FY 2025–26"),fB(Math.abs(dA)),fPill(dA>=dB?"ok":"off",dA>=dB?"Better than budget by "+fB(dA-dB):"Worse than budget by "+fB(dB-dA)),"Budget plan: "+(dB<0?"a "+fB(Math.abs(dB))+" deficit":"a "+fB(dB)+" surplus")+" (whole government)",""]
-  ].map(fCard).join("")}</div>`;
-  const rows=R.map((m,i)=>{const s=fSpend(m.T[0],m.T[4]),e=f27(m.k);
-    return `<tr><th scope="row"><button class="linkbtn odgo" data-i="${i}">${fEsc(m.n)}</button></th><td>${fB(m.T[0])}</td><td>${fB(m.T[3])}</td><td>${fB(m.T[4])}</td>
-     <td class="vcell ${s.cls}">${m.T[0]?vsSgn(m.T[4]-m.T[0],fB)+" <small>"+vsP(s.pc)+"</small>":'<span class="muted">No budget</span>'}</td><td>${e?fB(e.T[0]):'<span class="muted">—</span>'}</td></tr>`;}).join("");
-  el.innerHTML=pscHead(G)+`<div class="dsh-kh">FY 2026–27 · current fiscal year (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> ${G.latestNote||Y+" is the latest year with "+G.unit1+" results: they were released in fall 2026."}</span></div>${kp}
-   <div class="sctwrap"><table class="sct fedtbl"><caption>${R.length} ${G.unit} · select one for its dashboard</caption><thead><tr><th scope="col">${G.unitS||(G.unit1==="ministry"?"Ministry":"Department")}</th><th scope="col">Budget<small class="fth">${Y}</small></th><th scope="col">Total approved<small class="fth">${Y}</small></th><th scope="col">Spent<small class="fth">${Y}</small></th><th scope="col">Spent vs budget<small class="fth">${Y}</small></th><th scope="col">Budget<small class="fth">FY 2026–27</small></th></tr></thead><tbody>${rows}
-    <tr class="tot"><th scope="row">Total</th><td>${fB(b)}</td><td>${fB(t)}</td><td>${fB(a)}</td><td class="vcell ${sp.cls}">${vsSgn(a-b,fB)} <small>${vsP(sp.pc)}</small></td><td>${fB(e27)}</td></tr></tbody></table></div>
-   <div class="note">${L.totNote?L.totNote+" ":""}${G.how.basis} FY 2026–27 totals use the Estimates' own basis; see each ${G.unit1}'s FY 2026–27 section. A “—” in the FY 2026–27 column means the ${G.unit1} was renamed or reorganized and has no direct match.</div>
-   <div class="src">Sources: ${G.srcs.map(fA).join(" · ")}</div>
-   ${G.year?`<h4 class="fgrp">What happened in the year</h4><div class="fstack">${fRoll("i","bs",G.year.title,"Highlights: key events and results against plan",G.year.pill||"",G.year.cls||"",pvYear(G.year.secs,G.year.src.map(fA).join(" · ")))}</div>`:""}
-   <h4 class="fgrp">Government-wide results</h4><div class="fstack">${pscGov(G)}</div>`;
-  el.querySelectorAll(".odgo").forEach(btn=>btn.onclick=()=>{pscMin(id,+btn.dataset.i); window.scrollTo(0,el.offsetTop-10);});
+  const res=(Yr,latest)=>{
+    const R=Yr.rows, sum=f=>R.reduce((t,m)=>t+f(m),0), b=sum(m=>m.T[0]), t=sum(m=>m.T[3]), a=sum(m=>m.T[4]), sp=fSpend(b,a);
+    const over=R.filter(m=>m.T[4]>m.T[0]+500).length, overT=R.filter(m=>m.T[4]>m.T[3]+500).length;
+    const cards=[
+      ["Spent · "+Yr.lab,fB(a),sp.pill,"Budget was "+fB(b)+" · total approved "+fB(t),fGauge(a/b*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
+      ["Over budget · "+Yr.lab,over+" of "+R.length,fPill(over>R.length/2?"off":"watch",Math.round(over/R.length*100)+"%"),"Spent more than the start-of-year budget · "+overT+" spent more than the total approved",""],
+      ["Approved but not spent · "+Yr.lab,fB(Math.max(t-a,0)),fPill("neu",fPf(a/t*100)+"% of total approved was spent"),"Total approved "+fB(t),fGauge(a/t*100,"ok","Spent vs total approved")]];
+    if(latest) cards.push([(dA<0?"Deficit":"Surplus")+" · "+(G.gov.yl||"FY 2025–26"),fB(Math.abs(dA)),fPill(dA>=dB?"ok":"off",dA>=dB?"Better than budget by "+fB(dA-dB):"Worse than budget by "+fB(dB-dA)),"Budget plan: "+(dB<0?"a "+fB(Math.abs(dB))+" deficit":"a "+fB(dB)+" surplus")+" (whole government)",""]);
+    const rows=R.map(m=>{const s=fSpend(m.T[0],m.T[4]);return `<tr>${nm(m.k,m.n)}<td>${fB(m.T[0])}</td><td>${fB(m.T[3])}</td><td>${fB(m.T[4])}</td><td class="vcell ${s.cls}">${m.T[0]?vsSgn(m.T[4]-m.T[0],fB)+" <small>"+vsP(s.pc)+"</small>":'<span class="muted">No budget</span>'}</td></tr>`;}).join("");
+    return `<div class="dsh-kh">${Yr.lab} · ${latest?"latest results":"final results"} (${pvFYrange(Yr.lab)})<span>${latest?(G.latestNote||"Results released in fall 2026."):"Final results from the Public Accounts."}</span></div>
+     <div class="dsh-kpis ${cards.length===4?"k4":"k3"}" aria-label="${Yr.lab} summary">${cards.map(fCard).join("")}</div>
+     ${latest&&G.year?`<div class="fstack">${fRoll("i","bs",G.year.title,"Highlights: key events and results against plan",G.year.pill||"",G.year.cls||"",pvYear(G.year.secs,G.year.src.map(fA).join(" · ")))}</div>`:""}
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${R.length} ${G.unit} · ${Yr.lab} · select one for its dashboard</caption><thead><tr><th scope="col">${unitS}</th><th scope="col">Budget<small class="fth">start of year</small></th><th scope="col">Total approved</th><th scope="col">Spent</th><th scope="col">Spent vs budget</th></tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(b)}</td><td>${fB(t)}</td><td>${fB(a)}</td><td class="vcell ${sp.cls}">${vsSgn(a-b,fB)} <small>${vsP(sp.pc)}</small></td></tr></tbody></table></div>
+     ${latest?`<div class="fstack pvgov">${pscGov(G)}</div>`:""}
+     <div class="src">Source: ${fA(Yr.src)}</div>`;
+  };
+  const plan=()=>{
+    const R=G.y27.rows, ch=e26?(e27-e26)/e26*100:0;
+    const rows=R.map(r=>{const c=r.T[1]?(r.T[0]-r.T[1])/r.T[1]*100:null;return `<tr>${nm(r.k,r.n)}<td>${fB(r.T[0])}</td><td>${r.T[1]?fB(r.T[1]):'<span class="muted">—</span>'}</td><td>${c!=null?vsP(c):'<span class="muted">New</span>'}</td></tr>`;}).join("");
+    return `<div class="dsh-kh">FY 2026–27 · this year (${pvFYrange("2026")})<span>Plans only: results for this year come out in fall 2027.</span></div>
+     <div class="dsh-kpis k2" aria-label="FY 2026–27 summary">${[
+      ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26?"+":"−")+Math.abs(ch).toFixed(1)+"% vs "+(G.y27.prevLab||"FY 2025–26")),"2026–27 Estimates, "+G.unit+" total",""],
+      ["Change · FY 2026–27",(e27>=e26?"+":"−")+fB(Math.abs(e27-e26)),fPill("neu","vs "+(G.y27.prevLab||"FY 2025–26")),"Difference between the two budgets in the 2026–27 Estimates",""]].map(fCard).join("")}</div>
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${R.length} ${G.unit} · FY 2026–27 · select one for its dashboard</caption><thead><tr><th scope="col">${unitS}</th><th scope="col">Budget<small class="fth">FY 2026–27</small></th><th scope="col">Compared with<small class="fth">${fEsc(G.y27.prevLab||"FY 2025–26")}</small></th><th scope="col">Change</th></tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(e27)}</td><td>${fB(e26)}</td><td>${vsP(ch)}</td></tr></tbody></table></div>
+     <div class="src">Source: ${fA(G.y27.src)}</div>`;
+  };
+  const yrs=[["y27","FY 2026–27","this year: plans"]];
+  if(G.y26) yrs.push(["y26","FY 2025–26","latest results"]);
+  yrs.push(["y25","FY 2024–25",G.y26?"final results":"latest results"]);
+  const def=G.y26?"y26":"y25";
+  const view=k=>k==="y27"?plan():k==="y26"?res(G.y26,true):res(G.y25,!G.y26);
+  el.innerHTML=pscHead(G)+pvYrBtns(yrs,def)+`<div class="pvybox">${view(def)}</div>`;
+  const box=el.querySelector(".pvybox");
+  pvYrWire(el,box,view,()=>box.querySelectorAll(".odgo").forEach(btn=>btn.onclick=()=>{pscMin(id,+btn.dataset.i); window.scrollTo(0,el.offsetTop-10);}));
 }
 function pscBlock(G,m,Yr){
   const H=Yr.how?{...G.how,...Yr.how}:G.how;
@@ -5273,6 +5344,7 @@ const COMING=[
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-12-02","bcscore","All provincial, territorial and city scorecards now use the federal layout: large year buttons (newest first) switch the summary cards, the \"What happened\" panel and the table to that year. Each province and territory now has FY 2026–27 plans, its latest results and the year before as separate views; B.C. adds staff by ministry next to spending. Notes that sat under the tables moved into How to read this page. Page intros are one shorter paragraph and How to read this page is a single line."],
  ["2026-12-02","fedscore","Federal Departments Scorecard: simpler layout. Pick a fiscal year and the summary cards, the \"What happened\" panel (FY 2025–26) and the table all switch to that year, so FY 2026–27, FY 2025–26 and FY 2024–25 look the same. FY 2024–25 now has its own summary cards. The notes under the table and the amounts line moved into How to read this page. Home page links are now plain text links, and the footer is smaller."],
  ["2026-12-02","qcleg","Québec National Assembly: Jean-François Arsenault (PQ, Granby) is shown in the President's chair, elected December 1, 2026, with the three vice-presidents. The page now notes the parliamentary groups: PQ government, Liberal Official Opposition, Conservative second opposition group; the Assembly lists Québec solidaire's 9 MNAs under Independents (a group needs 12 MNAs or 20% of the vote)."],
  ["2026-12-02","fedscore","All scorecards: dates now run newest first everywhere. Fiscal-year buttons, summary rows, table columns and year-by-year tables start with the latest year (FY 2026–27, then FY 2025–26, then FY 2024–25); city tables start with the latest calendar year. Staff figures now sit right after the financial figures for the same fiscal year."],

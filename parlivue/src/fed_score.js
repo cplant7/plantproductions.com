@@ -344,7 +344,7 @@ function fedOverview(){
   const SRC=`<div class="src">Sources: ${fA(PA25_SRC)} · ${typeof DRR25_SRC!=="undefined"?fA(DRR25_SRC)+" · ":""}${fA(FSC_SRC.rbpo)} · ${fA(FSC_SRC.pipo)}</div>`;
   const view=k=>KP[k]+(k==="y25"?fedYearPanel(D):"")+tbl(k)+SRC;
   el.innerHTML=fedHead()+`
-    <div class="fyr" role="group" aria-label="Fiscal year shown"><span class="fyrl">Show</span>${yrs.map((y,i)=>`<button type="button" data-y="${y[0]}" aria-pressed="${y[0]==="y25"?"true":"false"}">${y[1]} <small>· ${y[2]}</small></button>`).join("")}</div>
+    <div class="fyr" role="group" aria-label="Fiscal year shown"><span class="fyrl">Show</span>${yrs.map((y,i)=>`<button type="button" data-y="${y[0]}" aria-pressed="${y[0]==="y25"?"true":"false"}"><span class="fyy">${y[1]}</span><small>${y[2]}</small></button>`).join("")}</div>
     <div id="fedtblbox">${view("y25")}</div>
     ${fedCycle()}`;
   const box=el.querySelector("#fedtblbox");

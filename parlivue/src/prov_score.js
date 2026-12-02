@@ -519,7 +519,7 @@ function pscHead(G,sub,intro){
     <li><b>A · Budget.</b> ${h.A}</li><li><b>B · Additional funding.</b> ${h.B}</li><li><b>C · Changes and transfers.</b> ${h.C}</li>
     <li><b>E · Total approved.</b> ${h.E} <b>Spent:</b> ${h.S} “Over budget” compares spending with the start-of-year budget (A).</li>
     <li><b>Goals.</b> ${G.goals?G.goals.how:`${G.prov}'s ${G.unit} publish plans and annual reports with performance measures. They are being added to this page.`}</li>
-    <li><b>Amounts.</b> All amounts are in millions of dollars ($M). ${h.basis}</li>
+    <li><b>Amounts.</b> All amounts are in millions of dollars ($M). ${h.basis} ${(G.y26||G.y25).totNote||""} FY 2026–27 totals use the Estimates' own basis; a “—” means the ${G.unit1} was renamed or reorganized and has no direct match.</li>
    </ol>
    <div class="fhowkey"><b>Colours</b><div class="dkey"><span><i class="ok"></i>On or under budget</span><span><i class="watch"></i>Caution</span><span><i class="off"></i>Over budget</span><span class="muted">Gauge: spent as % of budget</span></div></div></details>`;
 }
@@ -543,31 +543,53 @@ function pscGov(G){
   const dA=D.bal[1]*m, dB=D.bal[0]*m;
   return fRoll("$","bs",g.title,g.sub,(dA<0?"Deficit ":"Surplus ")+fB(Math.abs(dA)),dA<dB?"up":"dn",body+`<p class="note">${g.note}</p><div class="src">Source: ${fA(g.src)}</div>`);
 }
+/* Year picker shared by every scorecard: FY buttons (newest first) switch the cards, panels and table below them */
+function pvYrBtns(yrs,def){ return `<div class="fyr" role="group" aria-label="Fiscal year shown"><span class="fyrl">Show</span>${yrs.map(y=>`<button type="button" data-y="${y[0]}" aria-pressed="${y[0]===def?"true":"false"}"><span class="fyy">${y[1]}</span><small>${y[2]}</small></button>`).join("")}</div>`; }
+function pvYrWire(el,box,view,wire){ el.querySelectorAll(".fyr button").forEach(b=>b.onclick=()=>{ el.querySelectorAll(".fyr button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); box.innerHTML=view(b.dataset.y); wire&&wire(); }); wire&&wire(); }
+const pvFYrange=lab=>{const m=String(lab).match(/(20\d\d)/); if(!m) return ""; const y=+m[1]; return `April 1, ${y} – March 31, ${y+1}`;};
 function pscOverview(id){
-  const G=pscGet(id), el=document.getElementById(id), L=G.y26||G.y25, R=L.rows, Y=L.lab;
-  const f27=k=>G.y27.rows.find(r=>r.k===k);
-  const sum=f=>R.reduce((t,m)=>t+f(m),0);
-  const b=sum(m=>m.T[0]), t=sum(m=>m.T[3]), a=sum(m=>m.T[4]);
+  const G=pscGet(id), el=document.getElementById(id), L=G.y26||G.y25, Y=L.lab;
+  const unitS=G.unitS||(G.unit1==="ministry"?"Ministry":"Department");
+  const idx=k=>L.rows.findIndex(r=>r.k===k);
+  const nm=(k,n)=>{const i=idx(k);return `<th scope="row">${i>=0?`<button class="linkbtn odgo" data-i="${i}">${fEsc(n)}</button>`:fEsc(n)}</th>`;};
+  const D=G.gov.G, mul=G.gov.mul, dA=D.bal[1]*mul, dB=D.bal[0]*mul;
   const e27=G.y27.rows.reduce((s,r)=>s+r.T[0],0), e26=G.y27.rows.reduce((s,r)=>s+r.T[1],0);
-  const over=R.filter(m=>m.T[4]>m.T[0]+500).length, overT=R.filter(m=>m.T[4]>m.T[3]+500).length;
-  const sp=fSpend(b,a), D=G.gov.G, mul=G.gov.mul, dA=D.bal[1]*mul, dB=D.bal[0]*mul;
-  const kp=`<div class="dsh-kpis k4" aria-label="${G.prov} summary">${[
-    ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26?"+":"−")+Math.abs((e27-e26)/e26*100).toFixed(1)+"% vs FY 2025–26"),"2026–27 Estimates, "+G.unit+" total",""],
-    ["Spent · "+Y,fB(a),sp.pill,"Budget was "+fB(b)+" · total approved "+fB(t),fGauge(a/b*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
-    ["Over budget · "+Y,over+" of "+R.length,fPill(over>R.length/2?"off":"watch",Math.round(over/R.length*100)+"%"),"Spent more than the start-of-year budget · "+overT+" spent more than the total approved",""],
-    [(dA<0?"Deficit":"Surplus")+" · "+(G.gov.yl||"FY 2025–26"),fB(Math.abs(dA)),fPill(dA>=dB?"ok":"off",dA>=dB?"Better than budget by "+fB(dA-dB):"Worse than budget by "+fB(dB-dA)),"Budget plan: "+(dB<0?"a "+fB(Math.abs(dB))+" deficit":"a "+fB(dB)+" surplus")+" (whole government)",""]
-  ].map(fCard).join("")}</div>`;
-  const rows=R.map((m,i)=>{const s=fSpend(m.T[0],m.T[4]),e=f27(m.k);
-    return `<tr><th scope="row"><button class="linkbtn odgo" data-i="${i}">${fEsc(m.n)}</button></th><td>${fB(m.T[0])}</td><td>${fB(m.T[3])}</td><td>${fB(m.T[4])}</td>
-     <td class="vcell ${s.cls}">${m.T[0]?vsSgn(m.T[4]-m.T[0],fB)+" <small>"+vsP(s.pc)+"</small>":'<span class="muted">No budget</span>'}</td><td>${e?fB(e.T[0]):'<span class="muted">—</span>'}</td></tr>`;}).join("");
-  el.innerHTML=pscHead(G)+`<div class="dsh-kh">FY 2026–27 · current fiscal year (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> ${G.latestNote||Y+" is the latest year with "+G.unit1+" results: they were released in fall 2026."}</span></div>${kp}
-   <div class="sctwrap"><table class="sct fedtbl"><caption>${R.length} ${G.unit} · select one for its dashboard</caption><thead><tr><th scope="col">${G.unitS||(G.unit1==="ministry"?"Ministry":"Department")}</th><th scope="col">Budget<small class="fth">${Y}</small></th><th scope="col">Total approved<small class="fth">${Y}</small></th><th scope="col">Spent<small class="fth">${Y}</small></th><th scope="col">Spent vs budget<small class="fth">${Y}</small></th><th scope="col">Budget<small class="fth">FY 2026–27</small></th></tr></thead><tbody>${rows}
-    <tr class="tot"><th scope="row">Total</th><td>${fB(b)}</td><td>${fB(t)}</td><td>${fB(a)}</td><td class="vcell ${sp.cls}">${vsSgn(a-b,fB)} <small>${vsP(sp.pc)}</small></td><td>${fB(e27)}</td></tr></tbody></table></div>
-   <div class="note">${L.totNote?L.totNote+" ":""}${G.how.basis} FY 2026–27 totals use the Estimates' own basis; see each ${G.unit1}'s FY 2026–27 section. A “—” in the FY 2026–27 column means the ${G.unit1} was renamed or reorganized and has no direct match.</div>
-   <div class="src">Sources: ${G.srcs.map(fA).join(" · ")}</div>
-   ${G.year?`<h4 class="fgrp">What happened in the year</h4><div class="fstack">${fRoll("i","bs",G.year.title,"Highlights: key events and results against plan",G.year.pill||"",G.year.cls||"",pvYear(G.year.secs,G.year.src.map(fA).join(" · ")))}</div>`:""}
-   <h4 class="fgrp">Government-wide results</h4><div class="fstack">${pscGov(G)}</div>`;
-  el.querySelectorAll(".odgo").forEach(btn=>btn.onclick=()=>{pscMin(id,+btn.dataset.i); window.scrollTo(0,el.offsetTop-10);});
+  const res=(Yr,latest)=>{
+    const R=Yr.rows, sum=f=>R.reduce((t,m)=>t+f(m),0), b=sum(m=>m.T[0]), t=sum(m=>m.T[3]), a=sum(m=>m.T[4]), sp=fSpend(b,a);
+    const over=R.filter(m=>m.T[4]>m.T[0]+500).length, overT=R.filter(m=>m.T[4]>m.T[3]+500).length;
+    const cards=[
+      ["Spent · "+Yr.lab,fB(a),sp.pill,"Budget was "+fB(b)+" · total approved "+fB(t),fGauge(a/b*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
+      ["Over budget · "+Yr.lab,over+" of "+R.length,fPill(over>R.length/2?"off":"watch",Math.round(over/R.length*100)+"%"),"Spent more than the start-of-year budget · "+overT+" spent more than the total approved",""],
+      ["Approved but not spent · "+Yr.lab,fB(Math.max(t-a,0)),fPill("neu",fPf(a/t*100)+"% of total approved was spent"),"Total approved "+fB(t),fGauge(a/t*100,"ok","Spent vs total approved")]];
+    if(latest) cards.push([(dA<0?"Deficit":"Surplus")+" · "+(G.gov.yl||"FY 2025–26"),fB(Math.abs(dA)),fPill(dA>=dB?"ok":"off",dA>=dB?"Better than budget by "+fB(dA-dB):"Worse than budget by "+fB(dB-dA)),"Budget plan: "+(dB<0?"a "+fB(Math.abs(dB))+" deficit":"a "+fB(dB)+" surplus")+" (whole government)",""]);
+    const rows=R.map(m=>{const s=fSpend(m.T[0],m.T[4]);return `<tr>${nm(m.k,m.n)}<td>${fB(m.T[0])}</td><td>${fB(m.T[3])}</td><td>${fB(m.T[4])}</td><td class="vcell ${s.cls}">${m.T[0]?vsSgn(m.T[4]-m.T[0],fB)+" <small>"+vsP(s.pc)+"</small>":'<span class="muted">No budget</span>'}</td></tr>`;}).join("");
+    return `<div class="dsh-kh">${Yr.lab} · ${latest?"latest results":"final results"} (${pvFYrange(Yr.lab)})<span>${latest?(G.latestNote||"Results released in fall 2026."):"Final results from the Public Accounts."}</span></div>
+     <div class="dsh-kpis ${cards.length===4?"k4":"k3"}" aria-label="${Yr.lab} summary">${cards.map(fCard).join("")}</div>
+     ${latest&&G.year?`<div class="fstack">${fRoll("i","bs",G.year.title,"Highlights: key events and results against plan",G.year.pill||"",G.year.cls||"",pvYear(G.year.secs,G.year.src.map(fA).join(" · ")))}</div>`:""}
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${R.length} ${G.unit} · ${Yr.lab} · select one for its dashboard</caption><thead><tr><th scope="col">${unitS}</th><th scope="col">Budget<small class="fth">start of year</small></th><th scope="col">Total approved</th><th scope="col">Spent</th><th scope="col">Spent vs budget</th></tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(b)}</td><td>${fB(t)}</td><td>${fB(a)}</td><td class="vcell ${sp.cls}">${vsSgn(a-b,fB)} <small>${vsP(sp.pc)}</small></td></tr></tbody></table></div>
+     ${latest?`<div class="fstack pvgov">${pscGov(G)}</div>`:""}
+     <div class="src">Source: ${fA(Yr.src)}</div>`;
+  };
+  const plan=()=>{
+    const R=G.y27.rows, ch=e26?(e27-e26)/e26*100:0;
+    const rows=R.map(r=>{const c=r.T[1]?(r.T[0]-r.T[1])/r.T[1]*100:null;return `<tr>${nm(r.k,r.n)}<td>${fB(r.T[0])}</td><td>${r.T[1]?fB(r.T[1]):'<span class="muted">—</span>'}</td><td>${c!=null?vsP(c):'<span class="muted">New</span>'}</td></tr>`;}).join("");
+    return `<div class="dsh-kh">FY 2026–27 · this year (${pvFYrange("2026")})<span>Plans only: results for this year come out in fall 2027.</span></div>
+     <div class="dsh-kpis k2" aria-label="FY 2026–27 summary">${[
+      ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26?"+":"−")+Math.abs(ch).toFixed(1)+"% vs "+(G.y27.prevLab||"FY 2025–26")),"2026–27 Estimates, "+G.unit+" total",""],
+      ["Change · FY 2026–27",(e27>=e26?"+":"−")+fB(Math.abs(e27-e26)),fPill("neu","vs "+(G.y27.prevLab||"FY 2025–26")),"Difference between the two budgets in the 2026–27 Estimates",""]].map(fCard).join("")}</div>
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${R.length} ${G.unit} · FY 2026–27 · select one for its dashboard</caption><thead><tr><th scope="col">${unitS}</th><th scope="col">Budget<small class="fth">FY 2026–27</small></th><th scope="col">Compared with<small class="fth">${fEsc(G.y27.prevLab||"FY 2025–26")}</small></th><th scope="col">Change</th></tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(e27)}</td><td>${fB(e26)}</td><td>${vsP(ch)}</td></tr></tbody></table></div>
+     <div class="src">Source: ${fA(G.y27.src)}</div>`;
+  };
+  const yrs=[["y27","FY 2026–27","this year: plans"]];
+  if(G.y26) yrs.push(["y26","FY 2025–26","latest results"]);
+  yrs.push(["y25","FY 2024–25",G.y26?"final results":"latest results"]);
+  const def=G.y26?"y26":"y25";
+  const view=k=>k==="y27"?plan():k==="y26"?res(G.y26,true):res(G.y25,!G.y26);
+  el.innerHTML=pscHead(G)+pvYrBtns(yrs,def)+`<div class="pvybox">${view(def)}</div>`;
+  const box=el.querySelector(".pvybox");
+  pvYrWire(el,box,view,()=>box.querySelectorAll(".odgo").forEach(btn=>btn.onclick=()=>{pscMin(id,+btn.dataset.i); window.scrollTo(0,el.offsetTop-10);}));
 }
 function pscBlock(G,m,Yr){
   const H=Yr.how?{...G.how,...Yr.how}:G.how;

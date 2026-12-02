@@ -29,7 +29,7 @@ const BC_HOW=`<details class="flowdd fedhow"><summary><span><h2>How to read this
    <li><b>C · Changes and transfers.</b> Money moved between ministries when government reorganized, and transfers between a ministry's own accounts.</li>
    <li><b>E · Total approved.</b> A + B + C. <b>Spent</b> is the actual expense in the Public Accounts. "Over budget" compares spending with the start-of-year budget (A), even when extra funding was approved.</li>
    <li><b>Goals.</b> Each ministry's performance measures for the year, with the target and the result from its Annual Service Plan Report. The "met / not met" status is ParliVue's comparison of the result with the target; the reports themselves show the numbers.</li>
-   <li><b>Amounts.</b> All amounts are in millions of dollars ($M). Spending is the ministry's own (Consolidated Revenue Fund) expense, net of recoveries; it does not include health authorities, school districts or Crown corporations' own spending.</li>
+   <li><b>Amounts.</b> All amounts are in millions of dollars ($M). Spending is the ministry's own (Consolidated Revenue Fund) expense, net of recoveries; it does not include health authorities, school districts or Crown corporations' own spending. "Other Appropriations" (central contingencies and capital funding held for all ministries) is left out, so ministry totals do not equal the Province's total expense ($94.7 billion in FY 2025–26). The Legislative Assembly, Officers of the Legislature and debt interest do not publish service plans; Infrastructure and Mining and Critical Minerals had no performance measures for FY 2025–26 because they were newly created.</li>
   </ol>
   <div class="fhowkey"><b>Colours</b><div class="dkey"><span><i class="ok"></i>Good: on or under budget, goal met</span><span><i class="watch"></i>Caution</span><span><i class="off"></i>Over budget, goal not met</span><span class="muted">Gauge: spent as % of budget</span></div></div>
 </details>`;
@@ -65,30 +65,45 @@ function renderBcScorePage(){
 }
 function bcOverview(){
   const el=document.getElementById("bcscore"), M=BCS;
-  const S=k=>M.reduce((t,m)=>t+(m[k]?m[k].T[0]:0),0), A=k=>M.reduce((t,m)=>t+(m[k]?m[k].T[3]:0),0);
-  const b26=S("pa26"), a26=A("pa26"), t26=M.reduce((t,m)=>t+m.pa26.T[2],0), e27=M.reduce((t,m)=>t+m.est27.reduce((s,r)=>s+r[2],0),0), e26r=M.reduce((t,m)=>t+m.est27.reduce((s,r)=>s+r[1],0),0);
-  const over=M.filter(m=>m.pa26.T[3]>m.pa26.T[0]).length, overT=M.filter(m=>m.pa26.T[3]>m.pa26.T[2]).length;
-  const G=M.reduce((c,m)=>{const g=bcGoalCount(m);c.met+=g.met;c.not+=g.not;c.o+=g.other;return c;},{met:0,not:0,o:0}), gp=G.met/(G.met+G.not)*100;
-  const sp=fSpend(b26,a26), F=BCS_META.fte["26"];
-  const kp=`<div class="dsh-kpis k5" aria-label="BC summary">${[
-    ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+Math.abs((e27-e26r)/e26r*100).toFixed(1)+"% vs FY 2025–26"),"2026/27 Estimates, Budget 2026 (Feb 2026)",""],
-    ["Spent · FY 2025–26",fB(a26),sp.pill,"Budget was "+fB(b26)+" · total approved "+fB(t26),fGauge(a26/b26*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
-    ["Over budget · FY 2025–26",over+" of "+M.length,fPill(over>M.length/2?"off":"watch",Math.round(over/M.length*100)+"%"),"Spent more than the start-of-year budget · "+(overT?overT+" spent more than the total approved":"all stayed within the total approved"),""],
-    ["Staff · FY 2025–26",fN(F[0]),fPill(F[0]>F[1]?"watch":"ok",(F[0]>F[1]?"Above plan +":"Within plan −")+fN(Math.abs(F[0]-F[1]))),"Planned "+fN(F[1])+" full-time staff paid by the General Fund",fGauge(F[0]/F[1]*100,F[0]>F[1]?"watch":"ok","Staff vs plan")],
-    ["Goals met · FY 2025–26",G.met+" of "+(G.met+G.not),fPill(bcGcls(gp),G.not+" not met"),G.o+" more not yet measurable or unclear",fGauge(gp,bcGcls(gp),"Goals met")]
-  ].map(fCard).join("")}</div>`;
-  const rows=M.map(m=>{const p=m.pa26,s=fSpend(p.T[0],p.T[3]),g=bcGoalCount(m),e=m.est27.reduce((t,r)=>t+r[2],0);
-    return `<tr><th scope="row"><button class="linkbtn bdgo" data-id="${m.id}">${m.name}</button></th><td>${fB(p.T[0])}</td><td>${fB(p.T[2])}</td><td>${fB(p.T[3])}</td>
-      <td class="vcell ${s.cls}">${vsSgn(p.T[3]-p.T[0],fB)} <small>${vsP(s.pc)}</small></td>
-      <td class="vcell ${g.n?(bcGcls(g.pct)==="ok"?"dn":bcGcls(g.pct)==="off"?"up":"cau"):""}">${g.n?fPf(g.pct)+"% <small>"+g.met+" of "+g.n+"</small>":'<span class="muted">—</span>'}</td><td>${fB(e)}</td></tr>`;}).join("");
-  el.innerHTML=bcHead()+`<div class="dsh-kh">FY 2026–27 · current fiscal year (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> FY 2025–26 is the latest year with results: the Public Accounts and Annual Service Plan Reports were released in July 2026.</span></div>${kp}
-   <div class="bcplans"><div class="fstack">${bcYearPanel()}</div><div class="fstack">${fRoll("$","bs","Budget 2026 fiscal plan","Revenue, expense, deficit, debt and staff, FY 2025–26 to FY 2028–29","","",`<div class="sctwrap"><table class="sct fitems"><caption>Province of B.C. fiscal plan ($M)</caption><thead><tr><th scope="col">Item</th>${BCS_META.fiscal.cols.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${BCS_META.fiscal.rows.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td>${/FTE/.test(r[0])?fN(v):fB(v*1e6)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">These are whole-government figures, including health authorities, school districts, universities and Crown corporations. Staff are full-time equivalents in ministries and special offices; the FY 2025–26 figure is the forecast adjusted for job action. Budget 2026 was tabled Feb 17, 2026.</p><div class="src">Source: ${fA(BC_SRC.bfp26)}, Table 1.1 and Table A13</div>`)}</div></div>
-   <div class="sctwrap"><table class="sct fedtbl"><caption>27 ministries and offices · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">FY 2025–26</small></th><th scope="col">Total approved<small class="fth">FY 2025–26</small></th><th scope="col">Spent<small class="fth">FY 2025–26</small></th><th scope="col">Spent vs budget<small class="fth">FY 2025–26</small></th><th scope="col">Goals met<small class="fth">FY 2025–26</small></th><th scope="col">Budget<small class="fth">FY 2026–27</small></th></tr></thead><tbody>${rows}
-    <tr class="tot"><th scope="row">Total</th><td>${fB(b26)}</td><td>${fB(t26)}</td><td>${fB(a26)}</td><td class="vcell ${sp.cls}">${vsSgn(a26-b26,fB)} <small>${vsP(sp.pc)}</small></td><td>${fPf(gp)}% <small>${G.met} of ${G.met+G.not}</small></td><td>${fB(e27)}</td></tr></tbody></table></div>
-   <div class="note">These totals cover ministry spending from the Consolidated Revenue Fund. "Other Appropriations" (central contingencies and capital funding held for all ministries) is left out, so they do not equal the Province's total expense of $94.7 billion in FY 2025–26. Goals: Infrastructure and Mining and Critical Minerals had no performance measures for FY 2025–26 because they were newly created. The Legislative Assembly, Officers of the Legislature and debt interest do not publish service plans.</div>
-   <div class="src">Sources: ${fA(BC_SRC.pa26)} · ${fA(BC_SRC.pa25)} · ${fA(BC_SRC.est27)} · <a href="https://www.bcbudget.gov.bc.ca/Annual_Reports/2025_2026/" target="_blank" rel="noopener">2025/26 Annual Service Plan Reports</a></div>
-`;
-  el.querySelectorAll(".bdgo").forEach(b=>b.onclick=()=>{bcMin(+b.dataset.id); window.scrollTo(0,el.offsetTop-10);});
+  const e27=M.reduce((t,m)=>t+m.est27.reduce((s,r)=>s+r[2],0),0), e26r=M.reduce((t,m)=>t+m.est27.reduce((s,r)=>s+r[1],0),0);
+  const FP=BCS_META.fiscal, fteI=FP.rows.findIndex(r=>/FTE/.test(r[0])), fte27=fteI>=0?FP.rows[fteI][1][1]:null;
+  const nm=m=>`<th scope="row"><button class="linkbtn bdgo" data-id="${m.id}">${m.name}</button></th>`;
+  const gCell=g=>`<td class="vcell ${g.n?(bcGcls(g.pct)==="ok"?"dn":bcGcls(g.pct)==="off"?"up":"cau"):""}">${g.n?fPf(g.pct)+"% <small>"+g.met+" of "+g.n+"</small>":'<span class="muted">—</span>'}</td>`;
+  const res=(yy,lab,latest)=>{
+    const pk="pa"+yy, gk=yy==="26"?"goals":"goals25", fk="fte"+yy, F=BCS_META.fte[yy];
+    const b=M.reduce((t,m)=>t+m[pk].T[0],0), a=M.reduce((t,m)=>t+m[pk].T[3],0), t=M.reduce((t2,m)=>t2+m[pk].T[2],0), sp=fSpend(b,a);
+    const over=M.filter(m=>m[pk].T[3]>m[pk].T[0]).length, overT=M.filter(m=>m[pk].T[3]>m[pk].T[2]).length;
+    const G=M.reduce((c,m)=>{const g=bcGoalCount(m,gk);c.met+=g.met;c.not+=g.not;c.o+=g.other;return c;},{met:0,not:0,o:0}), gp=G.met+G.not?G.met/(G.met+G.not)*100:null;
+    const cards=[
+      ["Spent · "+lab,fB(a),sp.pill,"Budget was "+fB(b)+" · total approved "+fB(t),fGauge(a/b*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
+      ["Over budget · "+lab,over+" of "+M.length,fPill(over>M.length/2?"off":"watch",Math.round(over/M.length*100)+"%"),"Spent more than the start-of-year budget · "+(overT?overT+" spent more than the total approved":"all stayed within the total approved"),""],
+      ["Staff · "+lab,fN(F[0]),fPill(F[0]>F[1]?"watch":"ok",(F[0]>F[1]?"Above plan +":"Within plan −")+fN(Math.abs(F[0]-F[1]))),"Planned "+fN(F[1])+" full-time staff paid by the General Fund",fGauge(F[0]/F[1]*100,F[0]>F[1]?"watch":"ok","Staff vs plan")],
+      ["Goals met · "+lab,gp!=null?G.met+" of "+(G.met+G.not):"—",gp!=null?fPill(bcGcls(gp),G.not+" not met"):fPill("neu","Not available"),G.o+" more not yet measurable or unclear",gp!=null?fGauge(gp,bcGcls(gp),"Goals met"):""]];
+    const rows=M.map(m=>{const p=m[pk],s2=fSpend(p.T[0],p.T[3]);return `<tr>${nm(m)}<td>${fB(p.T[0])}</td><td>${fB(p.T[2])}</td><td>${fB(p.T[3])}</td><td class="vcell ${s2.cls}">${vsSgn(p.T[3]-p.T[0],fB)} <small>${vsP(s2.pc)}</small></td><td>${m[fk]!=null?fN(m[fk]):'<span class="muted">—</span>'}</td>${gCell(bcGoalCount(m,gk))}</tr>`;}).join("");
+    const st=M.reduce((t2,m)=>t2+(m[fk]||0),0);
+    return `<div class="dsh-kh">${lab} · ${latest?"latest results":"final results"} (${pvFYrange(lab)})<span>${latest?"The Public Accounts and Annual Service Plan Reports were released in July 2026.":"Public Accounts and Annual Service Plan Reports for FY 2024–25."}</span></div>
+     <div class="dsh-kpis k4" aria-label="${lab} summary">${cards.map(fCard).join("")}</div>
+     ${latest?`<div class="fstack">${bcYearPanel()}</div>`:""}
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${M.length} ministries and offices · ${lab} · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">start of year</small></th><th scope="col">Total approved</th><th scope="col">Spent</th><th scope="col">Spent vs budget</th><th scope="col">Staff<small class="fth">full-time equivalents</small></th><th scope="col">Goals met</th></tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(b)}</td><td>${fB(t)}</td><td>${fB(a)}</td><td class="vcell ${sp.cls}">${vsSgn(a-b,fB)} <small>${vsP(sp.pc)}</small></td><td>${fN(st)} <small>ministries listed</small></td><td>${gp!=null?fPf(gp)+"% <small>"+G.met+" of "+(G.met+G.not)+"</small>":"—"}</td></tr></tbody></table></div>
+     <div class="src">Sources: ${fA(BC_SRC[pk])}${latest?` · <a href="https://www.bcbudget.gov.bc.ca/Annual_Reports/2025_2026/" target="_blank" rel="noopener">2025/26 Annual Service Plan Reports</a>`:""}</div>`;
+  };
+  const plan=()=>{
+    const rows=M.map(m=>{const e=m.est27.reduce((t,r)=>t+r[2],0), r=m.est27.reduce((t,x)=>t+x[1],0), c=r?(e-r)/r*100:null;return `<tr>${nm(m)}<td>${fB(e)}</td><td>${r?fB(r):'<span class="muted">—</span>'}</td><td>${c!=null?vsP(c):'<span class="muted">New</span>'}</td></tr>`;}).join("");
+    return `<div class="dsh-kh">FY 2026–27 · this year (${pvFYrange("2026")})<span>Plans only: results for this year come out in summer 2027.</span></div>
+     <div class="dsh-kpis k2" aria-label="FY 2026–27 summary">${[
+      ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+Math.abs((e27-e26r)/e26r*100).toFixed(1)+"% vs FY 2025–26"),"2026/27 Estimates, Budget 2026 (Feb 2026)",""],
+      ["Staff planned · FY 2026–27",fte27!=null?fN(fte27):"—",fPill("neu","Full-time equivalents"),"Ministry and special office staff, Budget 2026 fiscal plan",""]].map(fCard).join("")}</div>
+     <div class="fstack">${fRoll("$","bs","Budget 2026 fiscal plan","Revenue, expense, deficit, debt and staff, FY 2025–26 to FY 2028–29","","",`<div class="sctwrap"><table class="sct fitems"><caption>Province of B.C. fiscal plan ($M)</caption><thead><tr><th scope="col">Item</th>${BCS_META.fiscal.cols.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${BCS_META.fiscal.rows.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td>${/FTE/.test(r[0])?fN(v):fB(v*1e6)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">These are whole-government figures, including health authorities, school districts, universities and Crown corporations. Staff are full-time equivalents in ministries and special offices; the FY 2025–26 figure is the forecast adjusted for job action. Budget 2026 was tabled Feb 17, 2026.</p><div class="src">Source: ${fA(BC_SRC.bfp26)}, Table 1.1 and Table A13</div>`)}</div>
+     <div class="sctwrap"><table class="sct fedtbl"><caption>${M.length} ministries and offices · FY 2026–27 · select one for its dashboard</caption><thead><tr><th scope="col">Ministry</th><th scope="col">Budget<small class="fth">FY 2026–27</small></th><th scope="col">Budget<small class="fth">FY 2025–26 restated</small></th><th scope="col">Change</th></tr></thead><tbody>${rows}
+      <tr class="tot"><th scope="row">Total</th><td>${fB(e27)}</td><td>${fB(e26r)}</td><td>${vsP((e27-e26r)/e26r*100)}</td></tr></tbody></table></div>
+     <div class="src">Source: ${fA(BC_SRC.est27)}</div>`;
+  };
+  const yrs=[["y27","FY 2026–27","this year: plans"],["y26","FY 2025–26","latest results"],["y25","FY 2024–25","final results"]];
+  const view=k=>k==="y27"?plan():k==="y26"?res("26","FY 2025–26",true):res("25","FY 2024–25",false);
+  el.innerHTML=bcHead()+pvYrBtns(yrs,"y26")+`<div class="pvybox">${view("y26")}</div>`;
+  const box=el.querySelector(".pvybox");
+  pvYrWire(el,box,view,()=>box.querySelectorAll(".bdgo").forEach(b=>b.onclick=()=>{bcMin(+b.dataset.id); window.scrollTo(0,el.offsetTop-10);}));
 }
 /* one fiscal year of Public Accounts in the template layout */
 function bcPaBlock(m,k,yr){
