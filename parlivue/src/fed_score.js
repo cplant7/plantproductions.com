@@ -66,7 +66,7 @@ function renderFedScorePage(){
    .catch(()=>{document.getElementById("fedscore").innerHTML=`<p class="note">The department data could not be loaded. Please refresh the page.</p>`; el.dataset.built="";});
 }
 function fedHead(sub,intro){
-  return `<header class="dsh-head"><div><div class="kicker">Government of Canada · Department dashboard</div><h2 class="nh">${sub||"Federal Departments Scorecard · FY 2024–25 to FY 2026–27"}</h2>
+  return `<header class="dsh-head"><div><div class="kicker">Government of Canada · Department dashboard</div><h2 class="nh">${sub||"Federal Departments Scorecard"}</h2>
      ${intro||`<p class="pagelede">Federal departments carry out the national laws, policies and services that affect the whole country. They are part of the executive branch of government: each is led by a Cabinet minister and staffed by the Public Service of Canada, alongside federal agencies and Crown corporations.</p>
      <p class="pagelede">Before each fiscal year, every department publishes a plan and a budget: the goals and projects it will work on, and the funding it needs. After the year ends, it reports what it spent and what it achieved. This page compares the two for 31 departments and agencies, using the Treasury Board's open data and the audited Public Accounts of Canada.</p>`}</div></header>
     ${FED_HOW}`;

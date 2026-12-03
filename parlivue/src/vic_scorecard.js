@@ -364,7 +364,7 @@ function renderVicScore(){
     ["Strategic Plan · 2023–2026",VSC_CARD.length+" areas",vpill("neu",met+" target met"),counts.map(([g,n])=>n+" "+VSC_GRADES[g][0].toLowerCase()).join(" · "),`<span class="dgrades">${counts.map(([g,n])=>`<i class="${VSC_GRADES[g][1]}" style="flex:${n}" title="${VSC_GRADES[g][0]}: ${n}"></i>`).join("")}</span>`]
     ].map(card).join("")}</div>`;
   panes.y25=panes.y25.replace("%%KPI25%%",yearCards(25)); panes.y24=panes.y24.replace("%%KPI24%%",yearCards(24));
-  el.innerHTML=`<header class="dsh-head"><div><div class="kicker">City of Victoria · Department dashboard</div><h2 class="nh">Council Scorecard 2024–2026</h2>
+  el.innerHTML=`<header class="dsh-head"><div><div class="kicker">City of Victoria · Department dashboard</div><h2 class="nh">Council Scorecard</h2>
      <p class="pagelede">Plans, budgets and results from the City's audited statements, with progress on the 2023–2026 Strategic Plan.</p></div>
      </header>
     ${cityHow("City of Victoria"," in its Annual Report the following year",["<b>Timing.</b> Until the Annual Report is out, figures for the current year are budgets, not results. This page uses documents available on Nov 1, 2026: audited results for 2024 and 2025 and the adopted 2026 budget.","<b>Status labels.</b> Each label compares the 2023–2026 Strategic Plan with what the City reports in its Annual Reports and Financial Plans. The Strategic Plan sets few numeric targets, so labels reflect reported progress. \"Not reported\" means the documents used here don't cover that area."])}

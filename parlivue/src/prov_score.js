@@ -511,7 +511,7 @@ const pscSg=v=>v===0?fB(0):(v<0?"−":"+")+fB(Math.abs(v));
 
 function pscHead(G,sub,intro){
   const h=G.how;
-  return `<header class="dsh-head"><div><div class="kicker">${G.pfx} · ${G.unitS||(G.unit1==="ministry"?"Ministry":"Department")} dashboard</div><h2 class="nh">${sub||G.prov+" "+(G.unitP||(G.unit1==="ministry"?"Ministries":"Departments"))+" Scorecard · FY 2024–25 to FY 2026–27"}</h2>
+  return `<header class="dsh-head"><div><div class="kicker">${G.pfx} · ${G.unitS||(G.unit1==="ministry"?"Ministry":"Department")} dashboard</div><h2 class="nh">${sub||G.prov+" "+(G.unitP||(G.unit1==="ministry"?"Ministries":"Departments"))+" Scorecard"}</h2>
    ${intro||`<p class="pagelede">${G.lede}</p><p class="pagelede">${G.lede2}</p>`}</div></header>
    <details class="flowdd fedhow"><summary><span><h2>How to read this page</h2><span class="ddhint">Click to see how budgets and spending fit together</span></span><span class="ddarrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6l4 4 4-4"/></svg></span></summary>
    <ol class="steps">

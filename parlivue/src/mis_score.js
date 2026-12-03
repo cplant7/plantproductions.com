@@ -156,7 +156,7 @@ function renderMisScore(){
       ${MSC_CHECK.map(r=>`<tr><th scope="row">${r[0]}</th><td style="text-align:left"><span class="vd v-${r[1].toLowerCase().replace(/[^a-z]/g,"")}">${r[1]}</span></td><td style="text-align:left">${r[2]}</td></tr>`).join("")}</tbody></table></div>${src(["c25","c24","hl25","b26","tgt"])}`
   };
   const tabs=[["y26","2026 plan","Jan–Dec 2026 · budget and forecast"],["y25","2025 results","Jan–Dec 2025 · plan vs actual"],["y24","2024 results","Jan–Dec 2024 · plan vs actual"],["card","Report card","Goals and progress"],["yoy","Year over year","2023–2025 calendar years"],["check","Data validation","Sources checked"]], DEF="y25";
-  el.innerHTML=`<header class="dsh-head"><div><div class="kicker">City of Mississauga · Department dashboard</div><h2 class="nh">Council Scorecard 2024–2026</h2>
+  el.innerHTML=`<header class="dsh-head"><div><div class="kicker">City of Mississauga · Department dashboard</div><h2 class="nh">Council Scorecard</h2>
      <p class="pagelede">Plans, budgets and results from the City's audited statements and financial reports.</p></div>
      </header>
     ${cityHow("City of Mississauga"," the following spring",["<b>Timing.</b> Until the audited results are out, figures for the current year are budgets, not results. This page uses documents available on Nov 1, 2026: audited results for 2024 and 2025 and the adopted 2026 budget.","<b>Status labels.</b> The City aligns its plans to five pillars (move, belong, connect, prosper, green) and reports results by corporate priority. Few goals carry numeric targets, so labels reflect reported progress. \"Not reported\" means the documents used here don't measure progress against the goal."])}
