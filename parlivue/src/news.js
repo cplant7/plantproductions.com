@@ -49,11 +49,13 @@ const NEWS=[
 const COMING=[
  ["Summer–fall 2027","B.C. and Ontario Public Accounts for FY 2026–27"],
  ["Spring 2027","Federal Main Estimates and 2027–28 Departmental Plans; B.C. and Ontario budgets"],
+ ["Jan 12, 2027","Mississauga: proposed 2027–2030 Business Plan & 2027 Budget published; Budget Committee reviews it in late January"],
  ["December 2026","New Brunswick Public Accounts, Volume II (department results for FY 2025–26); last year's volume was tabled Dec 19"],
  ["Dec 7, 2026","Six federal by-elections"]
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-12-03","abscore","All scorecards: page intros tightened to one short paragraph that wraps evenly, without a word or two left on the last line."],
  ["2026-12-02","fedscore","Federal departments: \"B · Additional funding\" now lists each initiative Parliament funded, not just vote totals, for all 31 departments in FY 2024–25, FY 2025–26 and FY 2026–27 (from the Treasury Board's Supplementary Estimates explanation-of-requirements files). Each list adds up exactly to the department's total. Finance Canada's FY 2025–26 section adds its December 31, 2025 quarterly report next to the audited year-end."],
  ["2026-12-02","fedscore","Federal: Budget 2025 planned reductions (Comprehensive Expenditure Review, Annex 3) added to each department's FY 2026–27 section and as a column in the FY 2026–27 table. The FY 2025–26 \"What happened\" panel now has the audited government-wide results from the Annual Financial Report (revenues $526,400M, deficit $39,300M, federal debt $1,306,100M) and the Auditor General's clean opinion and observations; National Defence's page notes the inventory observation."],
  ["2026-12-02","bcleg","B.C.: judicial recounts confirmed Kristina Loewen in Kelowna Centre (46 votes) and Stephanie Higginson in Ladysmith-Oceanside (47 votes). Final standings: Conservatives 64, NDP 27, Greens 2."],
