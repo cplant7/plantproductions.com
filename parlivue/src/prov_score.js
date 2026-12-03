@@ -632,11 +632,7 @@ function pscMin(id,i){
   const G=pscGet(id), el=document.getElementById(id), L=G.y26||G.y25, m=L.rows[i], k=m.k;
   const m25=G.y26&&G.y25?G.y25.rows.find(r=>r.k===k):null, e=G.y27.rows.find(r=>r.k===k);
   const s=fSpend(m.T[0],m.T[4]);
-  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year below to see more.</span></div>
-   <div class="dsh-kpis k3">${[
-    ["Budget · FY 2026–27",e?fB(e.T[0]):"—",e?fPill("neu",(e.T[0]>=e.T[1]?"+":"−")+fB(Math.abs(e.T[0]-e.T[1]))+" vs FY 2025–26"):fPill("neu","No direct match"),"2026–27 Estimates",""],
-    ["Spent · "+L.lab,fB(m.T[4]),m.T[0]?s.pill:fPill("neu","No starting budget"),"Budget was "+fB(m.T[0])+" · total approved "+fB(m.T[3]),m.T[0]?fGauge(m.T[4]/m.T[0]*100,s.cls==="up"?"off":"ok","Spent vs budget"):""],
-    ["Total approved · "+L.lab,fB(m.T[3]),fPill(m.T[4]>m.T[3]?"off":"ok",m.T[4]>m.T[3]?"Spent above it by "+fB(m.T[4]-m.T[3]):"Not spent "+fB(m.T[3]-m.T[4])),"Budget plus changes during the year",""]].map(fCard).join("")}</div>`;
+  const cards=`<div class="dsh-kh"><span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year below to see more.</span></div>`;
   const b1=pscBlock(G,m,L), b0=m25?pscBlock(G,m25,G.y25):null;
   const y27=e?`<p class="fynote">FY 2026–27: April 1, 2026 – March 31, 2027. Spending is reported after the year ends (fall 2027). Click a section to open it.</p>
      <div class="dsh-kpis k3">${[["A · Budget",fB(e.T[0]),fPill("neu","Estimates"),"",fGauge(100,"neu","Budget")],["Change from FY 2025–26",pscSg(e.T[0]-e.T[1]),fPill("watch","vs "+G.y27.prevLab),"",""],["Spent","—",fPill("watch","Not known yet"),"",""]].map(fCard).join("")}</div>

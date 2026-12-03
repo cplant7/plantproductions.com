@@ -419,18 +419,12 @@ function fedDept(id,tab0){
   const sp=h?fSpend(h[1],h[2]):null;
   const ftep=h&&h[3]?h[4]/h[3]*100:null;
   const R5=typeof DRR25!=="undefined"&&DRR25[d.id], H5=R5&&R5.h, K5=(R5?R5.goals:[]).reduce((c,g)=>{if(g.s==="met")c.m++;else if(g.s==="not met")c.n++;else c.u++;return c;},{m:0,n:0,u:0}), q5=K5.m+K5.n?K5.m/(K5.m+K5.n)*100:null, c5=q5==null?"neu":q5>=75?"ok":q5>=50?"watch":"off";
-  const cards=`<div class="dsh-kh"><span>Amounts in millions of dollars ($M). Pick a year below to see more.</span></div>
-   <div class="dsh-kh">FY 2026–27 · this year (April 1, 2026 – March 31, 2027)<span>Plans only: results come out in fall 2027.</span></div>
-   <div class="dsh-kpis k2">${[
+  const cards=`<div class="dsh-kh"><span>Amounts in millions of dollars ($M). Pick a year below to see more.</span></div>`;
+  const x26=`<div class="dsh-kpis k2">${[
     ["Budget · FY 2026–27",fB(d.plan.y26),fPill("neu",d.plan.cmp26||"Planned spending"),(d.plan.s26?"From the department's 2026–27 Departmental Plan":"Estimate in the department's 2025–26 plan")+". Budget 2026 changes (Nov 5, 2026) not included.",""],
     ["Staff planned · FY 2026–27",fN(d.plan.f26),fPill("neu","Full-time staff"),d.plan.s26?"From the department's 2026–27 Departmental Plan":"",""]
-   ].map(fCard).join("")}</div>
-   <div class="dsh-kh">FY 2025–26 · latest results (April 1, 2025 – March 31, 2026)<span>Audited Public Accounts and the 2025–26 Departmental Results Report, tabled Nov 6, 2026.</span></div>
-   <div class="dsh-kpis k3">${[
-    (()=>{const T5=typeof PA25_TOT!=="undefined"&&PA25_TOT[d.id];if(!T5)return ["Budget · FY 2025–26",fB(d.plan.y25),fPill("neu","Plan"),"",""];const o5=T5.used-T5.main;const X5=(typeof PA25_DATA!=="undefined"&&PA25_DATA[d.id]&&PA25_DATA[d.id].adj)||[], amt=r=>Object.values(r[1]).reduce((t,v)=>t+v,0);
-      const tOut=X5.filter(r=>/^To /.test(r[0])).sort((a,b)=>amt(a)-amt(b))[0], tIn=X5.filter(r=>/^From /.test(r[0])).sort((a,b)=>amt(b)-amt(a))[0];
-      const tr=tOut&&-amt(tOut)>=T5.main*0.05?" "+fB(-amt(tOut))+" of it was transferred "+fEsc(tOut[0].replace(/^To (The )?/,"to the "))+" during the year.":tIn&&amt(tIn)>=T5.main*0.05?" "+fB(amt(tIn))+" was transferred in "+fEsc(tIn[0].replace(/^From (The )?/,"from the "))+" during the year.":"";
-      return ["Spent · FY 2025–26",fB(T5.used),fPill(o5>0?"off":"ok",(o5>0?"Over starting budget +":"Under starting budget −")+fB(Math.abs(o5))),"Starting budget was "+fB(T5.main)+"."+tr+" Audited Public Accounts.",fGauge(T5.used/T5.main*100,o5>0?"off":"ok","Spent vs starting budget","of starting budget")];})(),
+   ].map(fCard).join("")}</div>`;
+  const x25=`<div class="dsh-kpis k2">${[
     ["Staff · FY 2025–26",H5&&H5[3]?fN(H5[3]):"—",H5&&H5[2]?fPill(H5[3]>H5[2]?"watch":"ok",(H5[3]>H5[2]?"Above plan +":"Below plan −")+fN(Math.abs(H5[3]-H5[2]))+" staff"):fPill("neu","Not in open data"),H5&&H5[2]?"Planned "+fN(H5[2])+" full-time staff":"",H5&&H5[2]?fGauge(H5[3]/H5[2]*100,H5[3]>H5[2]?"watch":"ok","Staff vs plan","of planned staff"):""],
     ["Goals met · FY 2025–26",q5!=null?K5.m+" of "+(K5.m+K5.n):"—",q5!=null?fPill(c5,K5.n+" not met"):fPill("neu","Not in open data"),K5.u+" more not yet measurable or not rated",q5!=null?fGauge(q5,c5,"Goals met","of goals rated"):""]
    ].map(fCard).join("")}</div>`;
