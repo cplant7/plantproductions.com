@@ -55,6 +55,7 @@ const COMING=[
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-12-03","fedscore","Scorecards: every year now has the same set of graphs. Federal department pages add a Goals met card to each year; FY 2026–27 (federal, B.C., Ontario and other provinces) shows Spent, Over budget and Goals met at zero until results are reported in 2027. Gauges now use one colour scheme and caption style and sit level across each row. Fixed the Ontario FY 2024–25 overview, which did not open."],
  ["2026-12-03","fedscore","Department and ministry pages (federal, provinces and territories): the summary cards now sit inside the year you pick, under the year buttons, instead of above them; staff and goals cards follow the financial cards."],
  ["2026-12-03","abscore","All scorecards: page intros tightened to one short paragraph that wraps evenly, without a word or two left on the last line."],
  ["2026-12-02","fedscore","Federal departments: \"B · Additional funding\" now lists each initiative Parliament funded, not just vote totals, for all 31 departments in FY 2024–25, FY 2025–26 and FY 2026–27 (from the Treasury Board's Supplementary Estimates explanation-of-requirements files). Each list adds up exactly to the department's total. Finance Canada's FY 2025–26 section adds its December 31, 2025 quarterly report next to the audited year-end."],

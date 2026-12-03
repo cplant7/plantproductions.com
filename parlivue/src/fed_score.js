@@ -18,8 +18,10 @@ const fBk=n=>n!=null&&Math.abs(n)>=1e10?(n<0?"−":"")+"$"+Math.round(Math.abs(n
 const fN=n=>n==null?"—":Math.round(n).toLocaleString("en-CA");
 const fPf=x=>{const t=x.toFixed(1);return t.endsWith(".0")?t.slice(0,-2):t;};
 const fPill=(c,t)=>`<span class="dpill ${c}">${t}</span>`;
-const fGauge=(pct,cls,lab,cap)=>{const r=34,L=Math.PI*r,f=Math.max(0,Math.min(pct,100))/100;return `<span class="dgauge ${cls}" role="img" aria-label="${lab}: ${fPf(pct)}%"><svg viewBox="0 0 84 46"><path d="M8 42a34 34 0 0 1 68 0" class="gt"/><path d="M8 42a34 34 0 0 1 68 0" class="gf" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}"/>${pct>100?`<path d="M8 42a34 34 0 0 1 68 0" class="go" stroke-dasharray="0 ${(L*0.985).toFixed(1)} ${(L*0.015).toFixed(1)}"/>`:""}</svg><b>${fPf(pct)}%</b>${cap?`<small class="dgcap">${cap}</small>`:""}</span>`;};
-const fCard=k=>`<div class="dkpi"><span class="dk-l">${k[0]}</span><b class="dk-v">${k[1]}</b><span class="dk-p">${k[2]}</span><span class="dk-s">${k[3]}</span>${k[4]||""}</div>`;
+const fGcap=lab=>/goal/i.test(lab)?"of goals rated":/staff/i.test(lab)?"of planned staff":/total approved/i.test(lab)?"of total approved":"of starting budget";
+const fGauge=(pct,cls,lab,cap)=>{cap=cap||fGcap(lab||"");const r=34,L=Math.PI*r,f=Math.max(0,Math.min(pct,100))/100;return `<span class="dgauge ${cls}" role="img" aria-label="${lab}: ${fPf(pct)}%"><svg viewBox="0 0 84 46"><path d="M8 42a34 34 0 0 1 68 0" class="gt"/><path d="M8 42a34 34 0 0 1 68 0" class="gf" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}"/>${pct>100?`<path d="M8 42a34 34 0 0 1 68 0" class="go" stroke-dasharray="0 ${(L*0.985).toFixed(1)} ${(L*0.015).toFixed(1)}"/>`:""}</svg><b>${fPf(pct)}%</b>${cap?`<small class="dgcap">${cap}</small>`:""}</span>`;};
+const fGaugeNone=`<span class="dgauge none" aria-hidden="true"><svg viewBox="0 0 84 46"><path d="M8 42a34 34 0 0 1 68 0" class="gt"/></svg><b>—</b><small class="dgcap">no percentage</small></span>`;
+const fCard=k=>`<div class="dkpi"><span class="dk-l">${k[0]}</span><b class="dk-v">${k[1]}</b><span class="dk-p">${k[2]}</span><span class="dk-s">${k[3]}</span>${k[4]||fGaugeNone}</div>`;
 const fA=s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`;
 const fEsc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* spending vs plan: over = red, under = green (same rule as the city scorecards) */
@@ -158,6 +160,11 @@ function paItems(rows,tot,cap,suf){ const S=r=>Object.values(r[1]).reduce((t,v)=
   return `<div class="sctwrap"><table class="sct fitems"><caption>${cap}</caption><thead><tr><th scope="col">Vote</th><th scope="col">Description</th><th scope="col">Amount</th></tr></thead><tbody>${ok?rows.map(r=>`<tr><td class="fvote">${vl(r)}</td><td>${fEsc(r[0])}</td>${fCol(S(r),S(r)>0?"cau":"")}</tr>`).join(""):Math.abs(tot)<5000?`<tr><td colspan="3" class="muted">None this year.</td></tr>`:`<tr><td colspan="3" class="muted">The line-by-line detail for this department has not been added yet.</td></tr>`}
    <tr class="tot"><th scope="row" colspan="2">Total</th>${fCol(ok?sum:Math.abs(tot)<5000?0:tot,"cau")}</tr>
 </tbody></table></div>`; }
+/* Goals met card for a department's year row: K = {m: met, n: not met, u: other}; note when results are not out yet */
+/* the three result cards for a year still under way: shown at zero so every year has the same graphs */
+const fZeroCards=(n,unit,when)=>[["Spent · FY 2026–27","$0.0M",fPill("watch","Not known yet"),"Reported after the year ends, "+when,fGauge(0,"neu","Spent vs budget")],["Over budget · FY 2026–27","0 of "+n,fPill("watch","Not known yet"),"Counted once spending is reported",fGauge(0,"neu","Over budget","of "+unit.split(" ")[0])],["Goals met · FY 2026–27","0 of 0",fPill("watch","Not known yet"),"Results for FY 2026–27 are reported after the year ends",fGauge(0,"neu","Goals met")]];
+function fGoalsCard(K,note){ if(!K||!(K.m+K.n)) return ["Goals met","—",fPill("neu",note||"Not in open data"),K&&K.u?K.u+" goals not yet measurable or not rated":"",""];
+  const q=K.m/(K.m+K.n)*100, c=q>=75?"ok":q>=50?"watch":"off"; return ["Goals met",K.m+" of "+(K.m+K.n),fPill(c,K.n+" not met"),K.u+" more not yet measurable or not rated",fGauge(q,c,"Goals met","of goals rated")]; }
 function paBlock(d,h,Y){ Y=Y||{a:d.pa24,X:PA24_DETAIL[d.id]||(typeof se24X==="function"?se24X(d.id):(typeof PA24_DATA!=="undefined"&&PA24_DATA[d.id]))||{},src:FSC.pa24&&FSC.pa24.src,pp:" (Volume II, pp. 41–47)",fy:"FY 2024–25"}; if(!Y.a||!Y.src) return null; const X=Y.X||{};
   /* Table 5 totals are rounded to thousands; where the line items add up, show their exact sum so the summary and the sections match to the dollar */
   const a={...Y.a}; ["supp","adj","prev"].forEach(k=>{ const L=X[k]; if(!L) return; const sm=L.reduce((t,r)=>t+Object.values(r[1]).reduce((u,v)=>u+v,0),0); if(Math.abs(sm-a[k])<5000) a[k]=sm; else if(!L.length&&Math.abs(a[k])<5000) a[k]=0; });
@@ -180,7 +187,7 @@ function paBlock(d,h,Y){ Y=Y||{a:d.pa24,X:PA24_DETAIL[d.id]||(typeof se24X==="fu
     [add<0?"B–D · Net change":"B–D · Added",(add<0?"−":"+")+fB(Math.abs(add)),fPill("watch",add<0?"Net reduction during the year":"Funding added during the year"),"",fGauge(Math.abs(add)/a.main*100,"watch","Change vs budget")],
     ["E · Total approved",fB(a.auth),fPill("neu",fB(a.main)+(add<0?" − ":" + ")+fB(Math.abs(add))),"",fGauge(a.auth/a.main*100,"neu","Approved vs budget")],
     ["Spent",fB(a.used),fPill(over>0?"off":"ok",(over>0?"Over budget +":"Under budget −")+fB(Math.abs(over))),"",fGauge(a.used/a.main*100,over>0?"off":"ok","Spent vs budget")],
-    [over>0?"Over budget":"Under budget",(over>0?"+":"−")+fB(Math.abs(over)),fPill(over>0?"off":"ok","vs. "+fB(a.main)+" budget"),"",fGauge(Math.abs(opc),over>0?"off":"ok","Over budget")]].map(fCard).join("")}</div>`;
+    fGoalsCard(Y.g!==undefined?Y.g:(d.c24?{m:d.c24["met"],n:d.c24["not met"],u:d.c24["not available"]+d.c24["to be achieved"]+d.c24[""]}:null))].map(fCard).join("")}</div>`;
   return {cards,fund,supp,adj,prev,tot}; }
 /* FY 2026–27: estimates to date, same layout as FY 2024–25 (no spending yet) */
 const EST26_SRC={me:["Treasury Board: 2026–27 Main Estimates, organization summary (CSV)","https://www.canada.ca/content/dam/tbs-sct/documents/planned-government-spending/main-estimates/2026-27/organization-summary.csv"],sa:["Treasury Board: Supplementary Estimates (A), 2026–27, organization summary (CSV)","https://www.canada.ca/content/dam/tbs-sct/documents/planned-government-spending/supplementary-estimates/organization-summary-a-2026-27.csv"],sb:["Treasury Board: Supplementary Estimates (B), 2026–27, organization summary (CSV)","https://www.canada.ca/content/dam/tbs-sct/documents/planned-government-spending/supplementary-estimates/organization-summary-b-2026-27.csv"]};
@@ -195,11 +202,12 @@ function est26Block(d){ const X=typeof EST26!=="undefined"&&EST26[d.id]; if(!X) 
      <tr><th scope="row">${bd("","fsp")}Spent during the year</th><td class="muted" style="text-align:right">Known after the year ends</td></tr></tbody></table></div><p class="note">Includes the Supplementary Estimates (A) and (B), 2026–27 (Supplementary Estimates (B) tabled Nov 6, 2026). Statutory amounts in (B) are updated forecasts. Supplementary Estimates (C) usually come in late winter. Spending is reported in the Public Accounts after the year ends on Mar 31, 2027.</p>`;
   const sg=v=>v===0?fB(0):(v<0?"−":"+")+fB(Math.abs(v));
   return {
-   cards:`<div class="dsh-kpis k4">${[
+   cards:`<div class="dsh-kpis k5">${[
     ["A · Budget",fB(a),fPill("neu","Main Estimates"),"",fGauge(100,"neu","Budget")],
     ["B–C · Added",sg(add),fPill("watch","Supplementary Estimates (A) and (B)"),"",fGauge(Math.abs(add)/a*100,"watch","Added vs budget")],
     ["E · Total approved so far",fB(tot),fPill("neu",fB(a)+" "+(add<0?"−":"+")+" "+fB(Math.abs(add))),"",fGauge(tot/a*100,"neu","Approved vs budget")],
-    ["Spent","—",fPill("watch","Not known yet"),"",""]].map(fCard).join("")}</div>`,
+    ["Spent","$0.0M",fPill("watch","Not known yet"),"Reported after the year ends, in the Public Accounts (fall 2027)",fGauge(0,"neu","Spent vs budget")],
+    ["Goals met","0 of 0",fPill("watch","Not known yet"),"Results for FY 2026–27 come out in fall 2027",fGauge(0,"neu","Goals met")]].map(fCard).join("")}</div>`,
    fund:fRoll("$","bs","Financial Summary","Where the funding comes from so far",fB(tot)+" approved","",moneyTbl+sM.replace("</div>"," · "+fA(EST26_SRC.sa)+" · "+fA(EST26_SRC.sb)+"</div>")),
    bud:fRoll("A","bk","Budget","Main Estimates, by vote",fB(a),"",estItems(X.A,"A · Budget (Main Estimates), FY 2026–27","A")+sM),
    supp:fRoll("B","by","Additional funding","Supplementary Estimates (A), May 2026, and (B), Nov 2026",sg(b),"cau",(()=>{const R=typeof se26Rows==="function"?se26Rows(d.id):null; return R?estItems(R,"B · Additional funding by initiative (Supplementary Estimates (A) and (B)), FY 2026–27")+`<p class="note">The letter after each vote number shows which release approved the item: a for Supplementary Estimates (A), b for (B). Vote 1 is operating, 5 capital, 10 grants and contributions. Statutory lines are updated forecasts of spending already allowed by law. Transfers between departments are under C · Changes and transfers.</p><div class="src">Sources: ${SE26_SRC.map(fA).join(" · ")} · ${fA(EST26_SRC.sa)} · ${fA(EST26_SRC.sb)}</div>`:estItems(X.B,"B · Additional funding (Supplementary Estimates (A) and (B)), FY 2026–27")+sA;})()),
@@ -338,21 +346,23 @@ function fedOverview(){
   const over24=have.filter(d=>fLast(d)[2]>fLast(d)[1]).length, overAuth24=D.filter(d=>d.pa24&&d.pa24.used>d.pa24.auth).length;
   const KP={
    y26:`<div class="dsh-kh">FY 2026–27 · this year (April 1, 2026 – March 31, 2027)<span>Plans only: results for this year come out in fall 2027.</span></div>
-   <div class="dsh-kpis k2" aria-label="FY 2026–27 summary">${[
-    ["Budgeted spending · FY 2026–27",fBk(p26),fPill("neu",(p26>=p25?"+":"−")+Math.abs((p26-p25)/p25*100).toFixed(1)+"% vs FY 2025–26 plans"),(D.every(d=>d.plan.s26)?"All "+D.length+" departments, from their 2026–27 Departmental Plans":D.filter(d=>d.plan.s26).length+" of "+D.length+" departments from 2026–27 Departmental Plans")+". Does not include Budget 2026 (Nov 5, 2026) proposals.",""],
-    ["Staff planned · FY 2026–27",fN(f26),fPill("neu","Full-time staff"),"All "+D.length+" departments, from their 2026–27 Departmental Plans",""]
+   <div class="dsh-kpis k4f" aria-label="FY 2026–27 summary">${[
+    ["Budget · FY 2026–27",fBk(p26),fPill("neu",(p26>=p25?"+":"−")+Math.abs((p26-p25)/p25*100).toFixed(1)+"% vs FY 2025–26 plans"),"Planned spending in the 2026–27 Departmental Plans of all "+D.length+" departments, with "+fN(f26)+" full-time staff planned. Does not include Budget 2026 (Nov 5, 2026) proposals.",fGauge(100,"neu","Budget","planned")],
+    ["Spent · FY 2026–27","$0M",fPill("watch","Not known yet"),"Reported after the year ends, in the Public Accounts (fall 2027)",fGauge(0,"neu","Spent vs starting budget")],
+    ["Over budget · FY 2026–27","0 of "+D.length,fPill("watch","Not known yet"),"Known once the year's spending is audited",fGauge(0,"neu","Departments over starting budget","of departments")],
+    ["Goals met · FY 2026–27","0 of 0",fPill("watch","Not known yet"),"From the 2026–27 Departmental Results Reports (fall 2027)",fGauge(0,"neu","Goals met")]
    ].map(fCard).join("")}</div>`,
    y25:`<div class="dsh-kh">FY 2025–26 · latest results (April 1, 2025 – March 31, 2026)<span>Audited Public Accounts and 2025–26 Departmental Results Reports, both tabled Nov 6, 2026.</span></div>
    <div class="dsh-kpis k4f" aria-label="FY 2025–26 summary">${[
     ["Spent · FY 2025–26",fBk(S5.used),fPill(S5.used>S5.main?"off":"ok",(S5.used>S5.main?"Over starting budget +":"Under starting budget −")+fB(Math.abs(S5.used-S5.main))),"Starting budget "+fB(S5.main)+" (Main Estimates) · all "+D.length+" departments",fGauge(S5.used/S5.main*100,S5.used>S5.main?"off":"ok","Spent vs starting budget","of starting budget")],
-    ["Departments over starting budget · FY 2025–26",over5+" of "+D.length,fPill(over5>D.length/2?"off":"watch",overAuth5?overAuth5+" over total approved":"None over total approved"),"Spent more than the budget set at the start of the year. Parliament can approve more funding during the year.",""],
+    ["Over budget · FY 2025–26",over5+" of "+D.length,fPill(over5>D.length/2?"off":"watch",overAuth5?overAuth5+" over total approved":"None over total approved"),"Spent more than the budget set at the start of the year. Parliament can approve more funding during the year.",fGauge(over5/D.length*100,over5>D.length/2?"off":"watch","Departments over starting budget","of departments")],
     ["Approved but not spent · FY 2025–26",fBk(S5.lapsed),fPill("neu",fPf(S5.used/S5.auth*100)+"% of total approved was spent"),"Parliament approved "+fB(S5.auth)+" in total, including funding added during the year",fGauge(S5.used/S5.auth*100,"ok","Spent vs total approved","of total approved")],
     ["Goals met · FY 2025–26",fN(K5.m)+" of "+fN(K5.m+K5.n),fPill(cl5,fN(K5.n)+" not met"),fN(K5.u)+" more not yet measurable or not rated",fGauge(q5,cl5,"Goals met","of goals rated")]
    ].map(fCard).join("")}</div>`,
    y24:`<div class="dsh-kh">FY 2024–25 · final results (April 1, 2024 – March 31, 2025)<span>Treasury Board open data and the audited Public Accounts of Canada 2025.</span></div>
    <div class="dsh-kpis k4f" aria-label="FY 2024–25 summary">${[
-    ["Spent · FY 2024–25",fBk(A),fPill(A>P?"off":"ok",(A>P?"Over budget +":"Under budget −")+fB(Math.abs(A-P))),"Start-of-year budget "+fB(P)+" · "+have.length+" departments in the open data",fGauge(A/P*100,A>P?"off":"ok","Spent vs budget","of start-of-year budget")],
-    ["Departments over budget · FY 2024–25",over24+" of "+have.length,fPill(over24>have.length/2?"off":"watch",overAuth24?overAuth24+" over total approved":"None over total approved"),"Spent more than the budget set at the start of the year. Parliament can approve more funding during the year.",""],
+    ["Spent · FY 2024–25",fBk(A),fPill(A>P?"off":"ok",(A>P?"Over budget +":"Under budget −")+fB(Math.abs(A-P))),"Start-of-year budget "+fB(P)+" · "+have.length+" departments in the open data",fGauge(A/P*100,A>P?"off":"ok","Spent vs budget","of starting budget")],
+    ["Over budget · FY 2024–25",over24+" of "+have.length,fPill(over24>have.length/2?"off":"watch",overAuth24?overAuth24+" over total approved":"None over total approved"),"Spent more than the budget set at the start of the year. Parliament can approve more funding during the year.",fGauge(over24/have.length*100,over24>have.length/2?"off":"watch","Departments over budget","of departments")],
     PA?["Approved but not spent · FY 2024–25",fBk(PA.lapsed),fPill("neu",fPf(PA.used/PA.auth*100)+"% of total approved was spent"),"Parliament approved "+fB(PA.auth)+" in total, including funding added during the year",fGauge(PA.used/PA.auth*100,"ok","Spent vs total approved","of total approved")]:["Approved but not spent · FY 2024–25","—",fPill("neu","Not available"),"",""],
     ["Goals met · FY 2024–25",fN(C.m)+" of "+fN(C.m+C.n),fPill(tp>=75?"ok":tp>=50?"watch":"off",fN(C.n)+" not met"),fN(C.u)+" more not yet measurable or not rated",fGauge(tp,tp>=75?"ok":tp>=50?"watch":"off","Goals met","of goals rated")]
    ].map(fCard).join("")}</div>`
@@ -482,7 +492,8 @@ function fedDept(id,tab0){
      <div class="src">Source: ${fA(FSC_SRC.rbpo)} · ${rep("2026","Goals","2026–27 Departmental Plan")}</div>`;})(),
    y25:(()=>{const e=est25Block(d), T=typeof PA25_TOT!=="undefined"&&PA25_TOT[d.id];
      const X25=Object.assign({},PA25_DATA[d.id]||{}), s25=typeof se25Supp==="function"?se25Supp(d.id):null; if(s25){ X25.supp=s25; X25.srcSupp=SE25_SRC; X25.srcPA=X25.srcPA||PA25_SRC; }
-     const pa=T?paBlock(d,null,{a:T,X:X25,src:PA25_SRC,pp:"",fy:"FY 2025–26"}):null;
+     const R5g=typeof DRR25!=="undefined"&&DRR25[d.id]?DRR25[d.id].goals.reduce((c,g)=>{if(g.s==="met")c.m++;else if(g.s==="not met")c.n++;else c.u++;return c;},{m:0,n:0,u:0}):null;
+     const pa=T?paBlock(d,null,{a:T,X:X25,src:PA25_SRC,pp:"",fy:"FY 2025–26",g:R5g}):null;
      const meA=e&&typeof EST25!=="undefined"&&EST25[d.id]?EST25[d.id].A.reduce((t,r)=>t+r[r.length-1],0):null, nb=T&&meA!=null?meA-T.main:0;
      const bud=e?e.bud.replace("</div></details>",(Math.abs(nb)>=5e4?`<p class="note">The Main Estimates above also include ${fB(nb)} for loans, investments and advances (non-budgetary). The Public Accounts count these separately, so the budget used on this page is ${fB(T.main)}.</p>`:"")+"</div></details>"):"";
      return `<p class="fynote">${FYR(2025)}. Final results: audited Public Accounts, tabled Nov 6, 2026. Click a section to open it.</p>`+(d.id===20?`<div class="why"><b>Auditor General.</b> For the 23rd year in a row, the audit of the Government of Canada's FY 2025–26 financial statements raised concerns about National Defence's inventory accounting. The errors understated the government's annual deficit by an estimated $751M. ${fA(FED_OAG26)}</div>`:"")+(pa?pa.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+pa.fund+bud+pa.supp+pa.adj+pa.prev+pa.tot+qfrBlock(d)+`</div>`:(e?e.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+e.fund+e.bud+e.supp+e.adj+e.tot+`</div>`:""))+`<h4 class="fgrp">Plan</h4>${d.tabNotes&&d.tabNotes.y25?`<div class="why"><b>${fEsc(d.tabNotes.y25[0])}.</b> ${fEsc(d.tabNotes.y25[1])}</div>`:""}<div class="dsh-kpis k2">${[

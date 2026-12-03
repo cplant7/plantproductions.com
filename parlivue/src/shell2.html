@@ -617,7 +617,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 @media (max-width:620px){.roll.frow>summary{grid-template-columns:30px minmax(0,1fr) 22px}.framt{grid-column:2;text-align:left;font-size:14px}.frow .rollc{grid-row:1;grid-column:3}}
 .fgrpt th,.fgrpt td{padding-top:4px!important;padding-bottom:4px!important;font-size:14px}.fgrpt tr.fgh th{text-align:left!important;background:var(--faint);font:700 15px var(--f-body,inherit);padding-top:10px}.fgrpt th.fgp{padding-left:22px;font-weight:500}.fgrpt tr.fgs th,.fgrpt tr.fgs td{font-weight:700;border-top:1px solid var(--rule)}
 .sct.fexp td:not(.fwhy2){text-align:right;white-space:nowrap}.sct.fexp th[scope=col]{text-align:right}.sct.fexp th[scope=col]:nth-child(-n+2){text-align:left}
-.dgauge.neu .gf{stroke:var(--ink)}.dgauge.watch .gf{stroke:var(--yel)}
+.dgauge.watch .gf{stroke:var(--yel)}
 #fedscore .why .src{margin-top:8px!important}
 .fbridge tr.fsub th{padding-left:28px;font-weight:400;color:var(--muted)}.fbridge tr.fsub td{color:var(--muted)}
 .fedhow .steps li{max-width:none}.fedhow .steps li.yrhl{background:#fff4c2;border-left:4px solid #d4a400;padding:8px 12px;border-radius:6px}
@@ -933,7 +933,7 @@ details.about>div{margin-top:10px}
 .ddmenu.pvportal button{min-height:40px!important;padding:4px 6px!important;margin:0!important;font-size:15px!important}
 /* dashboard v5: current-year strip on top, actual-vs-plan cards in each year */
 .dsh-kpis.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:1280px){.dsh-kpis.k5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1000px){.dsh-kpis.k5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:620px){.dsh-kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 div.dkpi{cursor:default} div.dkpi:hover{background:none}
 .dsh-kh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font:700 15px var(--f-body);color:var(--ink);margin-bottom:-6px}
@@ -999,7 +999,7 @@ div.dkpi{cursor:default} div.dkpi:hover{background:none}
 .sct tr.fwhy td b{color:var(--ink);font-weight:600}
 /* Nov 30, 2026 readability pass: pills wrap instead of overlapping; gauges say what they measure against; summary cards stack on phones */
 .dpill{white-space:normal;max-width:100%}
-.dgauge .dgcap{font:500 11px/1.2 var(--f-body);color:var(--muted);margin-top:2px;text-align:center}
+.dgauge .dgcap{font:500 11px/1.2 var(--f-body);color:var(--muted);margin-top:2px;text-align:center;white-space:nowrap}
 .dsh-kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dsh-kpis.k4f{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:900px){.dsh-kpis.k4f{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1069,6 +1069,9 @@ footer.sitefoot{max-width:none;font-size:11.5px;line-height:1.5}
 .dsh-rail button[aria-selected="true"]>span{color:var(--brass)}
 .dsh-rail button:focus-visible{outline:3px solid var(--brass-2);outline-offset:2px}
 @media (max-width:640px){.dsh-rail button{min-width:0;flex:1 1 calc(50% - 12px);padding:12px 14px}.dsh-rail button>span{font-size:18px}}
+/* Dec 3, 2026: gauges look the same everywhere: one neutral colour, a caption under each, and an empty track where a card has no percentage */
+.dgauge.none .gt{stroke:var(--rule)} .dgauge.none b{color:var(--muted)}
+.dkpi{display:flex;flex-direction:column} .dkpi .dgauge{margin-top:auto;padding-top:8px}
 </style>
 
 <div class="wrap">

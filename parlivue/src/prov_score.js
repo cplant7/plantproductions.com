@@ -559,7 +559,7 @@ function pscOverview(id){
     const over=R.filter(m=>m.T[4]>m.T[0]+500).length, overT=R.filter(m=>m.T[4]>m.T[3]+500).length;
     const cards=[
       ["Spent · "+Yr.lab,fB(a),sp.pill,"Budget was "+fB(b)+" · total approved "+fB(t),fGauge(a/b*100,sp.cls==="up"?"off":"ok","Spent vs budget")],
-      ["Over budget · "+Yr.lab,over+" of "+R.length,fPill(over>R.length/2?"off":"watch",Math.round(over/R.length*100)+"%"),"Spent more than the start-of-year budget · "+overT+" spent more than the total approved",""],
+      ["Over budget · "+Yr.lab,over+" of "+R.length,fPill(over>R.length/2?"off":"watch",Math.round(over/R.length*100)+"%"),"Spent more than the start-of-year budget · "+overT+" spent more than the total approved",fGauge(over/R.length*100,over>R.length/2?"off":"watch","Over budget","of "+G.unit.split(" ")[0])],
       ["Approved but not spent · "+Yr.lab,fB(Math.max(t-a,0)),fPill("neu",fPf(a/t*100)+"% of total approved was spent"),"Total approved "+fB(t),fGauge(a/t*100,"ok","Spent vs total approved")]];
     if(latest) cards.push([(dA<0?"Deficit":"Surplus")+" · "+(G.gov.yl||"FY 2025–26"),fB(Math.abs(dA)),fPill(dA>=dB?"ok":"off",dA>=dB?"Better than budget by "+fB(dA-dB):"Worse than budget by "+fB(dB-dA)),"Budget plan: "+(dB<0?"a "+fB(Math.abs(dB))+" deficit":"a "+fB(dB)+" surplus")+" (whole government)",""]);
     const rows=R.map(m=>{const s=fSpend(m.T[0],m.T[4]);return `<tr>${nm(m.k,m.n)}<td>${fB(m.T[0])}</td><td>${fB(m.T[3])}</td><td>${fB(m.T[4])}</td><td class="vcell ${s.cls}">${m.T[0]?vsSgn(m.T[4]-m.T[0],fB)+" <small>"+vsP(s.pc)+"</small>":'<span class="muted">No budget</span>'}</td></tr>`;}).join("");
@@ -575,9 +575,9 @@ function pscOverview(id){
     const R=G.y27.rows, ch=e26?(e27-e26)/e26*100:0;
     const rows=R.map(r=>{const c=r.T[1]?(r.T[0]-r.T[1])/r.T[1]*100:null;return `<tr>${nm(r.k,r.n)}<td>${fB(r.T[0])}</td><td>${r.T[1]?fB(r.T[1]):'<span class="muted">—</span>'}</td><td>${c!=null?vsP(c):'<span class="muted">New</span>'}</td></tr>`;}).join("");
     return `<div class="dsh-kh">FY 2026–27 · this year (${pvFYrange("2026")})<span>Plans only: results for this year come out in fall 2027.</span></div>
-     <div class="dsh-kpis k2" aria-label="FY 2026–27 summary">${[
-      ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26?"+":"−")+Math.abs(ch).toFixed(1)+"% vs "+(G.y27.prevLab||"FY 2025–26")),"2026–27 Estimates, "+G.unit+" total",""],
-      ["Change · FY 2026–27",(e27>=e26?"+":"−")+fB(Math.abs(e27-e26)),fPill("neu","vs "+(G.y27.prevLab||"FY 2025–26")),"Difference between the two budgets in the 2026–27 Estimates",""]].map(fCard).join("")}</div>
+     <div class="dsh-kpis k4f" aria-label="FY 2026–27 summary">${[
+      ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26?"+":"−")+Math.abs(ch).toFixed(1)+"% vs "+(G.y27.prevLab||"FY 2025–26")),"2026–27 Estimates, "+G.unit+" total · "+(e27>=e26?"+":"−")+fB(Math.abs(e27-e26))+" change",fGauge(100,"neu","Budget","planned")],
+      ...fZeroCards(R.length,G.unit,"in the Public Accounts (2027)")].map(fCard).join("")}</div>
      <div class="sctwrap"><table class="sct fedtbl"><caption>${R.length} ${G.unit} · FY 2026–27 · select one for its dashboard</caption><thead><tr><th scope="col">${unitS}</th><th scope="col">Budget<small class="fth">FY 2026–27</small></th><th scope="col">Compared with<small class="fth">${fEsc(G.y27.prevLab||"FY 2025–26")}</small></th><th scope="col">Change</th></tr></thead><tbody>${rows}
       <tr class="tot"><th scope="row">Total</th><td>${fB(e27)}</td><td>${fB(e26)}</td><td>${vsP(ch)}</td></tr></tbody></table></div>
      <div class="src">Source: ${fA(G.y27.src)}</div>`;
@@ -635,7 +635,7 @@ function pscMin(id,i){
   const cards=`<div class="dsh-kh"><span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year below to see more.</span></div>`;
   const b1=pscBlock(G,m,L), b0=m25?pscBlock(G,m25,G.y25):null;
   const y27=e?`<p class="fynote">FY 2026–27: April 1, 2026 – March 31, 2027. Spending is reported after the year ends (fall 2027). Click a section to open it.</p>
-     <div class="dsh-kpis k3">${[["A · Budget",fB(e.T[0]),fPill("neu","Estimates"),"",fGauge(100,"neu","Budget")],["Change from FY 2025–26",pscSg(e.T[0]-e.T[1]),fPill("watch","vs "+G.y27.prevLab),"",""],["Spent","—",fPill("watch","Not known yet"),"",""]].map(fCard).join("")}</div>
+     <div class="dsh-kpis k3">${[["A · Budget",fB(e.T[0]),fPill("neu","Estimates"),"",fGauge(100,"neu","Budget")],["Change from FY 2025–26",pscSg(e.T[0]-e.T[1]),fPill("watch","vs "+G.y27.prevLab),"",""],["Spent","$0.0M",fPill("watch","Not known yet"),"Reported after the year ends",fGauge(0,"neu","Spent vs budget")]].map(fCard).join("")}</div>
      <h4 class="fgrp">Financials</h4><div class="fstack">${fRoll("A","bk","Budget","Estimates"+(e.P.length||e.P2?", by program":""),fB(e.T[0]),"",
        (e.P.length?pscTbl("A · Budget by program, FY 2026–27",["Program",G.y27.prevLab,"FY 2026–27","Change"],e.P.map(r=>`<tr><td>${fEsc(r[0])}</td>${fCol(r[2],"")}${fCol(r[1],"")}${fCol(r[1]-r[2],"cau")}</tr>`),`<tr class="tot"><th scope="row">Total</th>${fCol(e.T[1],"")}${fCol(e.T[0],"")}${fCol(e.T[0]-e.T[1],"cau")}</tr>`):"")
        +(e.P2?pscTbl("Total expense by program, FY 2026–27 (voted and non-voted)",["Program",G.y27.prevLab,"FY 2026–27","Change"],e.P2.map(r=>`<tr><td>${fEsc(r[0])}</td>${fCol(r[2],"")}${fCol(r[1],"")}${fCol(r[1]-r[2],"cau")}</tr>`),`<tr class="tot"><th scope="row">Total expense</th>${fCol(e.T2[1],"")}${fCol(e.T2[0],"")}${fCol(e.T2[0]-e.T2[1],"cau")}</tr>`):"")
