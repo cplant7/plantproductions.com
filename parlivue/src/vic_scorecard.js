@@ -251,7 +251,7 @@ function vicYearPanel(){
     ["Overage not in the operating budget","Expenses were above the Financial Plan, mostly amortization and capital maintenance, which the operating budget leaves out.",""],
     ["Grants","Grants from other governments came in below plan.",""]]]
   ],[fA(VSC_S.ar25),fA(VSC_S.fp25),fA(VSC_S.ocp),fA(VSC_S.pool),fA(VSC_S.elec26),fA(VSC_S.amal)].join(" · "));
-  return cGrp("What happened in 2025",[fRoll("i","bs","What happened in 2025","Highlights: key events and results against plan","39% of capital plan","up",body)]);
+  return `<div class="fstack">${[fRoll("i","bs","What happened in 2025","Highlights: key events and results against plan","39% of capital plan","up",body)].join("")}</div>`;
 }
 function renderVicScore(){
   const el=document.getElementById("vicscore"); if(!el||el.dataset.done) return; el.dataset.done="1";

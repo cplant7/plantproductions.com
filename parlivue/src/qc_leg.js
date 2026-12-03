@@ -5,9 +5,11 @@
 const QC_S={
  mla:["Assemblée nationale du Québec: Députés (read Dec 1 2026)","https://www.assnat.qc.ca/fr/deputes/index.html"],
  roles:["Assemblée nationale du Québec: Liste des députés et de leurs fonctions","https://www.assnat.qc.ca/fr/deputes/rapport-liste-depute.html"],
- plan:["Assemblée nationale du Québec: Députés (no seating plan for the 44th legislature found)","https://www.assnat.qc.ca/fr/deputes/index.html"],
+ plan:["Assemblée nationale du Québec: documents tabled Dec 1 and 2, 2026 (no seating plan for the 44th legislature yet)","https://www.assnat.qc.ca/en/travaux-parlementaires/assemblee-nationale/44-1/journal-debats/20261202so/documents-deposes.html"],
  pres:["Gouvernement du Québec (CNW): 44e législature, élection de la présidence et des membres de la vice-présidence (Dec 1 2026)","https://www.quebec.ca/nouvelles/actualites/details/44e-legislature-de-lassemblee-nationale-du-quebec-election-de-la-presidence-et-des-membres-de-la-vice-presidence-73282"],
- qs:["Radio-Canada: Québec solidaire n’a pas encore obtenu son statut de groupe parlementaire reconnu (Nov 2026)","https://ici.radio-canada.ca/article/info/2302220/quebec-solidaire-statut-groupe-parlementaire"],
+ qs:["Le Devoir: Québec solidaire aura un budget amputé de moitié (Nov 24, 2026)","https://www.ledevoir.com/politique/quebec/1027406/quebec-solidaire-aura-budget-ampute-moitie"],
+ sm:["Secrétariat aux emplois supérieurs: Coordonnées au sein des ministères, sous-ministres (Nov 11, 2026, PDF)","https://cdn-contenu.quebec.ca/cdn-contenu/adm/org/secretariat-emplois-superieurs/publications/adresses-sm-sma.pdf"],
+ sgce:["Gouvernement du Québec: Nominations du Conseil des ministres, Frédéric Guay secrétaire général et greffier du Conseil exécutif from Oct 15, 2026","https://www.quebec.ca/nouvelles/actualites/details/nominations-du-conseil-des-ministres-1-72673"],
  cab:["Gouvernement du Québec: Conseil des ministres (updated Nov 3 2026)","https://www.quebec.ca/premier-ministre/equipe/conseil-des-ministres"],
  cabpdf:["Gouvernement du Québec: Conseil des ministres, Nov 2 2026 (PDF)","https://cdn-contenu.quebec.ca/cdn-contenu/premier-ministre/equipe/conseil-ministre/conseil-ministres.pdf"],
  lg:["Gouvernement du Québec: Manon Jeannotte appointed 30th Lieutenant Governor of Quebec","https://www.quebec.ca/en/news/actualites/detail/the-honourable-jmichel-doyon-congratulates-manon-jeanotte-on-her-appointment-as-30th-lieutenant-governor-of-quebec-52675"],
@@ -160,31 +162,32 @@ const QC_MIN=[
  {id:"perry",name:"Méganne Perry Mélançon",title:"Ministre de la Famille et de la Jeunesse; Ministre responsable des Sports et des Loisirs; Ministre responsable de la région de la Gaspésie–Îles-de-la-Madeleine",links:["fam"]},
  {id:"savard",name:"Simon-Pierre Savard-Tremblay",title:"Ministre responsable des Relations avec les Premières Nations et les Inuit",links:[]},
  {id:"pforget",name:"Camille Pellerin-Forget",title:"Ministre responsable des Institutions démocratiques; Ministre déléguée à la Santé mentale et aux Services sociaux; Ministre responsable de la région de l'Outaouais",links:["sante"]},
- {id:"richard",name:"Meggie Richard",title:"Ministre responsable des Régions et de l'Occupation du territoire; Ministre responsable de la région de la Côte-Nord",links:[]},
+ {id:"richard",name:"Meggie Richard",title:"Ministre responsable des Régions et de l'Occupation du territoire; Ministre responsable de la région de la Côte-Nord",links:["mun"]},
  {id:"dastous",name:"Sébastien D'Astous",title:"Ministre délégué à l'Efficacité gouvernementale et à l'Allègement réglementaire de l'État; Ministre responsable de la région de l'Abitibi-Témiscamingue et de la région du Nord-du-Québec",links:[]},
  {id:"nguyen",name:"Anne Nguyen",title:"Ministre déléguée à l'Intelligence artificielle et au Numérique; Ministre responsable de la région des Laurentides",links:[]}
 ];
-/* Portfolios named after each minister's official title. Department names and deputy ministers (sous-ministres) were not checked. */
+/* Portfolios: the 18 ministries plus the Conseil exécutif, as the 19 sections of the Secrétariat aux emplois supérieurs list (Nov 11, 2026), which also gives each deputy minister (sous-ministre).
+   The Québec Portfolios Scorecard has 25 rows because it follows the Public Accounts for FY 2025–26, before the October 2026 reorganization. */
 const QC_OUT=[
- {id:"exec",abbr:"MCE",name:"Conseil exécutif",heads:[]},
- {id:"imm",abbr:"IMM",name:"Immigration et Intégration",heads:[]},
- {id:"fin",abbr:"FIN",name:"Finances",heads:[]},
- {id:"eco",abbr:"DEIE",name:"Développement économique, Innovation et Énergie",heads:[]},
- {id:"sct",abbr:"SCT",name:"Conseil du trésor et Administration gouvernementale",heads:[]},
- {id:"sante",abbr:"SANTÉ",name:"Santé, Prévention et Aînés",heads:[]},
- {id:"edu",abbr:"ÉDU",name:"Éducation nationale",heads:[]},
- {id:"cul",abbr:"CULT",name:"Culture, Patrimoine, Communications et Langue française",heads:[]},
- {id:"jus",abbr:"JUS",name:"Justice",heads:[]},
- {id:"tra",abbr:"TMD",name:"Transports et Mobilité durable",heads:[]},
- {id:"mun",abbr:"MAM",name:"Affaires municipales",heads:[]},
- {id:"es",abbr:"ES",name:"Enseignement supérieur",heads:[]},
- {id:"env",abbr:"ENV",name:"Environnement, Lutte contre les changements climatiques, Protection de la biodiversité, Faune et Parcs",heads:[]},
- {id:"sec",abbr:"SI",name:"Sécurité intérieure",heads:[]},
- {id:"rnf",abbr:"RNF",name:"Ressources naturelles et Forêts",heads:[]},
- {id:"agr",abbr:"MAPAQ",name:"Agriculture, Pêcheries et Alimentation",heads:[]},
- {id:"ri",abbr:"RIFCE",name:"Relations internationales, Francophonie et Commerce extérieur",heads:[]},
- {id:"tess",abbr:"TESS",name:"Travail, Emploi et Solidarité sociale",heads:[]},
- {id:"fam",abbr:"FAM",name:"Famille et Jeunesse",heads:[]}
+ {id:"exec",abbr:"MCE",name:"Conseil exécutif",heads:[{name:"Frédéric Guay",role:"Secrétaire général et greffier du Conseil exécutif",src:"sm"}]},
+ {id:"imm",abbr:"IMM",name:"Immigration et Intégration",heads:[{name:"Karine Dumont",role:"Sous-ministre",src:"sm"}]},
+ {id:"fin",abbr:"FIN",name:"Finances",heads:[{name:"Julie Gingras",role:"Sous-ministre",src:"sm"}]},
+ {id:"eco",abbr:"DEIE",name:"Développement économique, Innovation et Énergie",heads:[{name:"Mathieu Gervais",role:"Sous-ministre",src:"sm"}]},
+ {id:"sct",abbr:"SCT",name:"Conseil du trésor et Administration gouvernementale",heads:[{name:"Julie Blackburn",role:"Secrétaire du Conseil du trésor",src:"sm"}]},
+ {id:"sante",abbr:"SANTÉ",name:"Santé, Prévention et Aînés",heads:[{name:"Martin Beaumont",role:"Sous-ministre",src:"sm"}]},
+ {id:"edu",abbr:"ÉDU",name:"Éducation nationale",heads:[{name:"Carole Arav",role:"Sous-ministre",src:"sm"}]},
+ {id:"cul",abbr:"CULT",name:"Culture, Patrimoine, Communications et Langue française",heads:[{name:"Stéphan La Roche",role:"Sous-ministre",src:"sm"}]},
+ {id:"jus",abbr:"JUS",name:"Justice",heads:[{name:"Benoit Dagenais",role:"Sous-ministre et sous-procureur général",src:"sm"}]},
+ {id:"tra",abbr:"TMD",name:"Transports et Mobilité durable",heads:[{name:"Valérie Maltais",role:"Sous-ministre",src:"sm"}]},
+ {id:"mun",abbr:"MAM",name:"Affaires municipales, Régions et Occupation du territoire",heads:[{name:"Katia Petit",role:"Sous-ministre",src:"sm"}]},
+ {id:"es",abbr:"ES",name:"Enseignement supérieur",heads:[{name:"Danièle Cantin",role:"Sous-ministre",src:"sm"}]},
+ {id:"env",abbr:"ENV",name:"Environnement, Lutte contre les changements climatiques, Protection de la biodiversité, Faune et Parcs",heads:[{name:"Jessy Baron",role:"Sous-ministre",src:"sm"}]},
+ {id:"sec",abbr:"SI",name:"Sécurité intérieure",heads:[{name:"Yan Paquette",role:"Sous-ministre",src:"sm"}]},
+ {id:"rnf",abbr:"RNF",name:"Ressources naturelles et Forêts",heads:[{name:"Isabelle Merizzi",role:"Sous-ministre",src:"sm"}]},
+ {id:"agr",abbr:"MAPAQ",name:"Agriculture, Pêcheries et Alimentation",heads:[{name:"Éric Ducharme",role:"Sous-ministre",src:"sm"}]},
+ {id:"ri",abbr:"RIFCE",name:"Relations internationales, Francophonie et Commerce extérieur",heads:[{name:"Pierre-Luc Desgagné",role:"Sous-ministre",src:"sm"}]},
+ {id:"tess",abbr:"TESS",name:"Travail, Emploi et Solidarité sociale",heads:[{name:"Annick Laberge",role:"Sous-ministre",src:"sm"}]},
+ {id:"fam",abbr:"FAM",name:"Famille et Jeunesse",heads:[{name:"Julie Bissonnette",role:"Sous-ministre",src:"sm"}]}
 ];
 const QC_OFFICERS=[
  {role:"Vérificateur général (Auditor General)",name:null,what:"Audits how the government spends public money.",src:QC_S.mla},
@@ -201,7 +204,7 @@ CH.qcleg.members=QC_RAW.split("\n").map((l,i)=>{ const [n,r,p]=l.split("|"); ret
 CH.qcleg.summary=(c,total)=>{ const gov=c.pq||0, others=total-gov;
   return [`<div class="hsub"><span class="majtag">PQ minority</span> <b>${gov}</b> of ${total} seats · ${64-gov} short of the 64 needed for a majority</div>`,
    `<div class="majbtn static"><span class="kicker">Seats short of a majority</span><span class="bign">${64-gov}</span><span class="src">The government needs votes from other parties to pass bills and keep confidence. The other parties hold ${others} seats. The President of the Assembly, elected December 1, 2026, is a PQ MNA.</span></div>
-    <dl class="kv"><dt>Premier</dt><dd>Paul St-Pierre Plamondon</dd><dt>Leader of the Official Opposition</dt><dd>Charles Milliard</dd><dt>President</dt><dd>Jean-François Arsenault</dd><dt>Groups</dt><dd>PQ government · PLQ Official Opposition · PCQ second opposition group · QS listed as independents</dd><dt>Election</dt><dd>October 5, 2026</dd></dl>`]; };
+    <dl class="kv"><dt>Premier</dt><dd>Paul St-Pierre Plamondon</dd><dt>Leader of the Official Opposition</dt><dd>Charles Milliard</dd><dt>President</dt><dd>Jean-François Arsenault</dd><dt>Groups</dt><dd>PQ government · PLQ Official Opposition · PCQ second opposition group · QS third opposition group, by agreement among the parties</dd><dt>Election</dt><dd>October 5, 2026</dd></dl>`]; };
 // no seating plan: lay seats out by party, government on the President's right
 CH.qcleg.cabOrder={}; QC_MIN.forEach((m,k)=>CH.qcleg.cabOrder[m.name]=k);
 chLayout(CH.qcleg);
@@ -211,17 +214,17 @@ const QC_T=(x,y)=>[-340-y, (x-QC_MID)*0.86-12]; // compressed vertically so 127 
 const QC_CFG={id:"qcleg",pre:"qc",region:"Québec",capital:"Québec City",gov:"pq",govName:"Parti Québécois",
   MIN:QC_MIN,OUT:QC_OUT,execId:"exec",execLabel:"Conseil exécutif",LG:{name:"Manon Jeannotte",title:"Lieutenant Governor of Quebec (30th)",src:QC_S.lg},
   OFFICERS:QC_OFFICERS,offTitle:"Persons designated by the National Assembly",S:QC_S,minTitle:"Portfolios",minNoun:"Portfolio",dirLbl:"Ministers lead portfolios",
-  minSub:"Named after each minister's official title. Departments and deputy ministers not yet checked.",
+  minSub:"18 ministries, each run day to day by a deputy minister (sous-ministre). Not counted: the Conseil exécutif, the Premier's own department.",
   premier:{name:"Paul St-Pierre Plamondon",place:"Camille-Laurin",lede:"Leader of the Parti Québécois. Premier ministre; also Ministre responsable de la Lutte contre l'itinérance. Sworn in as Québec's 34th premier on October 21, 2026."},
-  sec:{name:"Secrétaire général du Conseil exécutif",title:"Head of the public service",l1:"Secrétaire général",l2:"CONSEIL EXÉCUTIF",src:QC_S.cab,
-    lede:"Supports the Premier and Cabinet and leads the deputy ministers. The current holder was not confirmed in the sources checked for this page."},
+  sec:{name:"Frédéric Guay",title:"Secrétaire général et greffier du Conseil exécutif",l1:"Secrétaire général",l2:"CONSEIL EXÉCUTIF",src:QC_S.sgce,
+    lede:"Secrétaire général et greffier du Conseil exécutif since October 15, 2026: Québec's top public servant. Supports the Premier and Cabinet and leads the deputy ministers."},
   oppLeader:"Charles Milliard",oppLeaderTitle:"Leader of the Official Opposition",
   roles:{"Charles Milliard":"Chef de l'opposition officielle","Éric Duhaime":"Chef du deuxième groupe d'opposition","André Fortin":"Leader parlementaire de l'opposition officielle","Maïté Blanchette Vézina":"Leader parlementaire du deuxième groupe d'opposition","William Fradette":"Whip en chef du gouvernement","Stéphane Handfield":"Leader parlementaire adjoint du gouvernement","Madwa-Nika Cadet":"Whip en chef de l'opposition officielle","Renaud Labrecque":"Whip du deuxième groupe d'opposition","Nadine Le Gal":"Présidente du caucus du gouvernement","Frantz Benjamin":"Troisième vice-président de l'Assemblée","Jean-François Arsenault":"Président de l'Assemblée nationale","Nathalie Boisclair":"Première vice-présidente de l'Assemblée","Pier-Luc Bujold":"Deuxième vice-président de l'Assemblée"},
   notes:{"Charles Milliard":"Leads the Quebec Liberal Party, the Official Opposition (39 seats).","Éric Duhaime":"Leads the Conservative Party of Quebec, the second opposition group (19 seats).",
     "Nadine Le Gal":"Also sits on the Conseil des ministres as chair of the government caucus, without a ministry.",
     "Jean-François Arsenault":"Elected President of the National Assembly by the MNAs at the opening sitting of the 44th legislature on December 1, 2026. Succeeds Nathalie Roy, President since November 29, 2022.",
     "Nathalie Boisclair":"Elected First Vice-President of the Assembly on December 1, 2026.","Pier-Luc Bujold":"Elected Second Vice-President of the Assembly on December 1, 2026.","Frantz Benjamin":"Elected Third Vice-President of the Assembly on December 1, 2026."},
-  memberLede:{qs:"Sits with Québec solidaire. The Assembly's member list shows Québec solidaire's 9 MNAs under Independents. A party is recognized as a parliamentary group with 12 MNAs or 20% of the vote; talks on recognizing Québec solidaire were still under way when the legislature opened on December 1, 2026."},
+  memberLede:{qs:"Sits with Québec solidaire. A party is recognized as a parliamentary group with 12 MNAs or 20% of the vote; Québec solidaire has 9. In late November 2026 the parties agreed to recognize it as the third opposition group, with a parliamentary leader but no whip and a research budget of $1.5 million, down from $3.1 million. As of December 2, 2026, the Assembly's member list still showed its 9 MNAs under Independents."},
   noteSrc:{"Charles Milliard":QC_S.roles,"Éric Duhaime":QC_S.roles,"Nadine Le Gal":QC_S.cab,"Jean-François Arsenault":QC_S.pres,"Nathalie Boisclair":QC_S.pres,"Pier-Luc Bujold":QC_S.pres,"Frantz Benjamin":QC_S.pres},
   cabSub:"Chosen by the Premier from PQ MNAs. As listed on quebec.ca, updated November 3, 2026.",
   title:"National Assembly",sub:"127 MNAs, 1 per riding, representing the people of Québec",
@@ -229,8 +232,8 @@ const QC_CFG={id:"qcleg",pre:"qc",region:"Québec",capital:"Québec City",gov:"p
   aisle:[CH.qcleg.X0-20,CH.qcleg.W+20,-28,28],table:null,sideLbl:{gov:[0,85],opp:[0,-85]},cx:-340,titleX:-340,titleY:QC_T(CH.qcleg.X0-80,0)[1]-140,bot:QC_T(CH.qcleg.W,0)[1]+30,lineX:[-560,-120],deskW:30,deskH:24,
   confPath:(m,px,py)=>{ const top=QC_T(CH.qcleg.X0-80,0)[1], hy=top-34, vx=-340; return {d:`M${m.px+14},${m.py} L${vx-14},${m.py} Q${vx},${m.py} ${vx},${m.py-14} L${vx},${hy+14} Q${vx},${hy} ${vx+14},${hy} L${px-120},${hy} C${px-95},${hy} ${px-100},${py} ${px-76},${py}`,lx:-300,ly:hy-30}; },
   placeNoun:"riding",placeNounPl:"ridings",lastElection:"October 5, 2026",planDate:"(no published plan)",
-  planNote:"No seating plan for the 44th legislature was available, so seats are grouped by party: government on the President's right, opposition on the left. Positions within each group are approximate.",
-  foldNote:"Members from the Assemblée nationale list read December 2, 2026; President and vice-presidents elected December 1, 2026. Cabinet from quebec.ca, updated November 3, 2026; titles are the official French titles. Deputy ministers not yet checked.",
+  planNote:"The Assembly had not tabled a seating plan for the 44th legislature as of December 2, 2026, so seats are grouped by party: government on the President's right, opposition on the left. Positions within each group are approximate.",
+  foldNote:"Members from the Assemblée nationale list read December 2, 2026; President and vice-presidents elected December 1, 2026. Cabinet from quebec.ca, updated November 3, 2026; titles are the official French titles. Deputy ministers from the Secrétariat aux emplois supérieurs list of November 11, 2026.",
   geYear:"2026",LOG:QC_LOG,logSrcs:[QC_S.mla],memberWord:"MNA",asmTitle:"National Assembly",spkTitle:"President",spkRole:"President of the National Assembly",groupSrc:{qs:QC_S.qs},noPlan:true,spkWord:"PRESIDENT",
   steps:["<b>Voters</b> in each of the 127 ridings elected one MNA on October 5, 2026.","The Parti Québécois won the most seats, <b>60 of 127</b>, short of the 64 needed for a majority, and formed a minority government.","<b>Paul St-Pierre Plamondon</b>, as Premier, chose the <b>Conseil des ministres</b>, sworn in on October 21, 2026.","Each minister leads one or more <b>portfolios</b>, which deputy ministers (sous-ministres) run day to day.","The Assembly elected <b>Jean-François Arsenault</b> (PQ, Granby) as its <b>President</b> (Speaker) when the 44th legislature opened on December 1, 2026."]};
 pvWire(QC_CFG);

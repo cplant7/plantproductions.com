@@ -54,7 +54,7 @@ function misYearPanel(){
     ["Tax-funded services","Tax-funded services ended the year with a deficit, covered from the Fiscal Stability Reserve. The City cites winter weather, lower transit ridership, labour costs and lost payments in lieu of taxes.",""],
     ["Transit","Transit ridership was below forecast.",""]]]
   ],[fA(MSC_S.c25),fA(MSC_S.hl25),fA(el26)].join(" · "));
-  return cGrp("What happened in 2025",[fRoll("i","bs","What happened in 2025","Highlights: key events and results against plan","7% over budget","up",body)]);
+  return `<div class="fstack">${[fRoll("i","bs","What happened in 2025","Highlights: key events and results against plan","7% over budget","up",body)].join("")}</div>`;
 }
 const MSC_CARD=[
  {area:"Housing",g:"N",plan:"The Province's housing target for Mississauga: 120,000 new units.",

@@ -288,7 +288,7 @@ function render(key){
     const hr=ds.id==="federal"?RIDING.carney:(ds.hub.riding||null); h=personHead("At the helm",ds.hub.name,ds.party,hr)+`<div class="lede">${ds.hub.title}.</div>`+partySrc(ds.party,hr);
     if(ds.id==="mississauga"){
       h+=`<div class="statgrid"><div class="stat"><b>11</b><span>Ward councillors</span></div><div class="stat"><b>5</b><span>Commissioners</span></div><div class="stat"><b>2</b><span>New to Council</span></div></div>
-        <div class="note">Results certified October 28, 2026. The term runs from November 15, 2026 to November 14, 2030.</div><button class="chipbtn" onclick="show('misscore');window.scrollTo(0,0)">Council Scorecard 2024–2026 →</button>
+        <div class="note">Results certified October 28, 2026. The term runs from November 15, 2026 to November 14, 2030.</div><button class="chipbtn" onclick="show('misscore');window.scrollTo(0,0)">Council Scorecard →</button>
         <h3>Council, 2026 to 2030</h3><ul class="list">${ds.inner.filter(n=>n.role==="mis_council").map(n=>`<li class="item">${go(n.id,n.name)}<span class="rl">${n.riding}${n.isNew?'<span class="newtag">NEW</span>':""}</span></li>`).join("")}</ul>
         <h3>Administration</h3><ul class="list"><li class="item">${go("cm","Geoff Wright")}<span class="rl">City Manager and Chief Administrative Officer</span></li></ul>
         ${roleBox(ds.hub.role)}${srcK("res")}`;
@@ -296,7 +296,7 @@ function render(key){
       h+=`<div class="statgrid"><div class="stat"><b>8</b><span>Councillors</span></div><div class="stat"><b>${ds.outer.filter(o=>o.kind!=="advisory").length}</b><span>Departments & services</span></div><div class="stat"><b>${money(VIC_TOTAL)}</b><span>2026 operating</span></div></div>
         <div class="note">Elected Oct 17, 2026 (official results certified Oct 21, 2026). The new Council's four-year term began at its inauguration on Nov 5, 2026.</div>
         <h3>Council</h3><ul class="list">${ds.inner.filter(n=>n.role==="vic_council").map(n=>`<li class="item">${go(n.id,n.name)}<span class="rl">Councillor${n.isNew?'<span class="newtag">NEW</span>':""}</span></li>`).join("")}</ul>
-        <button class="scorelink" id="toscore">Council Scorecard 2024–2026 ↓</button>
+        <button class="scorelink" id="toscore">Council Scorecard ↓</button>
         ${roleBox(ds.hub.role)}${srcK("elec")}
         <div style="--accent:var(--s-infra)">${budgetBars()}</div>`;
     } else {
