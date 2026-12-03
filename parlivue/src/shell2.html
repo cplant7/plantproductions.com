@@ -1054,6 +1054,18 @@ footer.sitefoot{max-width:none;font-size:11.5px;line-height:1.5}
 .pvybox .pvgov{margin-top:16px}
 @media (max-width:640px){.fyr button{min-width:0;flex:1 1 calc(50% - 12px);padding:12px 14px}.fyr button .fyy{font-size:18px}}
 #fedtblbox > .dsh-kh:first-child{margin-top:4px}
+/* Dec 2, 2026: department and ministry pages use the same big buttons as the overview pages (was a left "Sections" rail) */
+.dsh{grid-template-columns:minmax(0,1fr);gap:6px}
+.dsh-rail{position:static;display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;padding:0;margin:22px 0 16px;border:0;background:none;overflow:visible}
+.dsh-rl{display:none}
+.dsh-rail button{display:flex;flex-direction:column;gap:2px;min-width:150px;padding:14px 18px;border-radius:14px;border:2px solid var(--rule);background:var(--surface);color:var(--ink);white-space:normal;transition:border-color .2s,background .2s}
+.dsh-rail button>span{font:800 22px/1.15 var(--f-mark);letter-spacing:-.01em}
+.dsh-rail button small{display:block;font:500 13px var(--f-body);color:var(--muted)}
+.dsh-rail button:hover{background:var(--surface);border-color:color-mix(in srgb,var(--brass) 60%,var(--rule))}
+.dsh-rail button[aria-selected="true"]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,var(--surface));color:var(--ink)}
+.dsh-rail button[aria-selected="true"]>span{color:var(--brass)}
+.dsh-rail button:focus-visible{outline:3px solid var(--brass-2);outline-offset:2px}
+@media (max-width:640px){.dsh-rail button{min-width:0;flex:1 1 calc(50% - 12px);padding:12px 14px}.dsh-rail button>span{font-size:18px}}
 </style>
 
 <div class="wrap">

@@ -139,7 +139,7 @@ function onGoals(m){
 function onMin(id,tab0){
   const el=document.getElementById("onscore"), m=ONS.find(x=>x.id===id), p=m.pa26, s=fSpend(p.T[0],p.T[4]), e=m.est27;
   const n=onGn(m);
-  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year on the left to see more.</span></div>
+  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year below to see more.</span></div>
    <div class="dsh-kpis k4">${[
     ["Budget · FY 2026–27",e?fB(e.T[0]):"—",e?fPill("neu",(e.T[0]>=e.T[1]?"+":"−")+fB(Math.abs(e.T[0]-e.T[1]))+" vs FY 2025–26"):fPill("neu","Not in Volume 1"),"2026–27 Expenditure Estimates",""],
     ["Spent · FY 2025–26",fB(p.T[4]),p.T[0]?s.pill:fPill("neu","No starting budget"),"Budget was "+fB(p.T[0])+" · total approved "+fB(p.T[3]),p.T[0]?fGauge(p.T[4]/p.T[0]*100,s.cls==="up"?"off":"ok","Spent vs budget"):""],
@@ -148,7 +148,7 @@ function onMin(id,tab0){
   const b26=onPaBlock(p,"FY 2025–26","pa26");
   const b25=m.pa25.map(q=>({q,b:onPaBlock(q,"FY 2024–25","pa25",m.pa25.length>1||q.name!==m.name?q.name:"")}));
   const rows27=c=>(e?e.P[c]:[]).map(r=>`<tr><td>${fEsc(r[0])}</td>${fCol(r[2],"")}${fCol(r[1],"")}${fCol(r[1]-r[2],"cau")}</tr>`);
-  const tabs=[["y27","FY 2026–27","Apr 1, 2026 – Mar 31, 2027 · this year"],["y26","FY 2025–26","Apr 1, 2025 – Mar 31, 2026 · final results"],["y25","FY 2024–25","Apr 1, 2024 – Mar 31, 2025 · final results"]], sel=tab0||"y26";
+  const tabs=[["y27","FY 2026–27","this year: plans"],["y26","FY 2025–26","latest results"],["y25","FY 2024–25","final results"]], sel=tab0||"y26";
   const panes={
    y27:e?`<p class="fynote">FY 2026–27: April 1, 2026 – March 31, 2027. Spending is reported after the year ends, in the Public Accounts (fall 2027). Click a section to open it.</p>
      <div class="dsh-kpis k4">${[["A · Budget",fB(e.T[0]),fPill("neu","Estimates"),"Operating "+fB(e.oc[0][0])+" · capital "+fB(e.oc[1][0]),fGauge(100,"neu","Budget")],["Change from FY 2025–26",onSg(e.T[0]-e.T[1]),fPill("watch","vs FY 2025–26 Estimates"),"",""],["Spent","—",fPill("watch","Not known yet"),"",""]].map(fCard).join("")}</div>
@@ -159,7 +159,7 @@ function onMin(id,tab0){
    y25:b25.length?`<p class="fynote">FY 2024–25: April 1, 2024 – March 31, 2025. Final results from the Public Accounts. Click a section to open it.</p>${m.renamed?`<p class="note">Ontario changed its ministry structure in 2025. ${b25.length>1?"FY 2024–25 figures are shown for the ministries that existed then: "+b25.map(x=>fEsc(x.q.name)).join(" and ")+". Their programs were combined into this ministry.":"FY 2024–25 figures are for the ministry as it was then: the "+fEsc(b25[0].q.name)+"."}</p>`:""}${b25.map(x=>(b25.length>1?x.b.cards:x.b.cards)+x.b.fin).join("")}<p class="note">Goals for FY 2024–25 are reported as the latest results in the 2025–26 plans (see the FY 2025–26 tab).</p>`:`<p class="note">${fEsc(m.new||"No FY 2024–25 results.")}</p>`
   };
   el.innerHTML=`<button class="chipbtn fback">← All 35 ministries and offices</button>`+onHead(m.name,`<p class="pagelede">${m.name}: budget, spending and goals for FY 2024–25 to FY 2026–27.</p>`)+cards+`<div class="dsh">
-    <nav class="dsh-rail" role="tablist" aria-orientation="vertical" aria-label="Ministry sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="odt-${t[0]}" aria-controls="odp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
+    <nav class="dsh-rail" role="tablist" aria-label="Ministry sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="odt-${t[0]}" aria-controls="odp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
     <div class="dsh-main">${tabs.map(t=>`<div role="tabpanel" id="odp-${t[0]}" aria-labelledby="odt-${t[0]}" class="vspane" ${t[0]===sel?"":"hidden"}><h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>${panes[t[0]]}</div>`).join("")}</div></div>`;
   el.querySelector(".fback").onclick=()=>{onOverview(); window.scrollTo(0,el.offsetTop-10);};
   const bs=[...el.querySelectorAll(".dsh-rail button")];

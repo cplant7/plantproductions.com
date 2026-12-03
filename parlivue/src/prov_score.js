@@ -632,7 +632,7 @@ function pscMin(id,i){
   const G=pscGet(id), el=document.getElementById(id), L=G.y26||G.y25, m=L.rows[i], k=m.k;
   const m25=G.y26&&G.y25?G.y25.rows.find(r=>r.k===k):null, e=G.y27.rows.find(r=>r.k===k);
   const s=fSpend(m.T[0],m.T[4]);
-  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year on the left to see more.</span></div>
+  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year below to see more.</span></div>
    <div class="dsh-kpis k3">${[
     ["Budget · FY 2026–27",e?fB(e.T[0]):"—",e?fPill("neu",(e.T[0]>=e.T[1]?"+":"−")+fB(Math.abs(e.T[0]-e.T[1]))+" vs FY 2025–26"):fPill("neu","No direct match"),"2026–27 Estimates",""],
     ["Spent · "+L.lab,fB(m.T[4]),m.T[0]?s.pill:fPill("neu","No starting budget"),"Budget was "+fB(m.T[0])+" · total approved "+fB(m.T[3]),m.T[0]?fGauge(m.T[4]/m.T[0]*100,s.cls==="up"?"off":"ok","Spent vs budget"):""],
@@ -647,16 +647,16 @@ function pscMin(id,i){
        +`<p class="note">${G.y27.note}</p><div class="src">Source: ${fA(G.y27.src)}</div>`)}</div>
      ${G.goals?`<h4 class="fgrp">Goals</h4><p class="note">${G.goals.next}</p>`:`<h4 class="fgrp">Goals</h4><p class="note">Performance measures from the ${G.unit1}'s plan are being added to this page.</p>`}`
     :`<p class="fynote">FY 2026–27: April 1, 2026 – March 31, 2027.</p><p class="note">This ${G.unit1} has no direct match in the 2026–27 Estimates (renamed, merged or reorganized). ${fEsc(G.y27.note)}</p>`;
-  const tabs=[["y27","FY 2026–27","Apr 1, 2026 – Mar 31, 2027 · this year"]];
+  const tabs=[["y27","FY 2026–27","this year: plans"]];
   const panes={y27};
-  if(G.y26){ tabs.push(["y26","FY 2025–26","Apr 1, 2025 – Mar 31, 2026 · final results"]); panes.y26=`<p class="fynote">FY 2025–26: April 1, 2025 – March 31, 2026. Results released in fall 2026. Click a section to open it.</p>${b1.cards}${b1.fin}${m.note?`<p class="note">${fEsc(m.note)}</p>`:""}${pscGoals(G,m)}`; }
-  else tabs.push(["y26","FY 2025–26","Apr 1, 2025 – Mar 31, 2026 · not yet published"]), panes.y26=`<p class="note">${fEsc(G.latestNote||"")}</p>`;
+  if(G.y26){ tabs.push(["y26","FY 2025–26","latest results"]); panes.y26=`<p class="fynote">FY 2025–26: April 1, 2025 – March 31, 2026. Results released in fall 2026. Click a section to open it.</p>${b1.cards}${b1.fin}${m.note?`<p class="note">${fEsc(m.note)}</p>`:""}${pscGoals(G,m)}`; }
+  else tabs.push(["y26","FY 2025–26","not yet published"]), panes.y26=`<p class="note">${fEsc(G.latestNote||"")}</p>`;
   const y25b=G.y26?b0:b1, y25m=G.y26?m25:m;
-  tabs.push(["y25","FY 2024–25","Apr 1, 2024 – Mar 31, 2025 · final results"]);
+  tabs.push(["y25","FY 2024–25","final results"]);
   panes.y25=y25b?`<p class="fynote">FY 2024–25: April 1, 2024 – March 31, 2025. Final results. Click a section to open it.</p>${G.y25.note?`<p class="note">${fEsc(G.y25.note)}</p>`:""}${y25m.y25note?`<p class="note">${fEsc(y25m.y25note)}</p>`:""}${y25m.n!==m.n?`<p class="note">In FY 2024–25 this ${G.unit1} was called ${fEsc(y25m.n)}.</p>`:""}${y25b.cards}${y25b.fin}`:`<p class="note">${G.y25?"No FY 2024–25 results for this "+G.unit1+" (it did not exist in its current form).":"FY 2024–25 results for "+G.prov+" are not on this page yet."}</p>`;
   const sel=G.y26?"y26":"y25";
   el.innerHTML=`<button class="chipbtn fback">← All ${L.rows.length} ${G.unit}</button>`+pscHead(G,m.n,`<p class="pagelede">${fEsc(m.n)}: budget and spending for FY 2024–25 to FY 2026–27.</p>`)+cards+`<div class="dsh">
-    <nav class="dsh-rail" role="tablist" aria-orientation="vertical" aria-label="Sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="pst-${t[0]}" aria-controls="psp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
+    <nav class="dsh-rail" role="tablist" aria-label="Sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="pst-${t[0]}" aria-controls="psp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
     <div class="dsh-main">${tabs.map(t=>`<div role="tabpanel" id="psp-${t[0]}" aria-labelledby="pst-${t[0]}" class="vspane" ${t[0]===sel?"":"hidden"}><h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>${panes[t[0]]}</div>`).join("")}</div></div>`;
   el.querySelector(".fback").onclick=()=>{pscOverview(id); window.scrollTo(0,el.offsetTop-10);};
   const bs=[...el.querySelectorAll(".dsh-rail button")];

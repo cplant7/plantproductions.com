@@ -1054,6 +1054,18 @@ footer.sitefoot{max-width:none;font-size:11.5px;line-height:1.5}
 .pvybox .pvgov{margin-top:16px}
 @media (max-width:640px){.fyr button{min-width:0;flex:1 1 calc(50% - 12px);padding:12px 14px}.fyr button .fyy{font-size:18px}}
 #fedtblbox > .dsh-kh:first-child{margin-top:4px}
+/* Dec 2, 2026: department and ministry pages use the same big buttons as the overview pages (was a left "Sections" rail) */
+.dsh{grid-template-columns:minmax(0,1fr);gap:6px}
+.dsh-rail{position:static;display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;padding:0;margin:22px 0 16px;border:0;background:none;overflow:visible}
+.dsh-rl{display:none}
+.dsh-rail button{display:flex;flex-direction:column;gap:2px;min-width:150px;padding:14px 18px;border-radius:14px;border:2px solid var(--rule);background:var(--surface);color:var(--ink);white-space:normal;transition:border-color .2s,background .2s}
+.dsh-rail button>span{font:800 22px/1.15 var(--f-mark);letter-spacing:-.01em}
+.dsh-rail button small{display:block;font:500 13px var(--f-body);color:var(--muted)}
+.dsh-rail button:hover{background:var(--surface);border-color:color-mix(in srgb,var(--brass) 60%,var(--rule))}
+.dsh-rail button[aria-selected="true"]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,var(--surface));color:var(--ink)}
+.dsh-rail button[aria-selected="true"]>span{color:var(--brass)}
+.dsh-rail button:focus-visible{outline:3px solid var(--brass-2);outline-offset:2px}
+@media (max-width:640px){.dsh-rail button{min-width:0;flex:1 1 calc(50% - 12px);padding:12px 14px}.dsh-rail button>span{font-size:18px}}
 </style>
 
 <div class="wrap">
@@ -2977,7 +2989,7 @@ function bcGoals27(m){
 function bcMin(id,tab0){
   const el=document.getElementById("bcscore"), m=BCS.find(x=>x.id===id), p=m.pa26, s=fSpend(p.T[0],p.T[3]), g=bcGoalCount(m);
   const e27=m.est27.reduce((t,r)=>t+r[2],0), e26r=m.est27.reduce((t,r)=>t+r[1],0);
-  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year on the left to see more.</span></div>
+  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year below to see more.</span></div>
    <div class="dsh-kpis k4">${[
     ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+fB(Math.abs(e27-e26r))+" vs FY 2025–26"),"2026/27 Estimates (Budget 2026)",""],
     ["Spent · FY 2025–26",fB(p.T[3]),p.T[0]?s.pill:fPill("neu","No starting budget"),"Budget was "+fB(p.T[0])+" · total approved "+fB(p.T[2]),p.T[0]?fGauge(p.T[3]/p.T[0]*100,s.cls==="up"?"off":"ok","Spent vs budget"):""],
@@ -2985,7 +2997,7 @@ function bcMin(id,tab0){
     ["Goals met · FY 2025–26",g.n?g.met+" of "+g.n:"—",g.n?fPill(bcGcls(g.pct),g.not+" not met"):fPill("neu",m.goals?"See the report":"No service plan"),g.other?g.other+" more not yet measurable or unclear":"",g.n?fGauge(g.pct,bcGcls(g.pct),"Goals met"):""]].map(fCard).join("")}</div>`;
   const b26=bcPaBlock(m,"pa26","FY 2025–26"), b25=bcPaBlock(m,"pa25","FY 2024–25");
   const rows27=m.est27.map(r=>`<tr><td>${fEsc(r[0])}</td>${fCol(r[1],"")}${fCol(r[2],"")}${fCol(r[2]-r[1],"cau")}</tr>`);
-  const tabs=[["y27","FY 2026–27","Apr 1, 2026 – Mar 31, 2027 · this year"],["y26","FY 2025–26","Apr 1, 2025 – Mar 31, 2026 · final results"],["y25","FY 2024–25","Apr 1, 2024 – Mar 31, 2025 · final results"]], sel=tab0||"y26";
+  const tabs=[["y27","FY 2026–27","this year: plans"],["y26","FY 2025–26","latest results"],["y25","FY 2024–25","final results"]], sel=tab0||"y26";
   const panes={
    y27:`<p class="fynote">FY 2026–27: April 1, 2026 – March 31, 2027. Spending is reported after the year ends, in the Public Accounts (summer 2027). Click a section to open it.</p>
      <div class="dsh-kpis k4">${[["A · Budget",fB(e27),fPill("neu","Estimates"),"",fGauge(100,"neu","Budget")],["Change from FY 2025–26",bcSg(e27-e26r),fPill("watch","vs restated FY 2025–26 budget"),"",""],["Spent","—",fPill("watch","Not known yet"),"",""]].map(fCard).join("")}</div>
@@ -2997,7 +3009,7 @@ function bcMin(id,tab0){
    y25:b25?`<p class="fynote">FY 2024–25: April 1, 2024 – March 31, 2025. Final results from the Public Accounts. Click a section to open it.</p>${b25.cards}${b25.fin}${m.note25?`<p class="note">${fEsc(m.note25)}</p>`:""}${m.tabled25?`<p class="note">The FY 2024–25 budget was tabled in February 2024 under the ${fEsc(m.tabled25)}; ministries were reorganized in November 2024. <span class="src">Source: ${fA(BC_SRC.est25)}</span></p>`:""}${bcGoals(m,"goals25","FY 2024–25","aspr25")}`:`<p class="note">No FY 2024–25 results.</p>`
   };
   el.innerHTML=`<button class="chipbtn fback">← All 27 ministries and offices</button>`+bcHead(m.name,`<p class="pagelede">${m.name}: budget, spending and goals for FY 2024–25 to FY 2026–27.</p>`)+cards+`<div class="dsh">
-    <nav class="dsh-rail" role="tablist" aria-orientation="vertical" aria-label="Ministry sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="bdt-${t[0]}" aria-controls="bdp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
+    <nav class="dsh-rail" role="tablist" aria-label="Ministry sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="bdt-${t[0]}" aria-controls="bdp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
     <div class="dsh-main">${tabs.map(t=>`<div role="tabpanel" id="bdp-${t[0]}" aria-labelledby="bdt-${t[0]}" class="vspane" ${t[0]===sel?"":"hidden"}><h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>${panes[t[0]]}</div>`).join("")}</div></div>`;
   el.querySelector(".fback").onclick=()=>{bcOverview(); window.scrollTo(0,el.offsetTop-10);};
   const bs=[...el.querySelectorAll(".dsh-rail button")];
@@ -3150,7 +3162,7 @@ function onGoals(m){
 function onMin(id,tab0){
   const el=document.getElementById("onscore"), m=ONS.find(x=>x.id===id), p=m.pa26, s=fSpend(p.T[0],p.T[4]), e=m.est27;
   const n=onGn(m);
-  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year on the left to see more.</span></div>
+  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year below to see more.</span></div>
    <div class="dsh-kpis k4">${[
     ["Budget · FY 2026–27",e?fB(e.T[0]):"—",e?fPill("neu",(e.T[0]>=e.T[1]?"+":"−")+fB(Math.abs(e.T[0]-e.T[1]))+" vs FY 2025–26"):fPill("neu","Not in Volume 1"),"2026–27 Expenditure Estimates",""],
     ["Spent · FY 2025–26",fB(p.T[4]),p.T[0]?s.pill:fPill("neu","No starting budget"),"Budget was "+fB(p.T[0])+" · total approved "+fB(p.T[3]),p.T[0]?fGauge(p.T[4]/p.T[0]*100,s.cls==="up"?"off":"ok","Spent vs budget"):""],
@@ -3159,7 +3171,7 @@ function onMin(id,tab0){
   const b26=onPaBlock(p,"FY 2025–26","pa26");
   const b25=m.pa25.map(q=>({q,b:onPaBlock(q,"FY 2024–25","pa25",m.pa25.length>1||q.name!==m.name?q.name:"")}));
   const rows27=c=>(e?e.P[c]:[]).map(r=>`<tr><td>${fEsc(r[0])}</td>${fCol(r[2],"")}${fCol(r[1],"")}${fCol(r[1]-r[2],"cau")}</tr>`);
-  const tabs=[["y27","FY 2026–27","Apr 1, 2026 – Mar 31, 2027 · this year"],["y26","FY 2025–26","Apr 1, 2025 – Mar 31, 2026 · final results"],["y25","FY 2024–25","Apr 1, 2024 – Mar 31, 2025 · final results"]], sel=tab0||"y26";
+  const tabs=[["y27","FY 2026–27","this year: plans"],["y26","FY 2025–26","latest results"],["y25","FY 2024–25","final results"]], sel=tab0||"y26";
   const panes={
    y27:e?`<p class="fynote">FY 2026–27: April 1, 2026 – March 31, 2027. Spending is reported after the year ends, in the Public Accounts (fall 2027). Click a section to open it.</p>
      <div class="dsh-kpis k4">${[["A · Budget",fB(e.T[0]),fPill("neu","Estimates"),"Operating "+fB(e.oc[0][0])+" · capital "+fB(e.oc[1][0]),fGauge(100,"neu","Budget")],["Change from FY 2025–26",onSg(e.T[0]-e.T[1]),fPill("watch","vs FY 2025–26 Estimates"),"",""],["Spent","—",fPill("watch","Not known yet"),"",""]].map(fCard).join("")}</div>
@@ -3170,7 +3182,7 @@ function onMin(id,tab0){
    y25:b25.length?`<p class="fynote">FY 2024–25: April 1, 2024 – March 31, 2025. Final results from the Public Accounts. Click a section to open it.</p>${m.renamed?`<p class="note">Ontario changed its ministry structure in 2025. ${b25.length>1?"FY 2024–25 figures are shown for the ministries that existed then: "+b25.map(x=>fEsc(x.q.name)).join(" and ")+". Their programs were combined into this ministry.":"FY 2024–25 figures are for the ministry as it was then: the "+fEsc(b25[0].q.name)+"."}</p>`:""}${b25.map(x=>(b25.length>1?x.b.cards:x.b.cards)+x.b.fin).join("")}<p class="note">Goals for FY 2024–25 are reported as the latest results in the 2025–26 plans (see the FY 2025–26 tab).</p>`:`<p class="note">${fEsc(m.new||"No FY 2024–25 results.")}</p>`
   };
   el.innerHTML=`<button class="chipbtn fback">← All 35 ministries and offices</button>`+onHead(m.name,`<p class="pagelede">${m.name}: budget, spending and goals for FY 2024–25 to FY 2026–27.</p>`)+cards+`<div class="dsh">
-    <nav class="dsh-rail" role="tablist" aria-orientation="vertical" aria-label="Ministry sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="odt-${t[0]}" aria-controls="odp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
+    <nav class="dsh-rail" role="tablist" aria-label="Ministry sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="odt-${t[0]}" aria-controls="odp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
     <div class="dsh-main">${tabs.map(t=>`<div role="tabpanel" id="odp-${t[0]}" aria-labelledby="odt-${t[0]}" class="vspane" ${t[0]===sel?"":"hidden"}><h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>${panes[t[0]]}</div>`).join("")}</div></div>`;
   el.querySelector(".fback").onclick=()=>{onOverview(); window.scrollTo(0,el.offsetTop-10);};
   const bs=[...el.querySelectorAll(".dsh-rail button")];
@@ -3546,7 +3558,7 @@ function fedDept(id,tab0){
   const sp=h?fSpend(h[1],h[2]):null;
   const ftep=h&&h[3]?h[4]/h[3]*100:null;
   const R5=typeof DRR25!=="undefined"&&DRR25[d.id], H5=R5&&R5.h, K5=(R5?R5.goals:[]).reduce((c,g)=>{if(g.s==="met")c.m++;else if(g.s==="not met")c.n++;else c.u++;return c;},{m:0,n:0,u:0}), q5=K5.m+K5.n?K5.m/(K5.m+K5.n)*100:null, c5=q5==null?"neu":q5>=75?"ok":q5>=50?"watch":"off";
-  const cards=`<div class="dsh-kh"><span>Amounts in millions of dollars ($M). Pick a year on the left to see more.</span></div>
+  const cards=`<div class="dsh-kh"><span>Amounts in millions of dollars ($M). Pick a year below to see more.</span></div>
    <div class="dsh-kh">FY 2026–27 · this year (April 1, 2026 – March 31, 2027)<span>Plans only: results come out in fall 2027.</span></div>
    <div class="dsh-kpis k2">${[
     ["Budget · FY 2026–27",fB(d.plan.y26),fPill("neu",d.plan.cmp26||"Planned spending"),(d.plan.s26?"From the department's 2026–27 Departmental Plan":"Estimate in the department's 2025–26 plan")+". Budget 2026 changes (Nov 5, 2026) not included.",""],
@@ -3597,7 +3609,7 @@ function fedDept(id,tab0){
     ${[...d.hist].reverse().map(x=>{const pc=x[1]?(x[2]-x[1])/x[1]*100:null;return `<tr><th scope="row">FY ${fEsc(x[0])}</th><td>${fB(x[1])}</td><td>${fB(x[2])}</td><td class="vcell ${pc!=null?vplan("exp",pc):""}">${vsSgn(x[2]-x[1],fB)}${pc!=null?` <small>${vsP(pc)}</small>`:""}</td><td>${fN(x[3])}</td><td>${fN(x[4])}</td></tr>${x[5]&&x[5].v?`<tr class="fwhy"><td colspan="6"><b>Largest change: ${fEsc(x[5].n)} (${vsSgn(x[5].v,fB)}).</b> ${x[5].x?fEsc(x[5].x):'<span class="muted">No explanation in the open data.</span>'}</td></tr>`:""}`;}).join("")}</tbody></table></div>
     <div class="note">Each row's budget is the one published with that year's results. Big differences can come from funding added during the year (Supplementary Estimates), programs moved between departments, or one-time payments set by law. The department's own reasons for FY 2024–25 are in the FY 2024–25 section.</div>`;
   const srcTbl=`<div class="sctwrap"><table class="sct fsrc"><thead><tr><th scope="col">Report</th><th scope="col">Fiscal year</th><th scope="col">Used for</th></tr></thead><tbody>${[...new Map(d.src.map(s=>[s.u+s.y,s])).values()].sort((a,b)=>String(b.y).localeCompare(String(a.y))).map(s=>`<tr><th scope="row">${s.u?`<a href="${s.u}" target="_blank" rel="noopener">${fEsc(s.txt)}</a>`:fEsc(s.txt)}</th><td>${s.y}</td><td>${d.src.filter(z=>z.u===s.u&&z.y===s.y).map(z=>z.cat).join(", ")}</td></tr>`).join("")}</tbody></table></div>`;
-  const tabs=[["b26","Budget 2026","Nov 5, 2026 · what's new for this department"],["y26","FY 2026–27","Apr 1, 2026 – Mar 31, 2027 · this year"],["y25","FY 2025–26","Apr 1, 2025 – Mar 31, 2026 · audited spending"],["y24","FY 2024–25","Apr 1, 2024 – Mar 31, 2025 · final results"],["hist","Spending history","FY 2020–21 to FY 2024–25"],["src","Sources","Where the numbers come from"]];
+  const tabs=[["b26","Budget 2026","Nov 5, 2026 · what's new"],["y26","FY 2026–27","this year: plans"],["y25","FY 2025–26","latest results"],["y24","FY 2024–25","final results"],["hist","Spending history","FY 2020–21 to FY 2024–25"],["src","Sources","documents used"]];
   const unexpl=(()=>{const e=fRatio(d.tr.bigx,d.tr.big);const un=pr.filter(p=>Math.abs(p.v)>=1e6&&(p.p===0||Math.abs(p.v)/Math.max(p.p,1)>=.1)&&!p.x).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
      return `${un.length?vRoll("Big differences with no reason given",un.length+" programs, FY 2024–25",`<div class="sctwrap"><table class="sct"><thead><tr><th scope="col">Program</th><th scope="col">Budget</th><th scope="col">Spent</th><th scope="col">Difference</th></tr></thead><tbody>${un.map(p=>`<tr><th scope="row">${fEsc(p.n)}</th><td>${fB(p.p)}</td><td>${fB(p.a)}</td><td class="vcell ${p.pc!=null?vplan("exp",p.pc):""}">${vsSgn(p.v,fB)}${p.pc!=null?` <small>${vsP(p.pc)}</small>`:""}</td></tr>`).join("")}</tbody></table></div><div class="note">The department may explain these in its 2024–25 Departmental Results Report. See Sources.</div>`,true):""}`;})();
   const sel=tabs.some(t=>t[0]===tab0)?tab0:"y26";
@@ -3633,7 +3645,7 @@ function fedDept(id,tab0){
    src:`${srcTbl}<div class="note">Spending and goals come from the Treasury Board's open data, where this department is listed as ${fEsc(d.org)}. Some links open a list of reports; pick the named report and year there.</div><div class="src">Source: ${fA(FSC_SRC.rbpo)} · ${fA(FSC_SRC.pipo)}</div>`
   };
   el.innerHTML=`<button class="chipbtn fback">← All 31 departments</button>`+fedHead(d.name,intro)+cards+`<div class="dsh">
-    <nav class="dsh-rail" role="tablist" aria-orientation="vertical" aria-label="Department sections"><div class="dsh-rl">Sections</div>${tabs.map((t,i)=>`<button role="tab" id="fdt-${t[0]}" aria-controls="fdp-${t[0]}" aria-selected="${t[0]===sel?"true":"false"}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
+    <nav class="dsh-rail" role="tablist" aria-label="Department sections"><div class="dsh-rl">Sections</div>${tabs.map((t,i)=>`<button role="tab" id="fdt-${t[0]}" aria-controls="fdp-${t[0]}" aria-selected="${t[0]===sel?"true":"false"}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
     <div class="dsh-main">${tabs.map((t,i)=>`<div role="tabpanel" id="fdp-${t[0]}" aria-labelledby="fdt-${t[0]}" class="vspane" ${t[0]===sel?"":"hidden"}><h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>${panes[t[0]]}</div>`).join("")}</div></div>`;
   el.querySelector(".fback").onclick=()=>{fedOverview(); window.scrollTo(0,el.offsetTop-10);};
   el.querySelectorAll(".b26go").forEach(b=>b.onclick=()=>{ show(b.dataset.go); window.scrollTo(0,0); });
@@ -5256,7 +5268,7 @@ function pscMin(id,i){
   const G=pscGet(id), el=document.getElementById(id), L=G.y26||G.y25, m=L.rows[i], k=m.k;
   const m25=G.y26&&G.y25?G.y25.rows.find(r=>r.k===k):null, e=G.y27.rows.find(r=>r.k===k);
   const s=fSpend(m.T[0],m.T[4]);
-  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year on the left to see more.</span></div>
+  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year below to see more.</span></div>
    <div class="dsh-kpis k3">${[
     ["Budget · FY 2026–27",e?fB(e.T[0]):"—",e?fPill("neu",(e.T[0]>=e.T[1]?"+":"−")+fB(Math.abs(e.T[0]-e.T[1]))+" vs FY 2025–26"):fPill("neu","No direct match"),"2026–27 Estimates",""],
     ["Spent · "+L.lab,fB(m.T[4]),m.T[0]?s.pill:fPill("neu","No starting budget"),"Budget was "+fB(m.T[0])+" · total approved "+fB(m.T[3]),m.T[0]?fGauge(m.T[4]/m.T[0]*100,s.cls==="up"?"off":"ok","Spent vs budget"):""],
@@ -5271,16 +5283,16 @@ function pscMin(id,i){
        +`<p class="note">${G.y27.note}</p><div class="src">Source: ${fA(G.y27.src)}</div>`)}</div>
      ${G.goals?`<h4 class="fgrp">Goals</h4><p class="note">${G.goals.next}</p>`:`<h4 class="fgrp">Goals</h4><p class="note">Performance measures from the ${G.unit1}'s plan are being added to this page.</p>`}`
     :`<p class="fynote">FY 2026–27: April 1, 2026 – March 31, 2027.</p><p class="note">This ${G.unit1} has no direct match in the 2026–27 Estimates (renamed, merged or reorganized). ${fEsc(G.y27.note)}</p>`;
-  const tabs=[["y27","FY 2026–27","Apr 1, 2026 – Mar 31, 2027 · this year"]];
+  const tabs=[["y27","FY 2026–27","this year: plans"]];
   const panes={y27};
-  if(G.y26){ tabs.push(["y26","FY 2025–26","Apr 1, 2025 – Mar 31, 2026 · final results"]); panes.y26=`<p class="fynote">FY 2025–26: April 1, 2025 – March 31, 2026. Results released in fall 2026. Click a section to open it.</p>${b1.cards}${b1.fin}${m.note?`<p class="note">${fEsc(m.note)}</p>`:""}${pscGoals(G,m)}`; }
-  else tabs.push(["y26","FY 2025–26","Apr 1, 2025 – Mar 31, 2026 · not yet published"]), panes.y26=`<p class="note">${fEsc(G.latestNote||"")}</p>`;
+  if(G.y26){ tabs.push(["y26","FY 2025–26","latest results"]); panes.y26=`<p class="fynote">FY 2025–26: April 1, 2025 – March 31, 2026. Results released in fall 2026. Click a section to open it.</p>${b1.cards}${b1.fin}${m.note?`<p class="note">${fEsc(m.note)}</p>`:""}${pscGoals(G,m)}`; }
+  else tabs.push(["y26","FY 2025–26","not yet published"]), panes.y26=`<p class="note">${fEsc(G.latestNote||"")}</p>`;
   const y25b=G.y26?b0:b1, y25m=G.y26?m25:m;
-  tabs.push(["y25","FY 2024–25","Apr 1, 2024 – Mar 31, 2025 · final results"]);
+  tabs.push(["y25","FY 2024–25","final results"]);
   panes.y25=y25b?`<p class="fynote">FY 2024–25: April 1, 2024 – March 31, 2025. Final results. Click a section to open it.</p>${G.y25.note?`<p class="note">${fEsc(G.y25.note)}</p>`:""}${y25m.y25note?`<p class="note">${fEsc(y25m.y25note)}</p>`:""}${y25m.n!==m.n?`<p class="note">In FY 2024–25 this ${G.unit1} was called ${fEsc(y25m.n)}.</p>`:""}${y25b.cards}${y25b.fin}`:`<p class="note">${G.y25?"No FY 2024–25 results for this "+G.unit1+" (it did not exist in its current form).":"FY 2024–25 results for "+G.prov+" are not on this page yet."}</p>`;
   const sel=G.y26?"y26":"y25";
   el.innerHTML=`<button class="chipbtn fback">← All ${L.rows.length} ${G.unit}</button>`+pscHead(G,m.n,`<p class="pagelede">${fEsc(m.n)}: budget and spending for FY 2024–25 to FY 2026–27.</p>`)+cards+`<div class="dsh">
-    <nav class="dsh-rail" role="tablist" aria-orientation="vertical" aria-label="Sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="pst-${t[0]}" aria-controls="psp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
+    <nav class="dsh-rail" role="tablist" aria-label="Sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="pst-${t[0]}" aria-controls="psp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
     <div class="dsh-main">${tabs.map(t=>`<div role="tabpanel" id="psp-${t[0]}" aria-labelledby="pst-${t[0]}" class="vspane" ${t[0]===sel?"":"hidden"}><h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>${panes[t[0]]}</div>`).join("")}</div></div>`;
   el.querySelector(".fback").onclick=()=>{pscOverview(id); window.scrollTo(0,el.offsetTop-10);};
   const bs=[...el.querySelectorAll(".dsh-rail button")];
@@ -5344,6 +5356,7 @@ const COMING=[
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-12-02","fedscore","Department and ministry pages (federal, provinces and territories): the left Sections menu is replaced by the same big year buttons used on the overview pages."],
  ["2026-12-02","qcleg","Québec: deputy ministers (sous-ministres) added for all 18 ministries, with Frédéric Guay as Secrétaire général et greffier du Conseil exécutif and Julie Blackburn as Secrétaire du Conseil du trésor, from the Secrétariat aux emplois supérieurs list of November 11, 2026. The municipal ministry now has its full name, Affaires municipales, Régions et Occupation du territoire. Québec solidaire is shown as the third opposition group under the agreement among the parties in late November 2026. No seating plan for the new legislature had been tabled as of December 2."],
  ["2026-12-02","vicscore","Victoria and Mississauga: the scorecard buttons now read Council Scorecard, and the repeated \"What happened in 2025\" heading is removed."],
  ["2026-12-02","bcscore","All provincial, territorial and city scorecards now use the federal layout: large year buttons (newest first) switch the summary cards, the \"What happened\" panel and the table to that year. Each province and territory now has FY 2026–27 plans, its latest results and the year before as separate views; B.C. adds staff by ministry next to spending. Notes that sat under the tables moved into How to read this page. Page intros are one shorter paragraph and How to read this page is a single line."],

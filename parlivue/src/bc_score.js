@@ -148,7 +148,7 @@ function bcGoals27(m){
 function bcMin(id,tab0){
   const el=document.getElementById("bcscore"), m=BCS.find(x=>x.id===id), p=m.pa26, s=fSpend(p.T[0],p.T[3]), g=bcGoalCount(m);
   const e27=m.est27.reduce((t,r)=>t+r[2],0), e26r=m.est27.reduce((t,r)=>t+r[1],0);
-  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year on the left to see more.</span></div>
+  const cards=`<div class="dsh-kh">This year is FY 2026–27 (April 1, 2026 – March 31, 2027)<span><b class="fmil">All amounts in millions of dollars ($M).</b> Pick a year below to see more.</span></div>
    <div class="dsh-kpis k4">${[
     ["Budget · FY 2026–27",fB(e27),fPill("neu",(e27>=e26r?"+":"−")+fB(Math.abs(e27-e26r))+" vs FY 2025–26"),"2026/27 Estimates (Budget 2026)",""],
     ["Spent · FY 2025–26",fB(p.T[3]),p.T[0]?s.pill:fPill("neu","No starting budget"),"Budget was "+fB(p.T[0])+" · total approved "+fB(p.T[2]),p.T[0]?fGauge(p.T[3]/p.T[0]*100,s.cls==="up"?"off":"ok","Spent vs budget"):""],
@@ -156,7 +156,7 @@ function bcMin(id,tab0){
     ["Goals met · FY 2025–26",g.n?g.met+" of "+g.n:"—",g.n?fPill(bcGcls(g.pct),g.not+" not met"):fPill("neu",m.goals?"See the report":"No service plan"),g.other?g.other+" more not yet measurable or unclear":"",g.n?fGauge(g.pct,bcGcls(g.pct),"Goals met"):""]].map(fCard).join("")}</div>`;
   const b26=bcPaBlock(m,"pa26","FY 2025–26"), b25=bcPaBlock(m,"pa25","FY 2024–25");
   const rows27=m.est27.map(r=>`<tr><td>${fEsc(r[0])}</td>${fCol(r[1],"")}${fCol(r[2],"")}${fCol(r[2]-r[1],"cau")}</tr>`);
-  const tabs=[["y27","FY 2026–27","Apr 1, 2026 – Mar 31, 2027 · this year"],["y26","FY 2025–26","Apr 1, 2025 – Mar 31, 2026 · final results"],["y25","FY 2024–25","Apr 1, 2024 – Mar 31, 2025 · final results"]], sel=tab0||"y26";
+  const tabs=[["y27","FY 2026–27","this year: plans"],["y26","FY 2025–26","latest results"],["y25","FY 2024–25","final results"]], sel=tab0||"y26";
   const panes={
    y27:`<p class="fynote">FY 2026–27: April 1, 2026 – March 31, 2027. Spending is reported after the year ends, in the Public Accounts (summer 2027). Click a section to open it.</p>
      <div class="dsh-kpis k4">${[["A · Budget",fB(e27),fPill("neu","Estimates"),"",fGauge(100,"neu","Budget")],["Change from FY 2025–26",bcSg(e27-e26r),fPill("watch","vs restated FY 2025–26 budget"),"",""],["Spent","—",fPill("watch","Not known yet"),"",""]].map(fCard).join("")}</div>
@@ -168,7 +168,7 @@ function bcMin(id,tab0){
    y25:b25?`<p class="fynote">FY 2024–25: April 1, 2024 – March 31, 2025. Final results from the Public Accounts. Click a section to open it.</p>${b25.cards}${b25.fin}${m.note25?`<p class="note">${fEsc(m.note25)}</p>`:""}${m.tabled25?`<p class="note">The FY 2024–25 budget was tabled in February 2024 under the ${fEsc(m.tabled25)}; ministries were reorganized in November 2024. <span class="src">Source: ${fA(BC_SRC.est25)}</span></p>`:""}${bcGoals(m,"goals25","FY 2024–25","aspr25")}`:`<p class="note">No FY 2024–25 results.</p>`
   };
   el.innerHTML=`<button class="chipbtn fback">← All 27 ministries and offices</button>`+bcHead(m.name,`<p class="pagelede">${m.name}: budget, spending and goals for FY 2024–25 to FY 2026–27.</p>`)+cards+`<div class="dsh">
-    <nav class="dsh-rail" role="tablist" aria-orientation="vertical" aria-label="Ministry sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="bdt-${t[0]}" aria-controls="bdp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
+    <nav class="dsh-rail" role="tablist" aria-label="Ministry sections"><div class="dsh-rl">Sections</div>${tabs.map(t=>`<button role="tab" id="bdt-${t[0]}" aria-controls="bdp-${t[0]}" aria-selected="${t[0]===sel}" tabindex="${t[0]===sel?0:-1}" data-k="${t[0]}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join("")}</nav>
     <div class="dsh-main">${tabs.map(t=>`<div role="tabpanel" id="bdp-${t[0]}" aria-labelledby="bdt-${t[0]}" class="vspane" ${t[0]===sel?"":"hidden"}><h3 class="dsh-ph">${t[1]}<small>${t[2]}</small></h3>${panes[t[0]]}</div>`).join("")}</div></div>`;
   el.querySelector(".fback").onclick=()=>{bcOverview(); window.scrollTo(0,el.offsetTop-10);};
   const bs=[...el.querySelectorAll(".dsh-rail button")];
