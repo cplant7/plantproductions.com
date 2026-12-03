@@ -22,7 +22,8 @@ const BC_TIMELINE=[
  ["2026-11-10","Final count complete","Conservatives 64, NDP 27, Greens 2. Burnaby South-Metrotown changed to the Conservatives (David Xie, 64 votes). Kelowna Centre (43 votes) and Ladysmith-Oceanside (50 votes) went to judicial recounts."],
  ["2026-11-17","Writs returned","Members are declared elected."],
  ["2026-11-19","Conservative MLAs sworn in","The 64 Conservative MLAs took their oaths. NDP and Green MLAs take theirs the following week."],
- ["2026-11-20","Premier and Cabinet sworn in","Lorne Doerkson became Premier with 18 ministers, 6 ministers of state and 12 parliamentary secretaries. Ministries went from 23 to 18."]
+ ["2026-11-20","Premier and Cabinet sworn in","Lorne Doerkson became Premier with 18 ministers, 6 ministers of state and 12 parliamentary secretaries. Ministries went from 23 to 18."],
+ ["2026-11-24","Judicial recounts complete","Both recounts confirmed the leaders: Kristina Loewen (Conservative) in Kelowna Centre by 46 votes and Stephanie Higginson (NDP) in Ladysmith-Oceanside by 47 votes. Final standings: Conservatives 64, NDP 27, Greens 2."]
 ];
 CH.bcleg={id:"bcleg",title:"Legislative Assembly of British Columbia",fr:"Assemblée législative de la Colombie-Britannique",kicker:"",rows:5,memberNoun:"MLA",placeNoun:"Riding",
   groups:{con:{name:"Conservative Party of British Columbia",short:"CON",color:"var(--p-con)"},ndp:{name:"BC New Democratic Party",short:"NDP",color:"var(--p-ndp)"},grn:{name:"BC Green Party",short:"GRN",color:"var(--p-grn)"}},

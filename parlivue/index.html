@@ -2789,6 +2789,50 @@ const PA25_DATA={"1":{"srcPA": ["Public Accounts of Canada 2026, Volume II, Agri
 "30":{"srcPA": ["Public Accounts of Canada 2026, Volume II, Treasury Board: Ministry summary (Table 1)", "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2026/vol2/sct-tbs/spm-ms-eng.html"], "supp": [["Supplementary Estimates (B): program expenditures", {"1b": 8809674}], ["Supplementary Estimates (B): government-wide initiatives", {"10b": 7000000}], ["Supplementary Estimates (B): compensation adjustments", {"15b": 315005002}], ["Supplementary Estimates (C): compensation adjustments", {"15c": 31195709}], ["Supplementary Estimates (B): public service insurance", {"20b": 595940713}], ["Supplementary Estimates (C): paylist requirements", {"30c": 140000000}], ["Supplementary Estimates (C): defence and security initiatives", {"50c": 1000000000}]], "adj": [["From Canada School of Public Service", {"1": 100000}], ["From Canadian Energy Regulator", {"1": 20000}], ["From Canadian Institutes of Health Research", {"1": 1553972}], ["From Canadian Security Intelligence Service", {"1": 425000}], ["From Canadian Space Agency", {"1": 5000000}], ["From Canadian Transportation Agency", {"1": 32200}], ["From Communications Security Establishment", {"1": 425000}], ["From Department of Finance", {"1": 92316}], ["From Department of Foreign Affairs, Trade and Development", {"1": 323311}], ["From Department of Housing, Infrastructure and Communities", {"1": 65000}], ["From Department of Industry", {"1": 5000000}], ["From Department of National Defence", {"1": 5902953}], ["From Department of Public Works and Government Services", {"1": 2500000}], ["From Economic Development Agency of Canada for the Regions of Quebec", {"1": 28600}], ["From Immigration and Refugee Board", {"1": 189500}], ["From National Research Council of Canada", {"1": 250656}], ["From Natural Sciences and Engineering Research Council", {"1": 43200}], ["From Office of the Auditor General", {"1": 2009229}], ["From Office of the Commissioner of Official Languages", {"1": 13700}], ["From Privy Council Office", {"1": 545895}], ["From Public Service Commission", {"1": 400000}], ["From Shared Services Canada", {"1": 698052}], ["From Social Sciences and Humanities Research Council", {"1": 32100}], ["From Statistics Canada", {"1": 1470207}], ["Treasury Board Vote 10, Government-wide Initiatives", {"1": 30764}], ["Treasury Board Vote 15, Compensation Adjustments: pay changes from collective bargaining", {"1": 1317572, "20": 12997}], ["Treasury Board Vote 25, Operating Budget Carry Forward: unspent operating funding carried in from FY 2024–25", {"1": 22227596}], ["Treasury Board Vote 30, Paylist Requirements: for example parental benefits and severance pay", {"1": 5612367}], ["To Canada School of Public Service", {"1": -1687175}], ["To Canadian Energy Regulator", {"1": -125763}], ["To Canadian Food Inspection Agency", {"1": -120000}], ["To Department of National Defence", {"1": -10166000}], ["To Department of Natural Resources", {"1": -545000}], ["To Department of Public Works and Government Services", {"1": -243000}], ["To Department of Transport", {"1": -579972}], ["To National Research Council of Canada", {"1": -75000}], ["To Parks Canada Agency", {"1": -50000}], ["To Royal Canadian Mounted Police", {"1": -96200}], ["Transferred to other organizations from Treasury Board central votes", {"10": -1677936, "15": -346200711, "25": -1989940085, "30": -394617273, "35": -656026879, "50": -944403469}], ["Contributions to employee benefit plans", {"S": 1368693}], ["President of the Treasury Board—Salary and motor car allowance (Salaries Act and Parliament of Canada Act)", {"S": -126}], ["Payments under the Public Service Pension Adjustment Act (R.S.C., 1970, c. P-33)", {"S": 913}], ["Spending of proceeds from the disposal of surplus Crown assets", {"S": 33528}]], "prev": [["Spending of proceeds from the disposal of surplus Crown assets: available from earlier years", {"S": 15051}]]},
 "31":{"srcPA": ["Public Accounts of Canada 2026, Volume II, Veterans Affairs: Ministry summary (Table 1)", "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2026/vol2/acc-vac/spm-ms-eng.html"], "supp": [["Supplementary Estimates (B): operating expenditures", {"1b": 12309816}], ["Supplementary Estimates (C): operating expenditures", {"1c": 19831000}], ["Supplementary Estimates (B): grants and contributions", {"5b": 1}], ["Supplementary Estimates (C): grants and contributions", {"5c": 280559971}], ["Contributions to employee benefit plans", {"S": 186566}]], "adj": [["From Department of Foreign Affairs, Trade and Development", {"1": 17299}], ["From Department of National Defence", {"1": 70211, "5": 1652014}], ["Treasury Board Vote 10, Government-wide Initiatives", {"1": 25886}], ["Treasury Board Vote 15, Compensation Adjustments: pay changes from collective bargaining", {"1": 389330}], ["Treasury Board Vote 25, Operating Budget Carry Forward: unspent operating funding carried in from FY 2024–25", {"1": 8054266}], ["Moved between votes within the department", {"1": -900000, "5": 900000}], ["Contributions to employee benefit plans", {"S": -411321}], ["Veterans Insurance Actuarial Liability Adjustment (Veterans Insurance Act)", {"S": -175000}], ["Minister of Veterans Affairs and Associate Minister of National Defence—Salary and motor car allowance (Salaries Act and Parliament of Canada Act)", {"S": -12179}], ["Returned Soldiers Insurance Actuarial Liability Adjustment (Returned Soldiers' Insurance Act)", {"S": -7341}], ["Repayments under section 15 of the War Service Grants Act of compensating adjustments made in accordance with the terms of the Veterans' Land Act (R.S.C., 1970, c. V-4)", {"S": -10000}], ["Re-establishment Credits under section 8 of the War Service Grants Act (R.S.C., 1970, c. W-4)", {"S": -2000}], ["Spending of proceeds from the disposal of surplus Crown assets", {"S": 38732}], ["Losses on foreign exchange", {"S": 505}]], "prev": [["Spending of proceeds from the disposal of surplus Crown assets: available from earlier years", {"S": 60574}]]}};
 
+/* Budget 2025 (Nov 4, 2025), Annex 3: Comprehensive Expenditure Review, planned reductions by organisation.
+   $ millions, accrual basis, as published. Columns: FY 2026–27, FY 2027–28, FY 2028–29, FY 2029–30, ongoing.
+   Each entry is the department's own lines from its portfolio table (agencies in the same portfolio are left out unless they are one of the 31 departments).
+   Read from https://budget.canada.ca/2025/report-rapport/anx3-en.html on Dec 2, 2026. */
+const CER25_SRC=["Budget 2025, Annex 3: Comprehensive expenditure review: Planned reductions by organisation (Nov 4, 2025)","https://budget.canada.ca/2025/report-rapport/anx3-en.html"];
+const CER25_YRS=["FY 2026–27","FY 2027–28","FY 2028–29","FY 2029–30","Ongoing"];
+const CER25_GOV={tot:[8553,10381,12842,12442,11363],cra:[655,887,1171,1107,1107],grand:[9208,11268,14012,13550,12471]};
+const MGO="Modernising government operations", SPD="Streamlining program delivery", RGP="Recalibrating government programs";
+const CER25={
+ 1:{org:"Agriculture and Agri-Food Canada",rows:[[MGO,33.7,45.0,80.5,75.8,76.0],[RGP,78.6,35.0,74.2,78.9,78.8]],tot:[112.2,80.1,154.7,154.7,154.7]},
+ 2:{org:"Atlantic Canada Opportunities Agency",rows:[],tot:null,shared:["Regional development agencies (all, combined)",[104.9,135.5,203.5,193.3,193.3]],note:"Budget 2025 gives one combined amount for all regional development agencies, under modernising government operations; it does not show this agency's share."},
+ 3:{org:"Canada Border Services Agency",rows:[[MGO,52.0,52.0,52.0,52.0,52.0]],tot:[52.0,52.0,52.0,52.0,52.0]},
+ 4:{org:"Canada Revenue Agency",rows:[[MGO,118.1,179.0,235.1,235.1,235.1],["Savings to be reinvested",-74.2,-115.5,-148.7,-154.8,-121.6]],tot:[43.9,63.5,86.4,80.2,113.5],totLab:"Total (net)",
+    extra:[["Strengthening tax compliance and debt collection: new revenues or lower expenses",655,887,1171,1107,1107],["Net fiscal impact",699.0,950.3,1257.3,1187.6,1220.9]]},
+ 5:{org:"Canadian Heritage",rows:[[MGO,3.7,7.2,17.2,17.2,17.2],[RGP,31.0,42.0,75.9,75.9,75.9]],tot:[34.7,49.2,93.1,93.1,93.1]},
+ 6:{org:"Canadian Space Agency",rows:[],tot:[6.7,11.9,14.4,8.3,8.3]},
+ 7:{org:"Correctional Service of Canada",rows:[[MGO,75.6,104.9,132.2,132.2,132.2]],tot:[75.6,104.9,132.2,132.2,132.2]},
+ 8:{org:"Crown-Indigenous Relations and Northern Affairs Canada",rows:[],tot:[69.3,69.3,69.3,69.3,69.3],note:"Budget 2025 says the split between review themes was to be decided after the budget."},
+ 9:{org:"Employment and Social Development Canada",rows:[[MGO,86.4,103.9,101.7,101.7,101.7],[SPD,0.6,50.4,50.4,50.4,50.4],[RGP,69.7,365.5,628.5,628.5,628.5]],tot:[156.8,519.8,780.5,780.5,780.5]},
+ 10:{org:"Environment and Climate Change Canada",rows:[[MGO,236.8,244.4,282.6,282.6,302.9]],tot:[236.8,244.4,282.6,282.6,302.9]},
+ 11:{org:"Department of Finance",rows:[[MGO,10.7,14.2,21.3,21.3,21.3]],tot:[10.7,14.2,21.3,21.3,21.3],note:"Includes $5M a year from changes to risk management for the Exchange Fund Account."},
+ 12:{org:"Department of Fisheries and Oceans",rows:[[MGO,54.5,101.9,193.8,193.8,192.7]],tot:[54.5,101.9,193.8,193.8,192.7]},
+ 13:{org:"Global Affairs Canada",rows:[[MGO,90.4,156.6,259.0,259.0,259.0],[RGP,470.4,590.5,861.3,861.8,861.8]],tot:[560.8,747.0,1120.3,1120.9,1120.9]},
+ 14:{org:"Health Canada",rows:[[MGO,21.7,74.3,132.9,135.7,135.9],[RGP,66.1,78.2,65.2,75.0,75.0]],tot:[87.8,152.5,198.2,210.7,210.9]},
+ 15:{org:"Housing, Infrastructure and Communities Canada",rows:[[MGO,16.3,16.3,15.9,15.9,15.9],[SPD,6.3,23.4,23.4,23.4,23.4],[RGP,466.1,609.0,932.7,776.1,776.1]],tot:[488.7,648.8,972.0,815.4,815.4],note:"Canada Mortgage and Housing Corporation, in the same portfolio, has separate planned reductions that are not included here."},
+ 16:{org:"Immigration, Refugees and Citizenship Canada",rows:[[MGO,140.4,255.1,278.2,259.1,259.1],[SPD,121.1,198.3,245.3,258.8,259.5],[RGP,21.0,93.6,95.6,95.6,95.6]],tot:[282.3,546.9,619.1,613.5,614.2]},
+ 17:{org:"Indigenous Services Canada",rows:[],tot:[494.0,494.0,494.0,494.0,494.0],note:"Budget 2025 says the split between review themes was to be decided after the budget."},
+ 18:{org:"Innovation, Science and Economic Development Canada",rows:[[MGO,16.0,30.0,51.3,51.3,51.3],[SPD,11.4,12.6,46.5,26.5,26.5],[RGP,696.3,752.4,838.7,838.7,838.7]],tot:[723.8,795.0,936.5,916.5,916.5]},
+ 19:{org:"Department of Justice",rows:[[MGO,22.8,30.9,43.5,43.5,43.5]],tot:[22.8,30.9,43.5,43.5,43.5]},
+ 20:{org:"Department of National Defence",rows:[[MGO,459.4,459.7,460.3,460.3,457.3]],tot:[459.4,459.7,460.3,460.3,457.3]},
+ 21:{org:"National Research Council of Canada",rows:[[MGO,17.5,34.3,48.3,49.4,49.4],[RGP,77.8,92.8,142.4,141.2,141.2]],tot:[95.3,127.1,190.6,190.6,190.6]},
+ 22:{org:"Natural Resources Canada",rows:[[MGO,59.6,42.0,84.6,84.6,84.6],[SPD,13.0,48.7,94.4,143.3,143.3],[RGP,193.8,341.1,378.9,438.5,468.0]],tot:[266.4,431.7,557.9,666.4,695.9]},
+ 23:{org:"Privy Council Office",rows:[[MGO,14.9,19.9,29.8,29.8,29.8]],tot:[14.9,19.9,29.8,29.8,29.8]},
+ 24:{org:"Public Health Agency of Canada",rows:[[MGO,4.6,60.9,60.9,60.9,60.9],[SPD,8.1,11.6,27.9,27.9,27.9]],tot:[12.7,72.6,88.8,88.8,88.8]},
+ 25:{org:"Public Safety and Emergency Preparedness",rows:[[MGO,15.3,20.4,30.6,30.6,30.6]],tot:[15.3,20.4,30.6,30.6,30.6],note:"The department only. Other organisations in the Public Safety portfolio have their own planned reductions, including the RCMP ($1,599.9M in FY 2026–27 on an accrual basis; $39.2M on a cash basis)."},
+ 26:{org:"Public Services and Procurement Canada",rows:[[MGO,108.9,147.0,190.8,195.6,190.2]],tot:[108.9,147.0,190.8,195.6,190.2]},
+ 27:{org:"Shared Services Canada",rows:[[MGO,159.3,212.4,318.5,318.5,318.5]],tot:[159.3,212.4,318.5,318.5,318.5]},
+ 28:{org:"Statistics Canada",rows:[[MGO,54.0,72.1,108.1,104.7,104.7]],tot:[54.0,72.1,108.1,104.7,104.7]},
+ 29:{org:"Transport Canada",rows:[[MGO,25.3,38.0,86.2,91.7,91.7],[RGP,301.8,268.0,298.0,298.0,298.0]],tot:[327.1,306.1,384.2,389.7,389.7]},
+ 30:{org:"Treasury Board Secretariat",rows:[[MGO,28.9,38.5,57.8,57.8,57.8]],tot:[28.9,38.5,57.8,57.8,57.8]},
+ 31:{org:"Department of Veterans Affairs",rows:[[MGO,1186.0,1195.0,1064.0,788.0,374.0]],tot:[1186.0,1195.0,1064.0,788.0,374.0],
+    cash:[88.0,101.0,110.0,119.0,129.0],note:"Budget 2025 also shows the effect on a cash basis, which is much smaller in the first years: $88.0M in FY 2026–27, $101.0M, $110.0M, $119.0M and $129.0M ongoing."}
+};
+
 /* FY 2025–26 results by department from the 2025–26 Departmental Results Reports (tabled Nov 6, 2026), as published in the
    Treasury Board's GC InfoBase open data (files updated Nov 12, 2026: programs_spending.csv, programs_ftes.csv, programs_results.csv,
    programs_indicators.csv, programs.csv; year = 2025). Read Nov 14, 2026.
@@ -3438,6 +3482,30 @@ function fedCycle(){
     <div class="src">Source: ${fA(["Treasury Board of Canada Secretariat: Reporting cycle (updated Aug 24, 2026)","https://www.canada.ca/en/treasury-board-secretariat/services/planned-government-spending/expenditure-management-system/reporting-cycle.html"])}</div>`,false);
 }
 const FED_AFR26=["Department of Finance: Annual Financial Report of the Government of Canada, Fiscal Year 2025–2026","https://www.canada.ca/en/department-finance/services/publications/annual-financial-report/2026.html"];
+const FED_OAG26=["Office of the Auditor General of Canada: Commentary on the 2025–2026 Financial Audits (Nov 9, 2026)","https://www.canada.ca/en/auditor-general/our-work/audit-reports/27-202611-commentary-financial-audits-2025-2026.html"];
+/* Audited government-wide results, $ millions, from the Annual Financial Report 2025–26 (published Nov 6, 2026; amounts published in billions to one decimal). */
+const FED_GOV26={y:"FY 2025–26",p:"FY 2024–25",rows:[
+ ["Revenues",526400,511000],["Program expenses, excluding net actuarial losses",498500,489900],["Public debt charges",53500,53400],
+ ["Net actuarial losses",13600,4000],["Total expenses",565700,547300],["Budgetary balance (deficit)",-39300,-36300],["Federal debt (accumulated deficit)",1306100,1266500]],
+ gdp:["40.2%","40.7%"]};
+/* Budget 2025 Comprehensive Expenditure Review: planned reductions for one department (fed_cer25.js). Newest year first. */
+function cerBlock(d){
+  if(typeof CER25==="undefined"||!CER25[d.id]) return "";
+  const c=CER25[d.id], ord=[4,3,2,1,0], m=v=>v==null?"—":(v<0?"−":"")+"$"+Math.abs(v).toLocaleString("en-CA",{minimumFractionDigits:1,maximumFractionDigits:1})+"M";
+  const head=`<tr><th scope="col">Planned reduction</th>${ord.map(i=>`<th scope="col">${CER25_YRS[i]}</th>`).join("")}</tr>`;
+  const line=(lab,v,cls)=>`<tr${cls?` class="${cls}"`:""}><th scope="row">${lab}</th>${ord.map(i=>`<td>${m(v[i])}</td>`).join("")}</tr>`;
+  let rows=c.rows.map(r=>line(r[0],r.slice(1))).join("");
+  if(c.tot) rows+=line(c.totLab||"Total",c.tot,"tot");
+  if(c.extra) rows+=c.extra.map(r=>line(r[0],r.slice(1))).join("");
+  if(c.shared) rows+=line(c.shared[0],c.shared[1]);
+  const y1=c.tot?c.tot[0]:null;
+  const body=`<p class="fynote">Budget 2025 (Nov 4, 2025) set out the Comprehensive Expenditure Review: planned reductions in spending by organisation, starting in FY 2026–27. Amounts are in millions, on an accrual basis, as published; they may not add up exactly because of rounding. Reductions for FY 2026–27 are to be reflected in that year's Estimates.</p>
+    <div class="sctwrap"><table class="sct nodesc"><caption>${fEsc(c.org)} · planned reductions</caption><thead>${head}</thead><tbody>${rows}</tbody></table></div>
+    ${c.note?`<p class="note">${fEsc(c.note)}</p>`:""}
+    <p class="note">Themes, as Budget 2025 names them: modernising government operations (running the department more efficiently), streamlining program delivery, and recalibrating government programs (changing or ending programs).</p>
+    <div class="src">Source: ${fA(CER25_SRC)}</div>`;
+  return fRoll("−","bs","Budget 2025 planned reductions","Comprehensive Expenditure Review, FY 2026–27 onward",y1!=null?m(y1)+" in FY 2026–27":"Shared amount","",body);
+}
 function fedYearPanel(D){
   if(typeof pvYear!=="function"||typeof PA25_TOT==="undefined") return "";
   const T=D.map(d=>[d,PA25_TOT[d.id]]).filter(x=>x[1]);
@@ -3455,11 +3523,22 @@ function fedYearPanel(D){
     ["Deficit","The deficit was $39.3 billion. The Government reports this was $27.5 billion lower than projected in the Spring Economic Update 2026, citing lower program spending and stronger revenues.",""],
     ["Within budget",`${T.length-over.length} of ${T.length} departments spent no more than their starting budget${overT.length?"":", and none spent more than Parliament approved"}.`,""],
     ["Goals",G.length?`Departments rated ${gm.toLocaleString("en-CA")} of ${(gm+gn).toLocaleString("en-CA")} assessed goals as met.`:"",""]].filter(r=>r[1])],
+   ["Audited results for the whole government",[
+    ["Clean audit opinion","The Auditor General gave an unmodified (clean) audit opinion on the Government of Canada's consolidated financial statements for FY 2025–26, the 28th year in a row.",fA(FED_OAG26)],
+    ...FED_GOV26.rows.map(r=>{const w=v=>(v<0?"−":"")+"$"+Math.abs(v).toLocaleString("en-CA")+"M";return [r[0],`${w(r[1])} in FY 2025–26; ${w(r[2])} in FY 2024–25.`,""];}),
+    ["Federal debt as a share of the economy",`${FED_GOV26.gdp[0]} of GDP at March 31, 2026; ${FED_GOV26.gdp[1]} a year earlier.`,"Amounts were published in billions to one decimal and are shown here in millions. "+fA(FED_AFR26)]]],
+   ["Auditor General's observations",[
+    ["National Defence inventory","Concerns about National Defence's inventory accounting were raised for the 23rd year in a row. The errors understated the annual deficit by an estimated $751M.",""],
+    ["Operating expenses","Errors in operating expenses overstated the annual deficit by an estimated $1,000M.",""],
+    ["Public Service Pension Fund","For the second year, the surplus was reduced to the maximum allowed by law: $904M was moved to the Consolidated Revenue Fund, for a two-year total of $2,800M.",""],
+    ["COVID-19 programs","About $4,500M in COVID-19 benefits were written off as not recoverable. $7,200M in Canada Emergency Business Account loans remained outstanding, of which $5,600M is identified as likely uncollectable.",""],
+    ["Pay","18% of employees tested had an error in their basic or acting pay; 70% of those errors came from delays in processing pay changes.",""],
+    ["System access","The audit found recurring weaknesses in controls over access to key government financial systems.",fA(FED_OAG26)]]],
    ["Did not meet the plan",[
     ["Spending over budget",`${over.length} of ${T.length} departments spent more than their starting budget, led by National Defence.`,""],
     ["Unspent funding",`${bn(lap)} approved for these departments went unspent, including ${top.map(x=>bn(x[1].lapsed)+" at "+fEsc(x[0].name)).join(" and ")}.`,""],
     ["Goals not met",G.length?`${gn.toLocaleString("en-CA")} goals were rated not met by the departments themselves.`:"",""]].filter(r=>r[1])]
-  ],[fA(PA25_SRC),fA(FED_AFR26)].concat(typeof DRR25_SRC!=="undefined"?[fA(DRR25_SRC)]:[]).join(" · "));
+  ],[fA(PA25_SRC),fA(FED_AFR26),fA(FED_OAG26)].concat(typeof DRR25_SRC!=="undefined"?[fA(DRR25_SRC)]:[]).join(" · "));
   return `<div class="fstack">${fRoll("i","bs","What happened in FY 2025–26","Highlights: key events and results against plan",over.length+" of "+T.length+" over starting budget","up",body)}</div>`;
 }
 function fedOverview(){
@@ -3522,12 +3601,13 @@ function fedOverview(){
       ${PA?`<li><b>Share of total approved spent:</b> from the audited Public Accounts. Government-wide: ${fB(FSC.pa24.tot.auth)} approved, ${fB(FSC.pa24.tot.used)} spent, ${fB(FSC.pa24.tot.lapsed)} not spent (${fA(FSC.pa24.src)}).</li>`:""}
       <li><b>Reasons published:</b> programs that were off budget by at least 10% and $1M, and how many of them include the department's reason in the open data. A department may still explain them in its Departmental Results Report.</li>`},
    y26:{lab:"FY 2026–27",sub:"this year: plans",
-    cols:[["Budget","2026–27 Departmental Plan"],["Change","from FY 2025–26 plan"],["Staff planned","full-time staff"]],
-    row:d=>{const ch=d.plan.y25&&!d.plan.cmp26?(d.plan.y26-d.plan.y25)/d.plan.y25*100:null;return td(d.plan.y26,fB(d.plan.y26))+(ch!=null?td(ch,vsP(ch)):td(null,`<span class="muted">${d.plan.cmp26?"Not comparable":"—"}</span>`))+td(d.plan.f26,fN(d.plan.f26));},
-    tot:`<td>${fB(p26)}</td><td>${vsP((p26-p25)/p25*100)}</td><td>${fN(f26)}</td>`,
+    cols:[["Budget","2026–27 Departmental Plan"],["Change","from FY 2025–26 plan"],["Staff planned","full-time staff"],["Planned reduction","Budget 2025, for FY 2026–27"]],
+    row:d=>{const ch=d.plan.y25&&!d.plan.cmp26?(d.plan.y26-d.plan.y25)/d.plan.y25*100:null, cr=typeof CER25!=="undefined"&&CER25[d.id]&&CER25[d.id].tot?CER25[d.id].tot[0]:null;return td(d.plan.y26,fB(d.plan.y26))+(ch!=null?td(ch,vsP(ch)):td(null,`<span class="muted">${d.plan.cmp26?"Not comparable":"—"}</span>`))+td(d.plan.f26,fN(d.plan.f26))+(cr!=null?td(cr,"$"+cr.toLocaleString("en-CA",{minimumFractionDigits:1,maximumFractionDigits:1})+"M"):td(null,'<span class="muted">Shared</span>'));},
+    tot:`<td>${fB(p26)}</td><td>${vsP((p26-p25)/p25*100)}</td><td>${fN(f26)}</td><td>${typeof CER25_GOV!=="undefined"?"$"+CER25_GOV.tot[0].toLocaleString("en-CA")+"M <small>all organisations</small>":""}</td>`,
     totLab:`all ${D.length} departments`,
     notes:`<li><b>Budget</b> is planned spending in each department's 2026–27 Departmental Plan. It does not include Budget 2026 (Nov 5, 2026) proposals or funding added during the year; each department's FY 2026–27 section shows the Supplementary Estimates approved so far.</li>
-      <li><b>Not comparable:</b> the department's plan says its FY 2026–27 amounts cannot be compared directly with FY 2025–26, for example because of the Coast Guard's move to National Defence.</li>`}
+      <li><b>Not comparable:</b> the department's plan says its FY 2026–27 amounts cannot be compared directly with FY 2025–26, for example because of the Coast Guard's move to National Defence.</li>
+      <li><b>Planned reduction:</b> the department's own planned reduction for FY 2026–27 from Budget 2025's Comprehensive Expenditure Review (accrual basis). The Canada Revenue Agency figure is net of savings it reinvests. Veterans Affairs is much smaller on a cash basis ($88.0M). "Shared": the regional development agencies have one combined amount. The total row is Budget 2025's total for all organisations reviewed, including agencies and Crown corporations not listed here. ${typeof CER25_SRC!=="undefined"?fA(CER25_SRC):""}</li>`}
   };
   const tbl=k=>{const v=V[k];return `<div class="sctwrap"><table class="sct fedtbl"><caption>${D.length} departments · ${v.lab} · select a name for its dashboard, or a heading to sort</caption><thead><tr><th scope="col"><button class="fsort" data-c="0">Department</button></th>${v.cols.map((c,i)=>`<th scope="col"><button class="fsort" data-c="${i+1}">${c[0]}<small class="fth">${c[1]}</small></button></th>`).join("")}</tr></thead><tbody>${D.map(d=>`<tr>${nm(d)}${v.row(d)}</tr>`).join("")}</tbody>
      <tfoot><tr class="tot"><th scope="row">Total<small class="fcr">${v.totLab}</small></th>${v.tot}</tr></tfoot></table></div>
@@ -3618,7 +3698,7 @@ function fedDept(id,tab0){
   const intro=`<p class="pagelede">${fEsc(d.ov)}</p>${d.ai||d.ai26?`<div class="why aibox"><b>AI and digital.</b> ${fEsc(d.ai)}${d.ai26&&d.ai26.length?`<ul class="aiu">${d.ai26.map(x=>`<li>${fEsc(x[0])} <span class="muted">(${fEsc(x[1])}${x[2]?", p. "+x[2]:""})</span></li>`).join("")}</ul>`:`<span class="muted"> Budget 2026 (Nov 5, 2026) names no AI measure for this department.</span>`}<div class="src">Source: ${rep("2025","Goals","2025–26 Departmental Plan")} · ${fA(FSC_SRC.ai)}${typeof B26_SRC!=="undefined"?" · "+fA(B26_SRC):""}</div></div>`:""}`;
   const panes={
 
-   y26:(()=>{const e=est26Block(d); return `<p class="fynote">${FYR(2026)}. Click a section to open it.</p>`+(e?e.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+e.fund+e.bud+e.supp+e.adj+e.tot+`</div><h4 class="fgrp">Plan</h4>`:"")+`${d.tabNotes&&d.tabNotes.y26?`<div class="why"><b>${fEsc(d.tabNotes.y26[0])}.</b> ${fEsc(d.tabNotes.y26[1])}</div>`:""}<div class="dsh-kpis k2">${[
+   y26:(()=>{const e=est26Block(d); return `<p class="fynote">${FYR(2026)}. Click a section to open it.</p>`+(e?e.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+e.fund+e.bud+e.supp+e.adj+e.tot+cerBlock(d)+`</div><h4 class="fgrp">Plan</h4>`:(cerBlock(d)?`<div class="fstack">`+cerBlock(d)+`</div><h4 class="fgrp">Plan</h4>`:""))+`${d.tabNotes&&d.tabNotes.y26?`<div class="why"><b>${fEsc(d.tabNotes.y26[0])}.</b> ${fEsc(d.tabNotes.y26[1])}</div>`:""}<div class="dsh-kpis k2">${[
        ["Budget",fB(d.plan.y26),fPill("neu",d.plan.cmp26?d.plan.cmp26:d.plan.y25?vsP((d.plan.y26-d.plan.y25)/d.plan.y25*100)+" vs FY 2025–26 budget":"Budget"),d.plan.s26?"From the "+d.plan.s26:"Estimate in the 2025–26 Departmental Plan",""],
        ["Staff planned",fN(d.plan.f26),fPill("neu",d.plan.cmp26?"Not comparable with FY 2025–26":d.plan.f25?vsP((d.plan.f26-d.plan.f25)/d.plan.f25*100)+" vs FY 2025–26":"Budget"),"Counted as full-time staff",""]].map(fCard).join("")}</div>
      ${crpTbl([["FY 2026–27 budget",c=>fB(c[2])],["Change from FY 2025–26",c=>d.crpNote&&d.crpNote[c[0]]?`<span class="fcrn">${fEsc(d.crpNote[c[0]])}</span>`:c[1]?vsP((c[2]-c[1])/c[1]*100):"—"]],"FY 2026–27 · budget by main area of work",d.crp26)}${d.crp26note?`<p class="note">${fEsc(d.crp26note)}</p>`:""}${(()=>{const X=typeof EST26!=="undefined"&&EST26[d.id];if(!X||!d.plan.s26)return "";const me=X.A.reduce((t,r)=>t+r[2],0);return Math.abs(me-d.plan.y26)/me>0.005?`<p class="note">The ${fEsc(d.plan.s26)} counts ${fB(d.plan.y26)} as planned spending for FY 2026–27. The Main Estimates (section A above) show ${fB(me)}. The two documents count some items differently.</p>`:"";})()}
@@ -3629,7 +3709,7 @@ function fedDept(id,tab0){
      const pa=T?paBlock(d,null,{a:T,X:PA25_DATA[d.id]||{},src:PA25_SRC,pp:"",fy:"FY 2025–26"}):null;
      const meA=e&&typeof EST25!=="undefined"&&EST25[d.id]?EST25[d.id].A.reduce((t,r)=>t+r[r.length-1],0):null, nb=T&&meA!=null?meA-T.main:0;
      const bud=e?e.bud.replace("</div></details>",(Math.abs(nb)>=5e4?`<p class="note">The Main Estimates above also include ${fB(nb)} for loans, investments and advances (non-budgetary). The Public Accounts count these separately, so the budget used on this page is ${fB(T.main)}.</p>`:"")+"</div></details>"):"";
-     return `<p class="fynote">${FYR(2025)}. Final results: audited Public Accounts, tabled Nov 6, 2026. Click a section to open it.</p>`+(pa?pa.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+pa.fund+bud+pa.supp+pa.adj+pa.prev+pa.tot+`</div>`:(e?e.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+e.fund+e.bud+e.supp+e.adj+e.tot+`</div>`:""))+`<h4 class="fgrp">Plan</h4>${d.tabNotes&&d.tabNotes.y25?`<div class="why"><b>${fEsc(d.tabNotes.y25[0])}.</b> ${fEsc(d.tabNotes.y25[1])}</div>`:""}<div class="dsh-kpis k2">${[
+     return `<p class="fynote">${FYR(2025)}. Final results: audited Public Accounts, tabled Nov 6, 2026. Click a section to open it.</p>`+(d.id===20?`<div class="why"><b>Auditor General.</b> For the 23rd year in a row, the audit of the Government of Canada's FY 2025–26 financial statements raised concerns about National Defence's inventory accounting. The errors understated the government's annual deficit by an estimated $751M. ${fA(FED_OAG26)}</div>`:"")+(pa?pa.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+pa.fund+bud+pa.supp+pa.adj+pa.prev+pa.tot+`</div>`:(e?e.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+e.fund+e.bud+e.supp+e.adj+e.tot+`</div>`:""))+`<h4 class="fgrp">Plan</h4>${d.tabNotes&&d.tabNotes.y25?`<div class="why"><b>${fEsc(d.tabNotes.y25[0])}.</b> ${fEsc(d.tabNotes.y25[1])}</div>`:""}<div class="dsh-kpis k2">${[
        ["Budget in the plan",fB(d.plan.y25),fPill("neu","2025–26 Departmental Plan"),"Planned spending at the start of the year",""],
        ["Staff planned",fN(d.plan.f25),fPill("neu","Plan"),"Counted as full-time staff",""]].map(fCard).join("")}</div>
      ${crpTbl([["FY 2025–26 budget",c=>fB(c[1])]],"FY 2025–26 · budget by main area of work")}
@@ -5320,8 +5400,8 @@ const SOS_RIDING={"Ruby Sahota":"Brampton North—Caledon, ON","Buckley Belanger
  "Adam van Koeverden":"Burlington North—Milton West, ON","John Zerucelli":"Etobicoke North, ON"};
 
 const BC_TRANSITION={
- text:"<b>Government in transition.</b> BC's snap election on Oct 24, 2026 gave the BC Conservatives a majority in preliminary results. Lorne Doerkson is premier-designate; he can be sworn in once results are certified, expected Nov 18. David Eby, who resigned as NDP leader on election night, remains premier until then. This wheel shows the outgoing NDP Cabinet, which will be replaced.",
- srcs:[["The Hub, Oct 26 2026","https://thehub.ca/2026/10/26/b-c-conservatives-win-majority-as-ebys-snap-election-gamble-ends-ndp-rule/"],["Victoria Buzz, Oct 26 2026","https://victoriabuzz.com/2026/10/whats-next-for-premier-elect-doerkson-and-the-bc-conservatives/"],["Wikipedia: 2026 BC general election","https://en.wikipedia.org/wiki/2026_British_Columbia_general_election"]]
+ text:"<b>New government.</b> BC's snap election on Oct 24, 2026 gave the BC Conservatives a majority. The final count gave the Conservatives 64 seats, the NDP 27 and the Greens 2, and judicial recounts in Kelowna Centre and Ladysmith-Oceanside confirmed both leaders in late November. Lorne Doerkson was sworn in as Premier on Nov 20, 2026.",
+ srcs:[["The Canadian Press: Judicial recount confirms winner of two ridings in B.C. provincial election, Nov 25 2026","https://ca.news.yahoo.com/judicial-recount-confirms-winner-two-161942470.html"],["The Hub, Oct 26 2026","https://thehub.ca/2026/10/26/b-c-conservatives-win-majority-as-ebys-snap-election-gamble-ends-ndp-rule/"],["Victoria Buzz, Oct 26 2026","https://victoriabuzz.com/2026/10/whats-next-for-premier-elect-doerkson-and-the-bc-conservatives/"],["Wikipedia: 2026 BC general election","https://en.wikipedia.org/wiki/2026_British_Columbia_general_election"]]
 };
 const NOT_RUNNING_SRC=["Wikipedia: 2026 BC general election","https://en.wikipedia.org/wiki/2026_British_Columbia_general_election"];
 
@@ -5338,7 +5418,7 @@ const NEWS=[
   ents:[["federal","hub"]],go:"fedbudget",src:["Government of Canada: Budget 2026","https://budget.canada.ca"]},
  {date:"2026-11-01",tag:"Election",title:"Six federal by-elections called for December 7",text:"By-elections will be held on December 7, 2026. Results may change seat counts in the House of Commons.",
   ents:[["federal","hub"]],src:["PMO, Nov 1 2026","https://www.pm.gc.ca/en/news/news-releases/2026/11/01/prime-minister-carney-announces-elections"]},
- {date:"2026-10-24",tag:"Election",title:"B.C. election: BC Conservatives win a majority",text:"The final count gave the Conservatives 64 seats, the NDP 27 and the Greens 2. Lorne Doerkson was sworn in as Premier on Nov 20.",
+ {date:"2026-10-24",tag:"Election",title:"B.C. election: BC Conservatives win a majority",text:"The final count gave the Conservatives 64 seats, the NDP 27 and the Greens 2, and judicial recounts in late November confirmed the two closest seats. Lorne Doerkson was sworn in as Premier on Nov 20.",
   ents:[],people:[["Lorne Doerkson","con"],["David Eby","ndp"]],go:"bcscore",src:BC_TRANSITION.srcs[0]},
  {date:"2026-10-21",tag:"Government",title:"Québec: Paul St-Pierre Plamondon sworn in as Premier",text:"The Parti Québécois formed a minority government after the October 5, 2026 election, with 60 of 127 seats. The Premier named a Conseil des ministres of 22 ministers. See the new National Assembly page.",
   ents:[],go:"qcleg",src:["CTV News / The Canadian Press, Oct 21 2026","https://www.ctvnews.ca/montreal/article/quebec-premier-designate-paul-st-pierre-plamondon-to-be-sworn-in-and-unveil-cabinet/"]},
@@ -5356,6 +5436,8 @@ const COMING=[
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-12-02","fedscore","Federal: Budget 2025 planned reductions (Comprehensive Expenditure Review, Annex 3) added to each department's FY 2026–27 section and as a column in the FY 2026–27 table. The FY 2025–26 \"What happened\" panel now has the audited government-wide results from the Annual Financial Report (revenues $526,400M, deficit $39,300M, federal debt $1,306,100M) and the Auditor General's clean opinion and observations; National Defence's page notes the inventory observation."],
+ ["2026-12-02","bcleg","B.C.: judicial recounts confirmed Kristina Loewen in Kelowna Centre (46 votes) and Stephanie Higginson in Ladysmith-Oceanside (47 votes). Final standings: Conservatives 64, NDP 27, Greens 2."],
  ["2026-12-02","fedscore","Department and ministry pages (federal, provinces and territories): the left Sections menu is replaced by the same big year buttons used on the overview pages."],
  ["2026-12-02","qcleg","Québec: deputy ministers (sous-ministres) added for all 18 ministries, with Frédéric Guay as Secrétaire général et greffier du Conseil exécutif and Julie Blackburn as Secrétaire du Conseil du trésor, from the Secrétariat aux emplois supérieurs list of November 11, 2026. The municipal ministry now has its full name, Affaires municipales, Régions et Occupation du territoire. Québec solidaire is shown as the third opposition group under the agreement among the parties in late November 2026. No seating plan for the new legislature had been tabled as of December 2."],
  ["2026-12-02","vicscore","Victoria and Mississauga: the scorecard buttons now read Council Scorecard, and the repeated \"What happened in 2025\" heading is removed."],
@@ -6852,7 +6934,8 @@ const BC_TIMELINE=[
  ["2026-11-10","Final count complete","Conservatives 64, NDP 27, Greens 2. Burnaby South-Metrotown changed to the Conservatives (David Xie, 64 votes). Kelowna Centre (43 votes) and Ladysmith-Oceanside (50 votes) went to judicial recounts."],
  ["2026-11-17","Writs returned","Members are declared elected."],
  ["2026-11-19","Conservative MLAs sworn in","The 64 Conservative MLAs took their oaths. NDP and Green MLAs take theirs the following week."],
- ["2026-11-20","Premier and Cabinet sworn in","Lorne Doerkson became Premier with 18 ministers, 6 ministers of state and 12 parliamentary secretaries. Ministries went from 23 to 18."]
+ ["2026-11-20","Premier and Cabinet sworn in","Lorne Doerkson became Premier with 18 ministers, 6 ministers of state and 12 parliamentary secretaries. Ministries went from 23 to 18."],
+ ["2026-11-24","Judicial recounts complete","Both recounts confirmed the leaders: Kristina Loewen (Conservative) in Kelowna Centre by 46 votes and Stephanie Higginson (NDP) in Ladysmith-Oceanside by 47 votes. Final standings: Conservatives 64, NDP 27, Greens 2."]
 ];
 CH.bcleg={id:"bcleg",title:"Legislative Assembly of British Columbia",fr:"Assemblée législative de la Colombie-Britannique",kicker:"",rows:5,memberNoun:"MLA",placeNoun:"Riding",
   groups:{con:{name:"Conservative Party of British Columbia",short:"CON",color:"var(--p-con)"},ndp:{name:"BC New Democratic Party",short:"NDP",color:"var(--p-ndp)"},grn:{name:"BC Green Party",short:"GRN",color:"var(--p-grn)"}},
@@ -7083,8 +7166,8 @@ function bmTip(e,d){
 function bmPanel(key){
   const D=BM.D, G=D.G, C=D.C, el=document.getElementById("bm-panel"); let h="";
   const seatLine=m=>m?`<div class="where"><div class="kicker">Seat in the Legislature</div><div><b>${m.side==="gov"?"Government side":"Opposition side"}</b></div><div class="muted" style="font-size:12px">Highlighted on the map. Grouped by party until the Legislature publishes its seating plan.</div></div>`:"";
-  const RECOUNT={"Ladysmith-Oceanside":"won by 50 votes in the final count","Kelowna Centre":"won by 43 votes in the final count"};
-  const close=m=>m&&RECOUNT[m.place]?`<div class="note warnnote">Judicial recount: ${m.name} ${RECOUNT[m.place]}. A court recount was due; this page has not seen its result.</div>`:"";
+  const RECOUNT={"Ladysmith-Oceanside":"won by 47 votes, confirmed by judicial recount (Nov 2026; 50 votes at final count)","Kelowna Centre":"won by 46 votes, confirmed by judicial recount on Nov 24, 2026 (43 votes at final count)"};
+  const close=m=>m&&RECOUNT[m.place]?`<div class="note">Judicial recount: ${m.name} ${RECOUNT[m.place]}. Source: The Canadian Press, Nov 25, 2026.</div>`:"";
   const head=(m,kicker,grp,place)=>{ const gr=grp||m.group; return `<div class="pband" style="--pc:${G[gr].color}"></div><div class="who"><div class="ava" style="--pc:${G[gr].color}" aria-hidden="true">${initials(m.name)}</div><div class="who-t"><div class="kicker">${kicker}</div><h2>${m.name}</h2><div class="party"><i style="background:${G[gr].color}"></i><span>${G[gr].name}${place?" · "+place:""}</span></div></div></div>`; };
   const dmList=o=>`<ul class="list">${o.heads.map(x=>`<li class="item"><span class="nm">${x.name}</span><span class="rl">${x.role}</span>${srcA(BC_S[x.src])}</li>`).join("")}</ul>`;
   const psOf=n=>BC_PS.find(x=>x[0]===n), mosOf=n=>BC_MOS.find(x=>x[0]===n);

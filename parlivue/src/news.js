@@ -18,8 +18,8 @@ const SOS_RIDING={"Ruby Sahota":"Brampton North—Caledon, ON","Buckley Belanger
  "Adam van Koeverden":"Burlington North—Milton West, ON","John Zerucelli":"Etobicoke North, ON"};
 
 const BC_TRANSITION={
- text:"<b>Government in transition.</b> BC's snap election on Oct 24, 2026 gave the BC Conservatives a majority in preliminary results. Lorne Doerkson is premier-designate; he can be sworn in once results are certified, expected Nov 18. David Eby, who resigned as NDP leader on election night, remains premier until then. This wheel shows the outgoing NDP Cabinet, which will be replaced.",
- srcs:[["The Hub, Oct 26 2026","https://thehub.ca/2026/10/26/b-c-conservatives-win-majority-as-ebys-snap-election-gamble-ends-ndp-rule/"],["Victoria Buzz, Oct 26 2026","https://victoriabuzz.com/2026/10/whats-next-for-premier-elect-doerkson-and-the-bc-conservatives/"],["Wikipedia: 2026 BC general election","https://en.wikipedia.org/wiki/2026_British_Columbia_general_election"]]
+ text:"<b>New government.</b> BC's snap election on Oct 24, 2026 gave the BC Conservatives a majority. The final count gave the Conservatives 64 seats, the NDP 27 and the Greens 2, and judicial recounts in Kelowna Centre and Ladysmith-Oceanside confirmed both leaders in late November. Lorne Doerkson was sworn in as Premier on Nov 20, 2026.",
+ srcs:[["The Canadian Press: Judicial recount confirms winner of two ridings in B.C. provincial election, Nov 25 2026","https://ca.news.yahoo.com/judicial-recount-confirms-winner-two-161942470.html"],["The Hub, Oct 26 2026","https://thehub.ca/2026/10/26/b-c-conservatives-win-majority-as-ebys-snap-election-gamble-ends-ndp-rule/"],["Victoria Buzz, Oct 26 2026","https://victoriabuzz.com/2026/10/whats-next-for-premier-elect-doerkson-and-the-bc-conservatives/"],["Wikipedia: 2026 BC general election","https://en.wikipedia.org/wiki/2026_British_Columbia_general_election"]]
 };
 const NOT_RUNNING_SRC=["Wikipedia: 2026 BC general election","https://en.wikipedia.org/wiki/2026_British_Columbia_general_election"];
 
@@ -36,7 +36,7 @@ const NEWS=[
   ents:[["federal","hub"]],go:"fedbudget",src:["Government of Canada: Budget 2026","https://budget.canada.ca"]},
  {date:"2026-11-01",tag:"Election",title:"Six federal by-elections called for December 7",text:"By-elections will be held on December 7, 2026. Results may change seat counts in the House of Commons.",
   ents:[["federal","hub"]],src:["PMO, Nov 1 2026","https://www.pm.gc.ca/en/news/news-releases/2026/11/01/prime-minister-carney-announces-elections"]},
- {date:"2026-10-24",tag:"Election",title:"B.C. election: BC Conservatives win a majority",text:"The final count gave the Conservatives 64 seats, the NDP 27 and the Greens 2. Lorne Doerkson was sworn in as Premier on Nov 20.",
+ {date:"2026-10-24",tag:"Election",title:"B.C. election: BC Conservatives win a majority",text:"The final count gave the Conservatives 64 seats, the NDP 27 and the Greens 2, and judicial recounts in late November confirmed the two closest seats. Lorne Doerkson was sworn in as Premier on Nov 20.",
   ents:[],people:[["Lorne Doerkson","con"],["David Eby","ndp"]],go:"bcscore",src:BC_TRANSITION.srcs[0]},
  {date:"2026-10-21",tag:"Government",title:"Québec: Paul St-Pierre Plamondon sworn in as Premier",text:"The Parti Québécois formed a minority government after the October 5, 2026 election, with 60 of 127 seats. The Premier named a Conseil des ministres of 22 ministers. See the new National Assembly page.",
   ents:[],go:"qcleg",src:["CTV News / The Canadian Press, Oct 21 2026","https://www.ctvnews.ca/montreal/article/quebec-premier-designate-paul-st-pierre-plamondon-to-be-sworn-in-and-unveil-cabinet/"]},
@@ -54,6 +54,8 @@ const COMING=[
 ];
 /* Site updates: data changes on ParliVue. Add a line each time a scorecard's data changes. Newest first. */
 const SITE_UPDATES=[
+ ["2026-12-02","fedscore","Federal: Budget 2025 planned reductions (Comprehensive Expenditure Review, Annex 3) added to each department's FY 2026–27 section and as a column in the FY 2026–27 table. The FY 2025–26 \"What happened\" panel now has the audited government-wide results from the Annual Financial Report (revenues $526,400M, deficit $39,300M, federal debt $1,306,100M) and the Auditor General's clean opinion and observations; National Defence's page notes the inventory observation."],
+ ["2026-12-02","bcleg","B.C.: judicial recounts confirmed Kristina Loewen in Kelowna Centre (46 votes) and Stephanie Higginson in Ladysmith-Oceanside (47 votes). Final standings: Conservatives 64, NDP 27, Greens 2."],
  ["2026-12-02","fedscore","Department and ministry pages (federal, provinces and territories): the left Sections menu is replaced by the same big year buttons used on the overview pages."],
  ["2026-12-02","qcleg","Québec: deputy ministers (sous-ministres) added for all 18 ministries, with Frédéric Guay as Secrétaire général et greffier du Conseil exécutif and Julie Blackburn as Secrétaire du Conseil du trésor, from the Secrétariat aux emplois supérieurs list of November 11, 2026. The municipal ministry now has its full name, Affaires municipales, Régions et Occupation du territoire. Québec solidaire is shown as the third opposition group under the agreement among the parties in late November 2026. No seating plan for the new legislature had been tabled as of December 2."],
  ["2026-12-02","vicscore","Victoria and Mississauga: the scorecard buttons now read Council Scorecard, and the repeated \"What happened in 2025\" heading is removed."],

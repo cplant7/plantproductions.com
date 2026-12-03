@@ -246,6 +246,30 @@ function fedCycle(){
     <div class="src">Source: ${fA(["Treasury Board of Canada Secretariat: Reporting cycle (updated Aug 24, 2026)","https://www.canada.ca/en/treasury-board-secretariat/services/planned-government-spending/expenditure-management-system/reporting-cycle.html"])}</div>`,false);
 }
 const FED_AFR26=["Department of Finance: Annual Financial Report of the Government of Canada, Fiscal Year 2025–2026","https://www.canada.ca/en/department-finance/services/publications/annual-financial-report/2026.html"];
+const FED_OAG26=["Office of the Auditor General of Canada: Commentary on the 2025–2026 Financial Audits (Nov 9, 2026)","https://www.canada.ca/en/auditor-general/our-work/audit-reports/27-202611-commentary-financial-audits-2025-2026.html"];
+/* Audited government-wide results, $ millions, from the Annual Financial Report 2025–26 (published Nov 6, 2026; amounts published in billions to one decimal). */
+const FED_GOV26={y:"FY 2025–26",p:"FY 2024–25",rows:[
+ ["Revenues",526400,511000],["Program expenses, excluding net actuarial losses",498500,489900],["Public debt charges",53500,53400],
+ ["Net actuarial losses",13600,4000],["Total expenses",565700,547300],["Budgetary balance (deficit)",-39300,-36300],["Federal debt (accumulated deficit)",1306100,1266500]],
+ gdp:["40.2%","40.7%"]};
+/* Budget 2025 Comprehensive Expenditure Review: planned reductions for one department (fed_cer25.js). Newest year first. */
+function cerBlock(d){
+  if(typeof CER25==="undefined"||!CER25[d.id]) return "";
+  const c=CER25[d.id], ord=[4,3,2,1,0], m=v=>v==null?"—":(v<0?"−":"")+"$"+Math.abs(v).toLocaleString("en-CA",{minimumFractionDigits:1,maximumFractionDigits:1})+"M";
+  const head=`<tr><th scope="col">Planned reduction</th>${ord.map(i=>`<th scope="col">${CER25_YRS[i]}</th>`).join("")}</tr>`;
+  const line=(lab,v,cls)=>`<tr${cls?` class="${cls}"`:""}><th scope="row">${lab}</th>${ord.map(i=>`<td>${m(v[i])}</td>`).join("")}</tr>`;
+  let rows=c.rows.map(r=>line(r[0],r.slice(1))).join("");
+  if(c.tot) rows+=line(c.totLab||"Total",c.tot,"tot");
+  if(c.extra) rows+=c.extra.map(r=>line(r[0],r.slice(1))).join("");
+  if(c.shared) rows+=line(c.shared[0],c.shared[1]);
+  const y1=c.tot?c.tot[0]:null;
+  const body=`<p class="fynote">Budget 2025 (Nov 4, 2025) set out the Comprehensive Expenditure Review: planned reductions in spending by organisation, starting in FY 2026–27. Amounts are in millions, on an accrual basis, as published; they may not add up exactly because of rounding. Reductions for FY 2026–27 are to be reflected in that year's Estimates.</p>
+    <div class="sctwrap"><table class="sct nodesc"><caption>${fEsc(c.org)} · planned reductions</caption><thead>${head}</thead><tbody>${rows}</tbody></table></div>
+    ${c.note?`<p class="note">${fEsc(c.note)}</p>`:""}
+    <p class="note">Themes, as Budget 2025 names them: modernising government operations (running the department more efficiently), streamlining program delivery, and recalibrating government programs (changing or ending programs).</p>
+    <div class="src">Source: ${fA(CER25_SRC)}</div>`;
+  return fRoll("−","bs","Budget 2025 planned reductions","Comprehensive Expenditure Review, FY 2026–27 onward",y1!=null?m(y1)+" in FY 2026–27":"Shared amount","",body);
+}
 function fedYearPanel(D){
   if(typeof pvYear!=="function"||typeof PA25_TOT==="undefined") return "";
   const T=D.map(d=>[d,PA25_TOT[d.id]]).filter(x=>x[1]);
@@ -263,11 +287,22 @@ function fedYearPanel(D){
     ["Deficit","The deficit was $39.3 billion. The Government reports this was $27.5 billion lower than projected in the Spring Economic Update 2026, citing lower program spending and stronger revenues.",""],
     ["Within budget",`${T.length-over.length} of ${T.length} departments spent no more than their starting budget${overT.length?"":", and none spent more than Parliament approved"}.`,""],
     ["Goals",G.length?`Departments rated ${gm.toLocaleString("en-CA")} of ${(gm+gn).toLocaleString("en-CA")} assessed goals as met.`:"",""]].filter(r=>r[1])],
+   ["Audited results for the whole government",[
+    ["Clean audit opinion","The Auditor General gave an unmodified (clean) audit opinion on the Government of Canada's consolidated financial statements for FY 2025–26, the 28th year in a row.",fA(FED_OAG26)],
+    ...FED_GOV26.rows.map(r=>{const w=v=>(v<0?"−":"")+"$"+Math.abs(v).toLocaleString("en-CA")+"M";return [r[0],`${w(r[1])} in FY 2025–26; ${w(r[2])} in FY 2024–25.`,""];}),
+    ["Federal debt as a share of the economy",`${FED_GOV26.gdp[0]} of GDP at March 31, 2026; ${FED_GOV26.gdp[1]} a year earlier.`,"Amounts were published in billions to one decimal and are shown here in millions. "+fA(FED_AFR26)]]],
+   ["Auditor General's observations",[
+    ["National Defence inventory","Concerns about National Defence's inventory accounting were raised for the 23rd year in a row. The errors understated the annual deficit by an estimated $751M.",""],
+    ["Operating expenses","Errors in operating expenses overstated the annual deficit by an estimated $1,000M.",""],
+    ["Public Service Pension Fund","For the second year, the surplus was reduced to the maximum allowed by law: $904M was moved to the Consolidated Revenue Fund, for a two-year total of $2,800M.",""],
+    ["COVID-19 programs","About $4,500M in COVID-19 benefits were written off as not recoverable. $7,200M in Canada Emergency Business Account loans remained outstanding, of which $5,600M is identified as likely uncollectable.",""],
+    ["Pay","18% of employees tested had an error in their basic or acting pay; 70% of those errors came from delays in processing pay changes.",""],
+    ["System access","The audit found recurring weaknesses in controls over access to key government financial systems.",fA(FED_OAG26)]]],
    ["Did not meet the plan",[
     ["Spending over budget",`${over.length} of ${T.length} departments spent more than their starting budget, led by National Defence.`,""],
     ["Unspent funding",`${bn(lap)} approved for these departments went unspent, including ${top.map(x=>bn(x[1].lapsed)+" at "+fEsc(x[0].name)).join(" and ")}.`,""],
     ["Goals not met",G.length?`${gn.toLocaleString("en-CA")} goals were rated not met by the departments themselves.`:"",""]].filter(r=>r[1])]
-  ],[fA(PA25_SRC),fA(FED_AFR26)].concat(typeof DRR25_SRC!=="undefined"?[fA(DRR25_SRC)]:[]).join(" · "));
+  ],[fA(PA25_SRC),fA(FED_AFR26),fA(FED_OAG26)].concat(typeof DRR25_SRC!=="undefined"?[fA(DRR25_SRC)]:[]).join(" · "));
   return `<div class="fstack">${fRoll("i","bs","What happened in FY 2025–26","Highlights: key events and results against plan",over.length+" of "+T.length+" over starting budget","up",body)}</div>`;
 }
 function fedOverview(){
@@ -330,12 +365,13 @@ function fedOverview(){
       ${PA?`<li><b>Share of total approved spent:</b> from the audited Public Accounts. Government-wide: ${fB(FSC.pa24.tot.auth)} approved, ${fB(FSC.pa24.tot.used)} spent, ${fB(FSC.pa24.tot.lapsed)} not spent (${fA(FSC.pa24.src)}).</li>`:""}
       <li><b>Reasons published:</b> programs that were off budget by at least 10% and $1M, and how many of them include the department's reason in the open data. A department may still explain them in its Departmental Results Report.</li>`},
    y26:{lab:"FY 2026–27",sub:"this year: plans",
-    cols:[["Budget","2026–27 Departmental Plan"],["Change","from FY 2025–26 plan"],["Staff planned","full-time staff"]],
-    row:d=>{const ch=d.plan.y25&&!d.plan.cmp26?(d.plan.y26-d.plan.y25)/d.plan.y25*100:null;return td(d.plan.y26,fB(d.plan.y26))+(ch!=null?td(ch,vsP(ch)):td(null,`<span class="muted">${d.plan.cmp26?"Not comparable":"—"}</span>`))+td(d.plan.f26,fN(d.plan.f26));},
-    tot:`<td>${fB(p26)}</td><td>${vsP((p26-p25)/p25*100)}</td><td>${fN(f26)}</td>`,
+    cols:[["Budget","2026–27 Departmental Plan"],["Change","from FY 2025–26 plan"],["Staff planned","full-time staff"],["Planned reduction","Budget 2025, for FY 2026–27"]],
+    row:d=>{const ch=d.plan.y25&&!d.plan.cmp26?(d.plan.y26-d.plan.y25)/d.plan.y25*100:null, cr=typeof CER25!=="undefined"&&CER25[d.id]&&CER25[d.id].tot?CER25[d.id].tot[0]:null;return td(d.plan.y26,fB(d.plan.y26))+(ch!=null?td(ch,vsP(ch)):td(null,`<span class="muted">${d.plan.cmp26?"Not comparable":"—"}</span>`))+td(d.plan.f26,fN(d.plan.f26))+(cr!=null?td(cr,"$"+cr.toLocaleString("en-CA",{minimumFractionDigits:1,maximumFractionDigits:1})+"M"):td(null,'<span class="muted">Shared</span>'));},
+    tot:`<td>${fB(p26)}</td><td>${vsP((p26-p25)/p25*100)}</td><td>${fN(f26)}</td><td>${typeof CER25_GOV!=="undefined"?"$"+CER25_GOV.tot[0].toLocaleString("en-CA")+"M <small>all organisations</small>":""}</td>`,
     totLab:`all ${D.length} departments`,
     notes:`<li><b>Budget</b> is planned spending in each department's 2026–27 Departmental Plan. It does not include Budget 2026 (Nov 5, 2026) proposals or funding added during the year; each department's FY 2026–27 section shows the Supplementary Estimates approved so far.</li>
-      <li><b>Not comparable:</b> the department's plan says its FY 2026–27 amounts cannot be compared directly with FY 2025–26, for example because of the Coast Guard's move to National Defence.</li>`}
+      <li><b>Not comparable:</b> the department's plan says its FY 2026–27 amounts cannot be compared directly with FY 2025–26, for example because of the Coast Guard's move to National Defence.</li>
+      <li><b>Planned reduction:</b> the department's own planned reduction for FY 2026–27 from Budget 2025's Comprehensive Expenditure Review (accrual basis). The Canada Revenue Agency figure is net of savings it reinvests. Veterans Affairs is much smaller on a cash basis ($88.0M). "Shared": the regional development agencies have one combined amount. The total row is Budget 2025's total for all organisations reviewed, including agencies and Crown corporations not listed here. ${typeof CER25_SRC!=="undefined"?fA(CER25_SRC):""}</li>`}
   };
   const tbl=k=>{const v=V[k];return `<div class="sctwrap"><table class="sct fedtbl"><caption>${D.length} departments · ${v.lab} · select a name for its dashboard, or a heading to sort</caption><thead><tr><th scope="col"><button class="fsort" data-c="0">Department</button></th>${v.cols.map((c,i)=>`<th scope="col"><button class="fsort" data-c="${i+1}">${c[0]}<small class="fth">${c[1]}</small></button></th>`).join("")}</tr></thead><tbody>${D.map(d=>`<tr>${nm(d)}${v.row(d)}</tr>`).join("")}</tbody>
      <tfoot><tr class="tot"><th scope="row">Total<small class="fcr">${v.totLab}</small></th>${v.tot}</tr></tfoot></table></div>
@@ -426,7 +462,7 @@ function fedDept(id,tab0){
   const intro=`<p class="pagelede">${fEsc(d.ov)}</p>${d.ai||d.ai26?`<div class="why aibox"><b>AI and digital.</b> ${fEsc(d.ai)}${d.ai26&&d.ai26.length?`<ul class="aiu">${d.ai26.map(x=>`<li>${fEsc(x[0])} <span class="muted">(${fEsc(x[1])}${x[2]?", p. "+x[2]:""})</span></li>`).join("")}</ul>`:`<span class="muted"> Budget 2026 (Nov 5, 2026) names no AI measure for this department.</span>`}<div class="src">Source: ${rep("2025","Goals","2025–26 Departmental Plan")} · ${fA(FSC_SRC.ai)}${typeof B26_SRC!=="undefined"?" · "+fA(B26_SRC):""}</div></div>`:""}`;
   const panes={
 
-   y26:(()=>{const e=est26Block(d); return `<p class="fynote">${FYR(2026)}. Click a section to open it.</p>`+(e?e.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+e.fund+e.bud+e.supp+e.adj+e.tot+`</div><h4 class="fgrp">Plan</h4>`:"")+`${d.tabNotes&&d.tabNotes.y26?`<div class="why"><b>${fEsc(d.tabNotes.y26[0])}.</b> ${fEsc(d.tabNotes.y26[1])}</div>`:""}<div class="dsh-kpis k2">${[
+   y26:(()=>{const e=est26Block(d); return `<p class="fynote">${FYR(2026)}. Click a section to open it.</p>`+(e?e.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+e.fund+e.bud+e.supp+e.adj+e.tot+cerBlock(d)+`</div><h4 class="fgrp">Plan</h4>`:(cerBlock(d)?`<div class="fstack">`+cerBlock(d)+`</div><h4 class="fgrp">Plan</h4>`:""))+`${d.tabNotes&&d.tabNotes.y26?`<div class="why"><b>${fEsc(d.tabNotes.y26[0])}.</b> ${fEsc(d.tabNotes.y26[1])}</div>`:""}<div class="dsh-kpis k2">${[
        ["Budget",fB(d.plan.y26),fPill("neu",d.plan.cmp26?d.plan.cmp26:d.plan.y25?vsP((d.plan.y26-d.plan.y25)/d.plan.y25*100)+" vs FY 2025–26 budget":"Budget"),d.plan.s26?"From the "+d.plan.s26:"Estimate in the 2025–26 Departmental Plan",""],
        ["Staff planned",fN(d.plan.f26),fPill("neu",d.plan.cmp26?"Not comparable with FY 2025–26":d.plan.f25?vsP((d.plan.f26-d.plan.f25)/d.plan.f25*100)+" vs FY 2025–26":"Budget"),"Counted as full-time staff",""]].map(fCard).join("")}</div>
      ${crpTbl([["FY 2026–27 budget",c=>fB(c[2])],["Change from FY 2025–26",c=>d.crpNote&&d.crpNote[c[0]]?`<span class="fcrn">${fEsc(d.crpNote[c[0]])}</span>`:c[1]?vsP((c[2]-c[1])/c[1]*100):"—"]],"FY 2026–27 · budget by main area of work",d.crp26)}${d.crp26note?`<p class="note">${fEsc(d.crp26note)}</p>`:""}${(()=>{const X=typeof EST26!=="undefined"&&EST26[d.id];if(!X||!d.plan.s26)return "";const me=X.A.reduce((t,r)=>t+r[2],0);return Math.abs(me-d.plan.y26)/me>0.005?`<p class="note">The ${fEsc(d.plan.s26)} counts ${fB(d.plan.y26)} as planned spending for FY 2026–27. The Main Estimates (section A above) show ${fB(me)}. The two documents count some items differently.</p>`:"";})()}
@@ -437,7 +473,7 @@ function fedDept(id,tab0){
      const pa=T?paBlock(d,null,{a:T,X:PA25_DATA[d.id]||{},src:PA25_SRC,pp:"",fy:"FY 2025–26"}):null;
      const meA=e&&typeof EST25!=="undefined"&&EST25[d.id]?EST25[d.id].A.reduce((t,r)=>t+r[r.length-1],0):null, nb=T&&meA!=null?meA-T.main:0;
      const bud=e?e.bud.replace("</div></details>",(Math.abs(nb)>=5e4?`<p class="note">The Main Estimates above also include ${fB(nb)} for loans, investments and advances (non-budgetary). The Public Accounts count these separately, so the budget used on this page is ${fB(T.main)}.</p>`:"")+"</div></details>"):"";
-     return `<p class="fynote">${FYR(2025)}. Final results: audited Public Accounts, tabled Nov 6, 2026. Click a section to open it.</p>`+(pa?pa.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+pa.fund+bud+pa.supp+pa.adj+pa.prev+pa.tot+`</div>`:(e?e.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+e.fund+e.bud+e.supp+e.adj+e.tot+`</div>`:""))+`<h4 class="fgrp">Plan</h4>${d.tabNotes&&d.tabNotes.y25?`<div class="why"><b>${fEsc(d.tabNotes.y25[0])}.</b> ${fEsc(d.tabNotes.y25[1])}</div>`:""}<div class="dsh-kpis k2">${[
+     return `<p class="fynote">${FYR(2025)}. Final results: audited Public Accounts, tabled Nov 6, 2026. Click a section to open it.</p>`+(d.id===20?`<div class="why"><b>Auditor General.</b> For the 23rd year in a row, the audit of the Government of Canada's FY 2025–26 financial statements raised concerns about National Defence's inventory accounting. The errors understated the government's annual deficit by an estimated $751M. ${fA(FED_OAG26)}</div>`:"")+(pa?pa.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+pa.fund+bud+pa.supp+pa.adj+pa.prev+pa.tot+`</div>`:(e?e.cards+`<h4 class="fgrp">Financials</h4><div class="fstack">`+e.fund+e.bud+e.supp+e.adj+e.tot+`</div>`:""))+`<h4 class="fgrp">Plan</h4>${d.tabNotes&&d.tabNotes.y25?`<div class="why"><b>${fEsc(d.tabNotes.y25[0])}.</b> ${fEsc(d.tabNotes.y25[1])}</div>`:""}<div class="dsh-kpis k2">${[
        ["Budget in the plan",fB(d.plan.y25),fPill("neu","2025–26 Departmental Plan"),"Planned spending at the start of the year",""],
        ["Staff planned",fN(d.plan.f25),fPill("neu","Plan"),"Counted as full-time staff",""]].map(fCard).join("")}</div>
      ${crpTbl([["FY 2025–26 budget",c=>fB(c[1])]],"FY 2025–26 · budget by main area of work")}

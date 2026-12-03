@@ -179,8 +179,8 @@ function bmTip(e,d){
 function bmPanel(key){
   const D=BM.D, G=D.G, C=D.C, el=document.getElementById("bm-panel"); let h="";
   const seatLine=m=>m?`<div class="where"><div class="kicker">Seat in the Legislature</div><div><b>${m.side==="gov"?"Government side":"Opposition side"}</b></div><div class="muted" style="font-size:12px">Highlighted on the map. Grouped by party until the Legislature publishes its seating plan.</div></div>`:"";
-  const RECOUNT={"Ladysmith-Oceanside":"won by 50 votes in the final count","Kelowna Centre":"won by 43 votes in the final count"};
-  const close=m=>m&&RECOUNT[m.place]?`<div class="note warnnote">Judicial recount: ${m.name} ${RECOUNT[m.place]}. A court recount was due; this page has not seen its result.</div>`:"";
+  const RECOUNT={"Ladysmith-Oceanside":"won by 47 votes, confirmed by judicial recount (Nov 2026; 50 votes at final count)","Kelowna Centre":"won by 46 votes, confirmed by judicial recount on Nov 24, 2026 (43 votes at final count)"};
+  const close=m=>m&&RECOUNT[m.place]?`<div class="note">Judicial recount: ${m.name} ${RECOUNT[m.place]}. Source: The Canadian Press, Nov 25, 2026.</div>`:"";
   const head=(m,kicker,grp,place)=>{ const gr=grp||m.group; return `<div class="pband" style="--pc:${G[gr].color}"></div><div class="who"><div class="ava" style="--pc:${G[gr].color}" aria-hidden="true">${initials(m.name)}</div><div class="who-t"><div class="kicker">${kicker}</div><h2>${m.name}</h2><div class="party"><i style="background:${G[gr].color}"></i><span>${G[gr].name}${place?" · "+place:""}</span></div></div></div>`; };
   const dmList=o=>`<ul class="list">${o.heads.map(x=>`<li class="item"><span class="nm">${x.name}</span><span class="rl">${x.role}</span>${srcA(BC_S[x.src])}</li>`).join("")}</ul>`;
   const psOf=n=>BC_PS.find(x=>x[0]===n), mosOf=n=>BC_MOS.find(x=>x[0]===n);
